@@ -1,12 +1,12 @@
 {
-  "name" : "[1.15]The Three Brothers REDUX: A Scandinavian Flavor Pack",
-  "id" : "",
-  "version" : "0.8.1",
-  "supported_game_version" : "1.15.*",
-  "short_description" : "Scandinavian Flavor!",
-  "tags" : [],
-  "relationships" : [],
-  "game_custom_data" : {
-    "multiplayer_synchronized" : true
+  "name": "[1.15]The Three Brothers REDUX: A Scandinavian Flavor Pack",
+  "id": "",
+  "version": "0.9.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Scandinavian Flavor!",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
   }
 }
