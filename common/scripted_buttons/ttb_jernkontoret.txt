@@ -1,0 +1,38 @@
+﻿ttb_jk_consider = {
+	name = ttb_jk_consider
+	desc = ttb_jk_consider_desc
+	visible = { var:ttb_jk_phase = 0 }
+	possible = { NOT = { has_variable = ttb_jk_offer_pending } ttb_jk_has_site = yes }
+	ai_chance = { value = 1 }
+	effect = {
+		if = {
+			limit = { var:ttb_jk_phase = 0 NOT = { has_variable = ttb_jk_offer_pending } ttb_jk_has_site = yes }
+			set_variable = ttb_jk_offer_pending
+			trigger_event = { id = ttb_jernkontoret.1 popup = yes }
+		}
+	}
+}
+
+ttb_jk_fund = {
+	name = ttb_jk_fund
+	desc = ttb_jk_fund_desc
+	visible = { var:ttb_jk_phase = 4 }
+	possible = { ttb_jk_can_fund = yes }
+	ai_chance = { value = 50 }
+	effect = {
+		if = {
+			limit = { ttb_jk_can_fund = yes }
+			set_variable = { name = ttb_jk_phase value = 5 }
+			add_treasury = -2000
+		}
+	}
+}
+
+ttb_jk_close = {
+	name = ttb_jk_close
+	desc = ttb_jk_close_desc
+	visible = { var:ttb_jk_phase >= 1 var:ttb_jk_phase <= 5 }
+	possible = { always = yes }
+	ai_chance = { value = 0 }
+	effect = { set_variable = { name = ttb_jk_phase value = 6 } }
+}

@@ -355,13 +355,12 @@ aland_question.7 = {
 	}
 
 	immediate = {
-		random_state = {
-			limit = {
-				state_region = s:STATE_ALAND
+		s:STATE_ALAND = {
+			random_scope_state = {
+				limit = { owner = root }
+				save_scope_as = aland_scope
 			}
-			save_scope_as = aland_scope
 		}
-		
 	}
 
 	option = {
@@ -388,15 +387,19 @@ aland_question.7 = {
 	}
 	option = {
 		name = aland_question.7.c
-		scope:aland_scope = {
-			set_state_owner = c:SWE
-		}
-		c:SWE = {
-			change_relations = {
-				country = c:FIN
-				value = 50
+		trigger = { ttb_can_cede_aland_to_sweden = yes }
+		if = {
+			limit = { ttb_can_cede_aland_to_sweden = yes }
+			scope:aland_scope = {
+				set_state_owner = c:SWE
 			}
-			trigger_event = { id = aland_question.11 popup = yes }
+			c:SWE = {
+				change_relations = {
+					country = c:FIN
+					value = 50
+				}
+				trigger_event = { id = aland_question.11 popup = yes }
+			}
 		}
 	}
 	

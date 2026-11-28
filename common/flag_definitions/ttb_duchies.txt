@@ -1,0 +1,7 @@
+﻿SHL = {
+	flag_definition = {
+		coa = HOL_republic
+		subject_canton = HOL_republic
+		priority = 1
+	}
+}

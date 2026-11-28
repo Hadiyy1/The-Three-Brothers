@@ -130,6 +130,8 @@ ttb_nor_union_consular_button = {
 	}
 
 	possible = {
+		exists = c:SWE
+		is_subject_of = c:SWE
 		custom_tooltip = {
 			text = ttb_has_completed_nor_the_merchant_navy
 			has_variable = ttb_nor_the_merchant_navy
@@ -164,6 +166,8 @@ ttb_nor_union_flag_button = {
 	}
 
 	possible = {
+		exists = c:SWE
+		is_subject_of = c:SWE
 		custom_tooltip = {
 			text = ttb_has_completed_nor_the_merchant_navy
 			has_variable = ttb_nor_the_merchant_navy
@@ -196,6 +200,8 @@ ttb_nor_union_storting_call_button = {
 
 
 	possible = {
+		exists = c:SWE
+		is_subject_of = c:SWE
 		custom_tooltip = {
 			text = ttb_has_done_nor_demands
 			has_variable = ttb_norway_consular_demands_rejected

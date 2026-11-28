@@ -24,7 +24,7 @@ law_riksdag_of_the_estates = {
 		country_authority_add = 100
 	}
 
-	enactable = {
+	can_enact = {
 		country_has_primary_culture = cu:swedish
 	}
 

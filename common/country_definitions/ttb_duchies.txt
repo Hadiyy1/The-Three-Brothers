@@ -1,0 +1,7 @@
+﻿SHL = {
+	color = { 69 119 172 }
+	country_type = recognized
+	tier = principality
+	cultures = { north_german danish }
+	capital = STATE_SCHLESWIG_HOLSTEIN
+}

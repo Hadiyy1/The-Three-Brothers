@@ -1,0 +1,10 @@
+﻿l_english:
+ SHL: "$dyn_c_schleswig_holstein$"
+ SHL_ADJ: "$dyn_c_schleswig_holstein_adj$"
+ dp_ttb_joint_uprising: "Schleswig-Holstein Uprising"
+ dp_ttb_joint_uprising_tooltip: "The duchies seek independence from the Danish crown."
+ ttb_duchies_united: "The duchies have formed Schleswig-Holstein under a common government."
+ ttb_duchies_under_crown: "Schleswig and Holstein retain separate administrations under the Danish crown."
+ ttb_duchies_terms: "If Copenhagen prevails, the two duchies remain separately under the Danish crown. If Kiel prevails, Schleswig and Holstein form one independent country."
+ ttb_duchies_crown_victory: "The provisional government has given up its claim to govern both duchies. The king retains Schleswig and Holstein, each with its own administration."
+ ttb_duchies_crown_defeat: "The king’s authority in the duchies has come to an end. From Kiel, a common government now speaks for an independent Schleswig-Holstein."

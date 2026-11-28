@@ -1,0 +1,7 @@
+﻿ttb_unite_duchies = {
+	if = { limit = { is_subject_of = c:DEN } make_independent = yes }
+	annex_with_incorporation = c:$OTHER$
+	change_tag = SHL
+	add_loyalists = { culture = cu:north_german value = 0.25 }
+	trigger_event = { id = denmark_flavor.8 }
+}

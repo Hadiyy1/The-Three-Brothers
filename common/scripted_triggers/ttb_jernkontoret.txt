@@ -1,0 +1,56 @@
+﻿# Country scope. The original Svealand region stays the trial site across tag changes.
+ttb_jk_has_site = {
+	s:STATE_SVEALAND = {
+		any_scope_state = {
+			owner = root
+			has_building = building_iron_mine
+		}
+	}
+}
+
+ttb_jk_operating = {
+	s:STATE_SVEALAND = {
+		any_scope_state = {
+			owner = root
+			any_scope_building = {
+				is_building_type = building_iron_mine
+				has_active_production_method = pm_condensing_engine_pump_building_iron_mine
+				occupancy >= 0.50
+			}
+		}
+	}
+}
+
+# Foreign country scope, root is the country considering the inquiry.
+ttb_jk_accessible_host = {
+	NOT = { this = root }
+	has_technology_researched = watertube_boiler
+	has_diplomatic_relevance = root
+	NOT = { has_war_with = root }
+	NOT = { has_diplomatic_pact = { who = root type = embargo } }
+	relations:root >= relations_threshold:cold
+}
+
+ttb_jk_can_commission = {
+	has_variable = ttb_jk_phase
+	var:ttb_jk_phase = 0
+	ttb_jk_has_site = yes
+	NOT = { has_technology_researched = watertube_boiler }
+	gold_reserves >= 1000
+	exists = scope:ttb_jk_host
+	scope:ttb_jk_host ?= { ttb_jk_accessible_host = yes }
+}
+
+ttb_jk_can_visit = {
+	ttb_jk_can_commission = yes
+	scope:ttb_jk_host ?= { relations:root >= relations_threshold:neutral }
+}
+
+ttb_jk_can_fund = {
+	has_variable = ttb_jk_phase
+	var:ttb_jk_phase = 4
+	ttb_jk_has_site = yes
+	has_technology_researched = watertube_boiler
+	NOT = { ttb_jk_operating = yes }
+	gold_reserves >= 2000
+}
