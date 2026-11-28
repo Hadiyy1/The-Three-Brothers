@@ -14,6 +14,8 @@ REPLACE:company_norsk_hydro = {
 
 	extension_building_types = {
 		building_sulfur_mine
+		# Copper Mines were added to Norsk Hydro in vanilla 1.15.
+		building_copper_mine
 	}
 
 	potential = {

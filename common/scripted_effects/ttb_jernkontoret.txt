@@ -1,0 +1,16 @@
+﻿# PHASE 1 = open visit, 2 = intermediary. Both use the host bound in the offer.
+ttb_jk_start_inquiry = {
+	if = {
+		limit = { $ELIGIBLE$ = yes }
+		set_variable = { name = ttb_jk_phase value = $PHASE$ }
+		add_treasury = -1000
+		trigger_event = { id = ttb_jernkontoret.2 months = 6 popup = yes }
+	}
+}
+
+ttb_jk_clear_project = {
+	remove_variable = ttb_jk_phase
+	remove_variable = ttb_jk_months
+	if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	if = { limit = { has_variable = ttb_jk_report } remove_variable = ttb_jk_report }
+}

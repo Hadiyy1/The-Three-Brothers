@@ -29,7 +29,7 @@ denmark_unification_time = {
 denmark_concessions_to_holstein = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.05
-	country_law_enactment_time_mult = 0.2
+	country_law_enactment_speed_mult = -0.16667 # +20% duration at base enactment speed
 }
 denmark_angered_peoples_spring = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds

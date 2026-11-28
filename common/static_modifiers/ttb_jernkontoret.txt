@@ -1,0 +1,3 @@
+﻿ttb_jk_published_trials = {
+	building_iron_mine_throughput_add = 0.02
+}

@@ -114,7 +114,7 @@
 							}		
 						}
 					}
-					can_reach_target_state = yes
+					can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state }
 				}
 				add = 100
 			}
@@ -132,7 +132,7 @@
 							}
 						}	
 					}
-					can_reach_target_state = yes
+					can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state }
 				}
 				add = 100
 			}
@@ -140,38 +140,44 @@
 	}			
 	
 	secret_goal_scores = {
-		befriend = {		
-			value = 0
-			if = {
-				limit = {
-					scope:target_country = {
-						can_form_nation = SCA
+		befriend = {
+			score = {
+				value = 0
+				if = {
+					limit = {
+						scope:target_country = {
+							can_form_nation = SCA
+						}
 					}
+					add = 200
 				}
-				add = 200
-			}		
+			}
 		}
-		dominate = {		
-			value = 0
-			if = {
-				limit = {
-					scope:target_country = {
-						can_form_nation = SCA
+		dominate = {
+			score = {
+				value = 0
+				if = {
+					limit = {
+						scope:target_country = {
+							can_form_nation = SCA
+						}
 					}
+					add = 300
 				}
-				add = 300
 			}
 		}
 		conquer = {
-			value = 0
-			if = {
-				limit = {
-					scope:target_country = {
-						is_subject = no
-						can_form_nation = SCA
+			score = {
+				value = 0
+				if = {
+					limit = {
+						scope:target_country = {
+							is_subject = no
+							can_form_nation = SCA
+						}
 					}
+					add = 300
 				}
-				add = 300
 			}
 		}
 	}
@@ -191,7 +197,7 @@
 		value = 50
 		
 		if = {
-			limit = { c:ICL = THIS }
+			limit = { c:ICL ?= THIS }
 			add = -25
 		}
 		if = {

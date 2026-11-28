@@ -1,6 +1,6 @@
 ﻿l_english:
  # War Names
- first_schleswig_war: "First Schelswig War"
+ first_schleswig_war: "First Schleswig War"
  # Ideologies
  ideology_nordic_pan_nationalist: "Nordic Pan-Nationalist"
  ideology_nordic_pan_nationalist_desc: "I am Scandinavian."
@@ -59,9 +59,9 @@
  je_springtime_of_the_peoples_den: "Springtime of the Peoples"
  je_springtime_of_the_peoples_den_reason: "The call for liberal revolution is spreading throughout Denmark."
  
- denmark_rise_of_holstein_nationalism: "Schelswig-Holsteinism"
+ denmark_rise_of_holstein_nationalism: "The Schleswig-Holstein Uprising"
  #denmark_rise_of_holstein_nationalism_on_complete_reason: "Won"
- denmark_rise_of_holstein_nationalism_reason: "Nationalism is on rise in Schelswig-Holstein and it has become clearer and clearer by the day that the government"
+ denmark_rise_of_holstein_nationalism_reason: "Petitions from the two duchies call for a common constitution. Holstein belongs to the German Confederation, and the movement in Kiel wants Schleswig admitted alongside it. Copenhagen intends to preserve the king’s authority in both duchies."
  has_enacted_a_more_democratic_constitution: "Denmark has begun to enact or has enacted a more democratic constitution (Denmark holds elections)."
  is_not_in_diplo_play_or_trying_to_do_one_against_sch_hol: "Denmark isn't in a diplomatic play or is in a diplomatic play to reduce autonomy against Holstein or Schelswig."
  both_sch_and_hol_has_researched_nationalism: "Both Schelswig and Holstein has researched nationalism."

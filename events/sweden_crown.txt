@@ -730,10 +730,6 @@ sweden_crown.11 = {
 	duration = 3
 
 
-	immediate = {
-		set_variable = ttb_the_consulate_question
-	}
-
 	option = {
 		name = sweden_crown.11.a
 		default_option = yes
@@ -758,7 +754,11 @@ sweden_crown.11 = {
 			add_loyalists = {
 				value = 0.05
 			}
-			trigger_event = { id = norway_flavor.5 popup = yes }
+			if = {
+				limit = { has_variable = ttb_norway_consular_demands_rejected }
+				remove_variable = ttb_norway_consular_demands_rejected
+			}
+			trigger_event = { id = norway_flavor.12 popup = yes }
 		}
 		add_modifier = {
 			name = sweden_caved_to_norway
@@ -784,10 +784,6 @@ sweden_crown.12 = {
 	duration = 3
 
 
-
-	immediate = {
-		set_variable = ttb_a_pure_flag_for_norway
-	}
 
 	option = {
 		name = sweden_crown.12.a
@@ -838,7 +834,6 @@ sweden_crown.13 = {
 
 
 	immediate = {
-		set_variable = ttb_the_stortings_defiance
 		c:NOR = {
 			save_scope_as = NOR
 		}

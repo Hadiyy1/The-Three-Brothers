@@ -1,0 +1,160 @@
+﻿namespace = ttb_jernkontoret
+
+ttb_jernkontoret.1 = {
+	type = country_event
+	title = ttb_jernkontoret.1.t
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	desc = ttb_jernkontoret.1.d
+	flavor = ttb_jernkontoret.1.f
+	trigger = { has_variable = ttb_jk_phase var:ttb_jk_phase = 0 }
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = watertube_boiler } }
+			random_country = {
+				limit = { ttb_jk_accessible_host = yes }
+				save_scope_as = ttb_jk_host
+			}
+		}
+	}
+	option = {
+		name = ttb_jernkontoret.1.a
+		trigger = { ttb_jk_can_visit = yes }
+		ai_chance = { base = 80 }
+		custom_tooltip = ttb_jk_lawful_terms
+		ttb_jk_start_inquiry = { PHASE = 1 ELIGIBLE = ttb_jk_can_visit }
+		if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	}
+	option = {
+		name = ttb_jernkontoret.1.b
+		trigger = { ttb_jk_can_commission = yes }
+		ai_chance = { base = 2 }
+		custom_tooltip = ttb_jk_covert_terms
+		ttb_jk_start_inquiry = { PHASE = 2 ELIGIBLE = ttb_jk_can_commission }
+		if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	}
+	option = {
+		name = ttb_jernkontoret.1.c
+		trigger = { ttb_jk_has_site = yes var:ttb_jk_phase = 0 }
+		ai_chance = { base = 50 }
+		if = {
+			limit = { has_variable = ttb_jk_phase var:ttb_jk_phase = 0 ttb_jk_has_site = yes }
+			set_variable = { name = ttb_jk_phase value = 4 }
+		}
+		if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	}
+	option = {
+		name = ttb_jernkontoret.1.e
+		default_option = yes
+		ai_chance = { base = 0 }
+		if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	}
+}
+
+ttb_jernkontoret.2 = {
+	type = country_event
+	title = ttb_jernkontoret.2.t
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	trigger = {
+		has_variable = ttb_jk_phase
+		OR = { var:ttb_jk_phase = 1 var:ttb_jk_phase = 2 }
+	}
+	# Capture one result at delivery; reopening the report never rerolls it.
+	immediate = {
+		if = {
+			limit = { has_technology_researched = watertube_boiler }
+			set_variable = { name = ttb_jk_report value = 5 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:ttb_jk_host }
+					scope:ttb_jk_host ?= { NOT = { ttb_jk_accessible_host = yes } }
+					AND = {
+						var:ttb_jk_phase = 1
+						scope:ttb_jk_host ?= { relations:root < relations_threshold:neutral }
+					}
+				}
+			}
+			set_variable = { name = ttb_jk_report value = 4 }
+		}
+		else_if = {
+			limit = { var:ttb_jk_phase = 1 }
+			random_list = {
+				75 = { set_variable = { name = ttb_jk_report value = 1 } }
+				25 = { set_variable = { name = ttb_jk_report value = 2 } }
+			}
+		}
+		else = {
+			random_list = {
+				50 = { set_variable = { name = ttb_jk_report value = 1 } }
+				25 = { set_variable = { name = ttb_jk_report value = 2 } }
+				25 = {
+					set_variable = { name = ttb_jk_report value = 3 }
+					change_relations = { country = scope:ttb_jk_host value = -10 }
+				}
+			}
+		}
+		set_variable = { name = ttb_jk_phase value = 3 }
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:ttb_jk_report = 1 } desc = ttb_jk_report_useful }
+			triggered_desc = { trigger = { var:ttb_jk_report = 2 } desc = ttb_jk_report_refused }
+			triggered_desc = { trigger = { var:ttb_jk_report = 3 } desc = ttb_jk_report_exposed }
+			triggered_desc = { trigger = { var:ttb_jk_report = 4 } desc = ttb_jk_report_lost }
+			desc = ttb_jk_report_known
+		}
+	}
+	flavor = ttb_jernkontoret.2.f
+	option = {
+		name = ttb_jernkontoret.2.a
+		default_option = yes
+		if = {
+			limit = { has_variable = ttb_jk_phase var:ttb_jk_phase = 3 }
+			set_variable = { name = ttb_jk_phase value = 4 }
+			if = {
+				limit = {
+					var:ttb_jk_report = 1
+					can_research = watertube_boiler
+					NOT = { has_technology_researched = watertube_boiler }
+				}
+				add_technology_progress = { technology = watertube_boiler progress = 500 }
+			}
+			remove_variable = ttb_jk_report
+		}
+	}
+	option = {
+		name = ttb_jernkontoret.2.b
+		ai_chance = { base = 0 }
+		if = {
+			limit = { has_variable = ttb_jk_phase var:ttb_jk_phase = 3 }
+			set_variable = { name = ttb_jk_phase value = 6 }
+		}
+	}
+}
+
+ttb_jernkontoret.3 = {
+	type = country_event
+	title = ttb_jernkontoret.3.t
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	desc = ttb_jernkontoret.3.d
+	flavor = ttb_jernkontoret.3.f
+	option = { name = ttb_jernkontoret.3.a default_option = yes }
+}
+
+ttb_jernkontoret.4 = {
+	type = country_event
+	title = ttb_jernkontoret.4.t
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+	desc = ttb_jernkontoret.4.d
+	flavor = ttb_jernkontoret.4.f
+	option = { name = ttb_jernkontoret.4.a default_option = yes }
+}
