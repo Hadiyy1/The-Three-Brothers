@@ -168,7 +168,7 @@ denmark_flavor.4 = {
 	
 	trigger = {
 		any_scope_character = {
-			is_ruler = yes
+			is_ruler_of_own_country = yes
 			has_trait = imperious	# Just to make sure it's him, unlikely to occur otherwise
 		}
 	}
@@ -177,7 +177,7 @@ denmark_flavor.4 = {
 	immediate = {
 		random_scope_character = {
 			limit = {
-				is_ruler = yes
+				is_ruler_of_own_country = yes
 			}
 			save_scope_as = frederik_the_monarch
 		}
@@ -256,40 +256,21 @@ denmark_flavor.5 = {
 	
 	immediate = {
 		c:SCH = {
-			make_independent = yes
-			if = {
-				limit = { is_ai = yes }
-				c:HOL = {
-				    make_independent = yes
-					create_diplomatic_pact = {
-						country = c:SCH
-						type = personal_union
-					}
+			create_diplomatic_play = {
+				name = first_schleswig_war
+				escalation = 40
+				target_country = c:DEN
+				type = dp_ttb_joint_uprising
+				add_initiator_backers = { c:HOL }
+				add_war_goal = {
+					holder = c:DEN
+					target_country = c:SCH
+					type = humiliation
+					primary_demand = yes
 				}
 			}
 		}
-		c:SCH = {
-		    create_diplomatic_play = {
-			    name = first_schleswig_war
-				escalation = 40
-			    target_country = c:DEN
-			    type = dp_independence
-				add_initiator_backers = { 
-				    c:HOL
-				}
-			    add_war_goal = {
-				    holder = c:DEN
-				    target_country = c:HOL
-				    type = make_dominion
-		        }
-				add_war_goal = {
-                    holder = c:DEN
-                    type = conquer_state
-                    target_state = s:STATE_SCHLESWIG_HOLSTEIN.region_state:SCH
-                }
-		    }
-		}
-		c:PRU = {
+		c:PRU ?= {
 			set_secret_goal = {
 				country = c:HOL
 				secret_goal = protect
@@ -308,53 +289,7 @@ denmark_flavor.5 = {
 	option = {
 		name = denmark_flavor.5.a
 		default_option = yes
-		if = {
-			limit = {
-				year < 1865
-			}
-			c:HOL = {
-				create_character = {
-					first_name = Frederick
-					last_name = August
-					culture = cu:danish
-					ruler = yes
-					noble = yes
-					birth_date = 1808.8.23
-					interest_group = ig_landowners
-					ideology = ideology_royalist
-					traits = {
-						reckless
-						basic_offensive_planner
-					}
-					on_created = {
-						set_variable = is_married
-					}
-				}
-			}
-		}
-		else_if = {	# Hopefully won't happen later than this but fallback
-			limit = {
-				year < 1869
-			}
-			c:HOL = {
-				create_character = {
-					first_name = Christian
-					last_name = August
-					culture = cu:danish
-					ruler = yes
-					noble = yes
-					birth_date = 1829.7.6
-					interest_group = ig_landowners
-					ideology = ideology_moderate
-					traits = {
-						romantic
-					}
-					on_created = {
-						set_variable = is_married
-					}
-				}
-			}
-		}
+		custom_tooltip = ttb_duchies_terms
 		add_loyalists = {
 			culture = cu:north_german
 			value = 0.25
@@ -396,20 +331,12 @@ denmark_flavor.6 = {
 	
 	cooldown = { days = normal_modifier_time }
 	
-	immediate = {
-	    # sss
-	}
 	
 	option = {
 		name = denmark_flavor.5.a
 		default_option = yes
-		show_as_tooltip = {
-			create_diplomatic_play = {
-				name = first_schleswig_war
-				target_country = c:DEN
-				type = dp_independence
-			}
-		}
+		custom_tooltip = ttb_duchies_terms
+
 		add_loyalists = {
 			culture = cu:north_german
 			value = 0.25
@@ -442,15 +369,8 @@ denmark_flavor.7 = {
 	option = {
 		name = denmark_flavor.7.a
 		default_option = yes
-		show_as_tooltip = {
-			c:HOL = {
-				create_diplomatic_play = {
-					name = first_schleswig_war
-					target_country = c:DEN
-					type = dp_independence
-				}
-			}
-		}
+		custom_tooltip = ttb_duchies_terms
+
 	}
 }
 
@@ -459,7 +379,12 @@ denmark_flavor.8 = {
 	type = country_event
 	
 	title = denmark_flavor.8.t
-	desc = denmark_flavor.8.d
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { c:DEN ?= this } desc = ttb_duchies_crown_victory }
+			desc = denmark_flavor.8.d
+		}
+	}
 	flavor = denmark_flavor.8.f
 	
 	event_image = {
@@ -491,7 +416,12 @@ denmark_flavor.9 = {
 	type = country_event
 	
 	title = denmark_flavor.9.t
-	desc = denmark_flavor.9.d
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { c:DEN ?= this } desc = ttb_duchies_crown_defeat }
+			desc = denmark_flavor.9.d
+		}
+	}
 	flavor = denmark_flavor.9.f
 	
 	event_image = {

@@ -67,13 +67,13 @@ scandinavia_flavor.2 = {
 	option = {
 		name = scandinavia_flavor.2.a 
 		default_option = yes
-		add_technology_progress = { progress = 500 technology = pan-nationalism }
-		add_journal_entry = { 
-		    type = je_form_scandinavia
+		if = {
+			limit = { can_research = pan-nationalism }
+			add_technology_progress = { progress = 500 technology = pan-nationalism }
 		}
 		if = {
 			limit = {
-				var:sca_progress_var >= 170
+				var:sca_progress_var >= 300
 			}	
 			add_modifier = {
 				name = military_scandinavism
@@ -83,7 +83,7 @@ scandinavia_flavor.2 = {
 		}
 		else_if = {
 			limit = {
-				var:sca_progress_var >= 135
+				var:sca_progress_var >= 250
 			}	
 			add_modifier = {
 				name = military_scandinavism
@@ -103,10 +103,9 @@ scandinavia_flavor.2 = {
 	
 	option = {
 		name = scandinavia_flavor.2.b
-		default_option = yes
 		if = {
 			limit = {
-				var:sca_progress_var >= 170
+				var:sca_progress_var >= 300
 			}	
 			add_modifier = {
 				name = societal_scandinavism
@@ -116,7 +115,7 @@ scandinavia_flavor.2 = {
 		}
 		else_if = {
 			limit = {
-				var:sca_progress_var >= 135
+				var:sca_progress_var >= 250
 			}	
 			add_modifier = {
 				name = societal_scandinavism
@@ -140,7 +139,6 @@ scandinavia_flavor.3 = {
 	title = scandinavia_flavor.3.t
 	desc = scandinavia_flavor.3.d
 	flavor = scandinavia_flavor.3.f
-	dlc = dlc_masir
 
 	duration = 3
 
@@ -281,7 +279,6 @@ scandinavia_flavor.5 = {
 	}
 	option = {
 		name = scandinavia_flavor.5.b
-		default_option = yes
 		add_modifier = {
 		    name = focus_on_power
 			days = long_modifier_time
@@ -292,7 +289,6 @@ scandinavia_flavor.5 = {
 	}
 	option = {
 		name = scandinavia_flavor.5.c
-		default_option = yes
 		add_modifier = {
 		    name = focus_on_economy
 			days = long_modifier_time

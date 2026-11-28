@@ -1,0 +1,10 @@
+﻿dp_ttb_joint_uprising = {
+	war_goal = independence
+	texture = "gfx/interface/icons/war_goals/independence.dds"
+	requires_interest_marker = no
+	selectable_in_lens = { always = no }
+	possible = { }
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	subject_join_initiator_trigger = { c:HOL ?= this }
+}

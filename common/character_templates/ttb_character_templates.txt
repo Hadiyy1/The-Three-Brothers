@@ -72,17 +72,15 @@ swe_andré_oscar_wallenberg_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			trigger_if = {
-				limit = {
+			OR = {
+				AND = {
 					exists = c:SWE
+					this = c:SWE
 				}
-				this = c:SWE
-			}
-			trigger_if = {
-				limit = {
+				AND = {
 					exists = c:SCA
+					this = c:SCA
 				}
-				this = c:SCA
 			}
 		}
 		interest_group_trigger = {
@@ -110,17 +108,15 @@ swe_hjalmar_branting_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			trigger_if = {
-				limit = {
+			OR = {
+				AND = {
 					exists = c:SWE
+					this = c:SWE
 				}
-				this = c:SWE
-			}
-			trigger_if = {
-				limit = {
+				AND = {
 					exists = c:SCA
+					this = c:SCA
 				}
-				this = c:SCA
 			}
 		}
 		interest_group_trigger = {

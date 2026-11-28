@@ -22,7 +22,6 @@ ttb_company_sandvikens = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -101,7 +100,6 @@ ttb_company_volvo_auto = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -174,7 +172,6 @@ ttb_company_motala_verkstad = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -244,7 +241,6 @@ ttb_company_mo_och_domsjo_ab = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -280,7 +276,7 @@ ttb_company_mo_och_domsjo_ab = {
 	}
 
 	ai_construction_targets = {
-		building_tooling_workshop = {
+		building_logging_camp = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_NORRLAND
@@ -315,7 +311,6 @@ ttb_company_bofors = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -339,8 +334,8 @@ ttb_company_bofors = {
 	}
 	
 	prosperity_modifier = {
-		unit_army_defense_mult = 0.05
-		unit_navy_offense_mult = 0.05
+		building_artillery_foundry_throughput_add = 0.1
+		building_steel_mill_throughput_add = 0.1
 	}	
 	
 
@@ -382,7 +377,6 @@ ttb_company_kosta_glasbruk = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -450,7 +444,6 @@ ttb_company_hoganasbolaget = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 

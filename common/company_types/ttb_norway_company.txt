@@ -14,10 +14,11 @@ REPLACE:company_norsk_hydro = {
 
 	extension_building_types = {
 		building_sulfur_mine
+		# Copper Mines were added to Norsk Hydro in vanilla 1.15.
+		building_copper_mine
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 	}
 
 	attainable = {
@@ -86,14 +87,12 @@ REPLACE:company_aker_mek = {
 	}
 
 	extension_building_types = {
-		building_military_shipyard
 	}
 	possible_prestige_goods = {
 		prestige_good_generic_merchant_marine
 		#prestige_good_generic_tools
 	}
 	potential = {
-		has_interest_marker_in_region = region_baltic
 	}
 
 	attainable = {
@@ -117,7 +116,7 @@ REPLACE:company_aker_mek = {
 	}
 
 	prosperity_modifier = {
-		country_convoys_capacity_mult = 0.15
+		building_shipyard_throughput_add = 0.1
 		building_fishing_wharf_throughput_add = 0.05
 	}
 
@@ -168,7 +167,6 @@ REPLACE_OR_CREATE:ttb_company_kongsberg_vapenfabrikk = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -193,7 +191,7 @@ REPLACE_OR_CREATE:ttb_company_kongsberg_vapenfabrikk = {
 	}
 	
 	prosperity_modifier = {
-		unit_defense_mult = 0.05 
+		building_arms_industry_throughput_add = 0.1 
 		#country_military_tech_research_speed_mult = 0.1
 		country_military_tech_spread_mult = 0.1	
 	}
@@ -244,7 +242,6 @@ ttb_company_loiten_braenderis_destillation = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -311,7 +308,6 @@ ttb_company_orkla_grube_aktiebolag = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -378,7 +374,6 @@ ttb_company_elektrisk_bureau = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = region_baltic
 		has_game_rule = ttb_companies_enabled
 	}
 

@@ -1,0 +1,41 @@
+﻿ttb_den_radical_petition_group = {
+	is_marginal = no
+	OR = {
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_intelligentsia
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_industrialists
+	}
+	leader ?= { has_ideology = ideology:ideology_radical }
+	NOT = { has_modifier = denmark_angered_peoples_spring }
+}
+
+ttb_can_receive_springtime_propagation = {
+	has_technology_researched = egalitarianism
+	any_interest_group = {
+		is_powerful = yes
+		OR = {
+			is_interest_group_type = ig_rural_folk
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_industrialists
+		}
+		leader ?= {
+			NOR = {
+				has_ideology = ideology:ideology_radical
+				has_ideology = ideology:ideology_communist_leader
+				has_ideology = ideology:ideology_anarchist
+				has_ideology = ideology:ideology_vanguardist
+			}
+		}
+	}
+}
+
+ttb_springtime_verdict_pending = {
+	NOR = {
+		has_variable = peoples_springtime_radical_victory
+		has_variable = peoples_springtime_conservative_victory
+	}
+}

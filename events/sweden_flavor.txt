@@ -37,8 +37,8 @@ sweden_flavor.1 = {
 				is_marginal = no
 				OR = {
 					is_in_government = yes
-					has_ideology = ideology_particularist
-					leader = { has_ideology = ideology_jingoist_leader }
+					has_ideology = ideology:ideology_particularist
+					leader = { has_ideology = ideology:ideology_jingoist_leader }
 				}
 			}
 			add_modifier = {
@@ -56,9 +56,9 @@ sweden_flavor.1 = {
 		every_interest_group = {
 			limit = {
 				is_marginal = no
-				NOT = { has_ideology = ideology_particularist }
-				NOT = { has_ideology = ideology_jingoist }
-				leader = { NOT = { has_ideology = ideology_jingoist_leader } }
+				NOT = { has_ideology = ideology:ideology_particularist }
+				NOT = { has_ideology = ideology:ideology_jingoist }
+				leader = { NOT = { has_ideology = ideology:ideology_jingoist_leader } }
 			}
 			add_modifier = {
 				name = sweden_no_compromise_for_army
@@ -271,8 +271,8 @@ sweden_flavor.7 = {
 				limit = {
 					owner = {
 						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
+							this = c:SWE
+							this = c:SCA	
 						}
 						
 					}
@@ -299,7 +299,7 @@ sweden_flavor.7 = {
 
 # The Glasriket Sparkles
 sweden_flavor.8 = {
-	type = state_event
+	type = country_event
 
 	title = sweden_flavor.8.t
 	desc = sweden_flavor.8.d
@@ -314,20 +314,18 @@ sweden_flavor.8 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_GOTALAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        s:STATE_GOTALAND = {
+		s:STATE_GOTALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = gotaland_state
 			}
@@ -339,10 +337,20 @@ sweden_flavor.8 = {
 	option = {
 		name = sweden_flavor.8.a
 		default_option = yes
-		scope:gotaland_state = {
-		    add_modifier = {
-				name = sweden_good_glass_quality
-				years = 20
+		if = {
+			limit = {
+				exists = scope:gotaland_state
+			}
+			scope:gotaland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = sweden_good_glass_quality
+						years = 20
+					}
+				}
 			}
 		}
 	}
@@ -350,7 +358,7 @@ sweden_flavor.8 = {
 
 # The Roar of Sundsvall's Sawmills
 sweden_flavor.9 = {
-	type = state_event
+	type = country_event
 
 	title = sweden_flavor.9.t
 	desc = sweden_flavor.9.d
@@ -365,20 +373,18 @@ sweden_flavor.9 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        s:STATE_NORRLAND = {
+		s:STATE_NORRLAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = norrland_state
 			}
@@ -390,9 +396,18 @@ sweden_flavor.9 = {
 	option = {
 		name = sweden_flavor.9.a
 		default_option = yes
-		scope:norrland_state = {
-		    add_modifier = sweden_sundsvall_timber
-			
+		if = {
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = sweden_sundsvall_timber
+				}
+			}
 		}
 	}
 }
@@ -460,8 +475,8 @@ sweden_flavor.11 = {
 				limit = {
 					owner = {
 						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
+							this = c:SWE
+							this = c:SCA	
 						}
 						
 					}
@@ -474,8 +489,8 @@ sweden_flavor.11 = {
 				limit = {
 					owner = {
 						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
+							this = c:SWE
+							this = c:SCA	
 						}
 						
 					}
@@ -592,7 +607,7 @@ sweden_flavor.14 = {
 
 # Gothenburg: The Expanding Metropolis
 sweden_flavor.16 = {
-	type = state_event
+	type = country_event
 
 	title = sweden_flavor.16.t
 	desc = sweden_flavor.16.d
@@ -607,20 +622,18 @@ sweden_flavor.16 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_GOTALAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        s:STATE_GOTALAND = {
+		s:STATE_GOTALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = gotaland_state
 			}
@@ -632,15 +645,25 @@ sweden_flavor.16 = {
 	option = {
 		name = sweden_flavor.16.a
 		default_option = yes
-		scope:gotaland_state = {
-		    add_modifier = sweden_gothenburg
+		if = {
+			limit = {
+				exists = scope:gotaland_state
+			}
+			scope:gotaland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = sweden_gothenburg
+				}
+			}
 		}
 	}
 }
 
 # Malmö: A City Forged in Industry
 sweden_flavor.17 = {
-	type = state_event
+	type = country_event
 
 	title = sweden_flavor.17.t
 	desc = sweden_flavor.17.d
@@ -655,20 +678,18 @@ sweden_flavor.17 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_SCANIA = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        s:STATE_SCANIA = {
+		s:STATE_SCANIA = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = scania_state
 			}
@@ -680,15 +701,25 @@ sweden_flavor.17 = {
 	option = {
 		name = sweden_flavor.17.a
 		default_option = yes
-		scope:scania_state = {
-		    add_modifier = sweden_malmo
+		if = {
+			limit = {
+				exists = scope:scania_state
+			}
+			scope:scania_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = sweden_malmo
+				}
+			}
 		}
 	}
 }
 
 # The Capital's New Face: Stockholm Rises
 sweden_flavor.18 = {
-	type = state_event
+	type = country_event
 
 	title = sweden_flavor.18.t
 	desc = sweden_flavor.18.d
@@ -703,20 +734,18 @@ sweden_flavor.18 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_SVEALAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        s:STATE_SVEALAND = {
+		s:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = svea_state
 			}
@@ -728,8 +757,18 @@ sweden_flavor.18 = {
 	option = {
 		name = sweden_flavor.18.a
 		default_option = yes
-		scope:svea_state = {
-		    add_modifier = sweden_stockholm
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = sweden_stockholm
+				}
+			}
 		}
 	}
 }
@@ -751,17 +790,15 @@ sweden_flavor.19 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_technology_researched = dynamite
 		NOT = {
@@ -801,17 +838,15 @@ sweden_flavor.20 = {
 
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		owns_entire_state_region = STATE_SVEALAND
 		has_variable = mortala_verkstad
@@ -827,8 +862,8 @@ sweden_flavor.20 = {
 				limit = {
 					owner = {
 						OR = {
-							c:SWE = THIS
-							c:SCA = THIS
+							this = c:SWE
+							this = c:SCA
 						}
 					}
 				}
@@ -848,7 +883,7 @@ sweden_flavor.20 = {
 				name = sweden_motala_strike
 				months = 6
 			}
-			add_loyalists = {
+			add_loyalists_in_state = {
 				value = 0.05
 				pop_type = laborers
 			}
@@ -862,7 +897,7 @@ sweden_flavor.20 = {
 				name = sweden_motala_strike
 				months = 3
 			}
-			add_radicals = {
+			add_radicals_in_state = {
 				value = 0.05
 				pop_type = laborers
 			}
@@ -887,17 +922,15 @@ sweden_flavor.21 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		owns_entire_state_region = STATE_NORRLAND
 		has_technology_researched = mutual_funds
@@ -948,17 +981,15 @@ sweden_flavor.22 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_technology_researched = fractional_distillation
 		NOT = {
@@ -1007,17 +1038,15 @@ sweden_flavor.23 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		NOT = {
 			has_law = law_type:law_religious_schools
@@ -1067,17 +1096,15 @@ sweden_flavor.24 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_technology_researched = film
 		NOT = {
@@ -1116,17 +1143,15 @@ sweden_flavor.25 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_technology_researched = improved_fertilizer
 		NOT = {
@@ -1165,17 +1190,15 @@ sweden_flavor.26 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_law = law_type:law_public_schools
 		NOT = {
@@ -1302,17 +1325,15 @@ sweden_flavor.30 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_law = law_type:law_elected_bureaucrats
 		NOT = {
@@ -1347,17 +1368,15 @@ sweden_flavor.31 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_law = law_type:law_regulatory_bodies
 		NOT = {
@@ -1392,17 +1411,15 @@ sweden_flavor.34 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_law = law_type:law_worker_protections
 		NOT = {
@@ -1437,17 +1454,15 @@ sweden_flavor.35 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		has_law = law_type:law_compulsory_primary_school
 		has_law = law_type:law_public_schools
@@ -1483,22 +1498,25 @@ sweden_flavor.36 = {
 	duration = 3
 
 	trigger = {
-		trigger_if = {
-			limit = {
+		OR = {
+			AND = {
 				exists = c:SWE
+				this = c:SWE
 			}
-			c:SWE = this
-		}
-		trigger_if = {
-			limit = {
+			AND = {
 				exists = c:SCA
+				this = c:SCA
 			}
-			c:SCA = this
 		}
 		country_has_primary_culture = cu:swedish
-		game_date >= 1888
+		year >= 1888
 		NOT = {
 			has_variable = ttb_swe_var_event_36
+		}
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+			}
 		}
 	}
 	
@@ -1506,18 +1524,14 @@ sweden_flavor.36 = {
 		s:STATE_NORRLAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							c:SWE = THIS
-							c:SCA = THIS
-						}
-
-					}
+					owner = root
 				}
 				save_scope_as = norrland_state
+				root = {
+					set_variable = ttb_swe_var_event_36
+				}
 			}
 		}
-		set_variable = ttb_swe_var_event_36
 	}
 
 	placement = scope:norrland_state
@@ -1525,15 +1539,24 @@ sweden_flavor.36 = {
 	option = {
 		name = sweden_flavor.36.a
 		default_option = yes
-		scope:norrland_state = {
-			remove_modifier = sweden_sundsvall_timber
-			if = {
-				limit = {
-					NOT = {has_modifier = sweden_sundsvall_fire_modi}
-				}
-				add_modifier = sweden_sundsvall_fire_modi
+		if = {
+			limit = {
+				exists = scope:norrland_state
 			}
-			
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					remove_modifier = sweden_sundsvall_timber
+					if = {
+						limit = {
+							NOT = {has_modifier = sweden_sundsvall_fire_modi}
+						}
+						add_modifier = sweden_sundsvall_fire_modi
+					}
+				}
+			}
 		}
 	
 	}

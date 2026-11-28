@@ -3,6 +3,7 @@ swedish_the_rise_of_lantmanna_partiet = {
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
 	
 	group = je_group_historical_content
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_rise_of_lantmanna_partiet }
 	
 	is_shown_when_inactive = {
 		has_modifier = sweden_outdated_military
@@ -42,13 +43,22 @@ swedish_the_rise_of_lantmanna_partiet = {
 	
 	progressbar = yes
 	
-	complete = {
-		scope:journal_entry = { is_goal_complete = yes }
-		ig:ig_rural_folk = {
-			OR = {
-				is_powerful = yes
-				is_in_government = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+			ig:ig_rural_folk = {
+				OR = {
+					is_powerful = yes
+					is_in_government = yes
+				}
 			}
+		}
+		effect = {
+			trigger_event = { id = sweden_flavor.2 }
 		}
 	}
 	on_monthly_pulse = {
@@ -72,12 +82,8 @@ swedish_the_rise_of_lantmanna_partiet = {
 		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.2 }
-	}
 	
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 # National Defense Question
@@ -86,6 +92,7 @@ swedish_champions_of_national_defence = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
 	
 	# is_shown_when_inactive = {
 	# 	has_modifier = sweden_outdated_military
@@ -101,32 +108,37 @@ swedish_champions_of_national_defence = {
 	# 	}
 	# }
 	
-	complete = {
-		has_technology_researched = central_archives
-		NOR = {
-			has_law = law_type:law_autocracy
-			has_law = law_type:law_oligarchy
-			has_law = law_type:law_riksdag_of_the_estates
-		}
-		NOR = {
-			has_law = law_type:law_peasant_levies
-			has_law = law_type:law_land_based_taxation
-		}
-		any_interest_group = {
-			is_in_government = yes
-			OR = {
-				has_ideology = ideology:ideology_nordic_particularist
-				has_ideology = ideology:ideology_jingoist
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			has_technology_researched = central_archives
+			NOR = {
+				has_law = law_type:law_autocracy
+				has_law = law_type:law_oligarchy
+				has_law = law_type:law_riksdag_of_the_estates
+			}
+			NOR = {
+				has_law = law_type:law_peasant_levies
+				has_law = law_type:law_land_based_taxation
+			}
+			any_interest_group = {
+				is_in_government = yes
+				OR = {
+					has_ideology = ideology:ideology_nordic_particularist
+					has_ideology = ideology:ideology_jingoist
+				}
 			}
 		}
+		effect = {
+			trigger_event = { id = sweden_flavor.1 }
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.1 }
-	}
 	
 	weight = 250
-	should_be_pinned_by_default = yes
 }
 
 # Protectionism vs Free Trade
@@ -134,10 +146,11 @@ swedish_the_trade_problems = {
 	icon = "gfx/interface/icons/invention_icons/macroeconomics.dds"
 	
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_trade_problems }
 	
 	is_shown_when_inactive = {
 		exists = c:SWE
-		c:SWE = THIS
+		this = c:SWE
 	}
 	
 	possible = {
@@ -147,51 +160,56 @@ swedish_the_trade_problems = {
 		}
 	}
 	
-	complete = {
-		OR = {
-			has_law = law_type:law_free_trade
-			has_law = law_type:law_protectionism
-		}
-		any_interest_group = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
 			OR = {
-				is_powerful = yes
-				is_in_government = yes
+				has_law = law_type:law_free_trade
+				has_law = law_type:law_protectionism
 			}
-			OR = {
-				has_ideology = ideology:ideology_laissez_faire
-				leader = { has_ideology = ideology:ideology_market_liberal }
-			}
-		}
-		ig:ig_rural_folk = {
-			OR = {
-				is_powerful = yes
-				is_in_government = yes
-			}
-		}
-	}
-	
-	on_complete = {
-		if = {
-			limit = { has_law = law_type:law_free_trade }
-			trigger_event = { id = sweden_flavor.3 }
-		}
-		if = {
-			limit = { has_law = law_type:law_protectionism }
-			trigger_event = { id = sweden_flavor.4 }
-		}
-		if = {	# Only for tooltip 
-			limit = {
-				NOR = {
-					has_law = law_type:law_free_trade
-					has_law = law_type:law_protectionism
+			any_interest_group = {
+				OR = {
+					is_powerful = yes
+					is_in_government = yes
+				}
+				OR = {
+					has_ideology = ideology:ideology_laissez_faire
+					leader = { has_ideology = ideology:ideology_market_liberal }
 				}
 			}
-			trigger_event = { id = sweden_flavor.4 }
+			ig:ig_rural_folk = {
+				OR = {
+					is_powerful = yes
+					is_in_government = yes
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_law = law_type:law_free_trade }
+				trigger_event = { id = sweden_flavor.3 }
+			}
+			if = {
+				limit = { has_law = law_type:law_protectionism }
+				trigger_event = { id = sweden_flavor.4 }
+			}
+			if = {	# Only for tooltip
+				limit = {
+					NOR = {
+						has_law = law_type:law_free_trade
+						has_law = law_type:law_protectionism
+					}
+				}
+				trigger_event = { id = sweden_flavor.4 }
+			}
 		}
 	}
 	
+
 	weight = 250
-	should_be_pinned_by_default = yes
 }
 
 # Loss of Lantmanna Partiet's relevance
@@ -199,6 +217,7 @@ swedish_the_end_of_lantmanna_party = {
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
 	
 	group = je_group_historical_content
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_end_of_lantmanna_party }
 	
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
@@ -214,28 +233,34 @@ swedish_the_end_of_lantmanna_party = {
 		}
 	}
 	
-	complete = {
-		ig:ig_rural_folk = {
-			is_in_government = no
-			ig_clout < 0.2
-		}
-		OR = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
 			ig:ig_rural_folk = {
-				is_marginal = yes
+				is_in_government = no
+				ig_clout < 0.2
 			}
-			ig:ig_petty_bourgeoisie = {
-				is_powerful = yes
+			OR = {
+				ig:ig_rural_folk = {
+					is_marginal = yes
+				}
+				ig:ig_petty_bourgeoisie = {
+					is_powerful = yes
+				}
+			}
+		}
+		effect = {
+			# Add event
+			ig:ig_rural_folk = {
+				remove_modifier = sweden_lantmannapartiet
 			}
 		}
 	}
 	
-	on_complete = {
-		# Add event
-		ig:ig_rural_folk = {
-			remove_modifier = sweden_lantmannapartiet
-		}
-	}
-	
+
 	weight = 10
 }
 
@@ -244,6 +269,7 @@ swedish_restoration_of_the_military = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_restoration_of_the_military }
 
 	scripted_button = ttb_reforming_swedish_army_training_button
 
@@ -260,31 +286,37 @@ swedish_restoration_of_the_military = {
 		}
 	}
 	
-	complete = {
-		custom_tooltip = {
-			text = ttb_reforming_swedish_army_progress_succeeds
-			scope:journal_entry = {
-				"scripted_bar_progress(ttb_reforming_swedish_army_progress_bar)" >= 400
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = ttb_reforming_swedish_army_progress_succeeds
+				scope:journal_entry = {
+					"scripted_bar_progress(ttb_reforming_swedish_army_progress_bar)" >= 400
+				}
+			}
+		}
+		effect = {
+			remove_modifier = sweden_outdated_military
+			if = {
+				limit = {
+					has_modifier = sweden_army_investment
+				}
+				remove_modifier = sweden_army_investment
 			}
 		}
 	}
 	
-	on_complete = {
-		remove_modifier = sweden_outdated_military
-		if = {
-			limit = {
-				has_modifier = sweden_army_investment
-			}
-			remove_modifier = sweden_army_investment
-		}
-	}
-	
+
 	weight = 50
-	should_be_pinned_by_default = yes
 }
 swedish_motala_verkstad = {
 	icon = "gfx/interface/icons/invention_icons/corporate_management.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_motala_verkstad }
 
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
@@ -295,29 +327,35 @@ swedish_motala_verkstad = {
 
 	}
 
-	complete = {
-		has_technology_researched = mechanical_tools
-		s:STATE_SVEALAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_tooling_workshop
-					level >= 4
-					occupancy > 0.50
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			has_technology_researched = mechanical_tools
+			s:STATE_SVEALAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_tooling_workshop
+						level >= 4
+						occupancy > 0.50
+					}
 				}
 			}
 		}
+		effect = {
+			trigger_event = { id = sweden_flavor.7 }
+			set_variable = ttb_snilleindustri_mortala
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.7 }
-		set_variable = ttb_snilleindustri_mortala
-	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 swedish_glasriket = {
 	icon = "gfx/interface/icons/goods_icons/glass.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_glasriket }
 
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
@@ -328,68 +366,83 @@ swedish_glasriket = {
 
 	}
 
-	complete = {
-		has_technology_researched = crystal_glass
-		s:STATE_GOTALAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_glassworks
-					level >= 4
-					occupancy > 0.50
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_GOTALAND
+			has_technology_researched = crystal_glass
+			s:STATE_GOTALAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_glassworks
+						level >= 4
+						occupancy > 0.50
+					}
 				}
 			}
 		}
+		effect = {
+			trigger_event = { id = sweden_flavor.8 }
+			set_variable = ttb_snilleindustri_glasriket
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.8 }
-		set_variable = ttb_snilleindustri_glasriket
-	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 swedish_sundsvall_timber = {
 	icon = "gfx/interface/icons/goods_icons/wood.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_sundsvall_timber }
+	context = country
 
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
 		owns_entire_state_region = STATE_NORRLAND
 	}
 
-	complete = {
-		s:STATE_NORRLAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_logging_camp
-					level >= 6
-					occupancy > 0.50
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_NORRLAND
+			s:STATE_NORRLAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_logging_camp
+						level >= 6
+						occupancy > 0.50
+					}
+				}
+			}
+			s:STATE_NORRLAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_furniture_manufactory
+						level >= 1
+						occupancy > 0.50
+					}
 				}
 			}
 		}
-		s:STATE_NORRLAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_furniture_manufactory
-					level >= 1
-					occupancy > 0.50
-				}
+		effect = {
+			trigger_event = { id = sweden_flavor.9 }
+			add_journal_entry = {
+				type = swedish_timber_export
 			}
 		}
 	}
-	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.9 }
-		add_journal_entry = {
-			type = swedish_timber_export
-		}
-	}
+
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 swedish_gothenburg_port_expansion = {
 	icon = "gfx/interface/icons/invention_icons/urbanization.dds"
 	group = je_group_technology
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_gothenburg_port_expansion }
 
 	is_shown_when_inactive = {
 	    owns_entire_state_region = STATE_GOTALAND
@@ -407,29 +460,35 @@ swedish_gothenburg_port_expansion = {
 		}
 	}
 
-	complete = {
-		has_technology_researched = railways
-		s:STATE_GOTALAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_urban_center
-					level >= 5
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_GOTALAND
+			has_technology_researched = railways
+			s:STATE_GOTALAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_urban_center
+						level >= 5
+					}
 				}
 			}
 		}
-		
+		effect = {
+			trigger_event = { id = sweden_flavor.16 }
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.16 }
-	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_malmo_industrial_boom = {
 	icon = "gfx/interface/icons/invention_icons/urbanization.dds"
 	group = je_group_technology
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_malmo_industrial_boom }
 
 	is_shown_when_inactive = {
 	    owns_entire_state_region = STATE_SCANIA
@@ -447,29 +506,36 @@ swedish_malmo_industrial_boom = {
 		}
 	}
 
-	complete = {
-		has_technology_researched = railways
-		s:STATE_SCANIA = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_urban_center
-					level >= 5
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_SCANIA
+			has_technology_researched = railways
+			s:STATE_SCANIA = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_urban_center
+						level >= 5
+					}
 				}
 			}
 		}
+		effect = {
+			trigger_event = { id = sweden_flavor.17 }
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.17 }
-	}
 	weight = 50
-	should_be_pinned_by_default = yes
 	
 }
 
 swedish_stockholm_urban_growth = {
 	icon = "gfx/interface/icons/invention_icons/urbanization.dds"
 	group = je_group_technology
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_stockholm_urban_growth }
 
 	is_shown_when_inactive = {
 	    owns_entire_state_region = STATE_SVEALAND
@@ -487,67 +553,84 @@ swedish_stockholm_urban_growth = {
 		}
 	}
 
-	complete = {
-		has_technology_researched = railways
-		s:STATE_SVEALAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_urban_center
-					level >= 10
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_SVEALAND
+			has_technology_researched = railways
+			s:STATE_SVEALAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_urban_center
+						level >= 10
+					}
 				}
 			}
 		}
+		effect = {
+			trigger_event = { id = sweden_flavor.18 }
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.18 }
-	}
 	weight = 50
-	should_be_pinned_by_default = yes
 }
 swedish_timber_export = {
 	icon = "gfx/interface/icons/goods_icons/wood.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_timber_export }
+	context = country
 
 	is_shown_when_inactive = {
+		# This follow-up is added by swedish_sundsvall_timber, not automatically.
+		always = no
 	}
 	
 	possible = {
 	}
 
-	complete = {
-		s:STATE_NORRLAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_logging_camp
-					level >= 10
-					occupancy > 0.50
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_NORRLAND
+			s:STATE_NORRLAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_logging_camp
+						level >= 10
+						occupancy > 0.50
+					}
+				}
+			}
+			s:STATE_NORRLAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_furniture_manufactory
+						level >= 3
+						occupancy > 0.50
+					}
 				}
 			}
 		}
-		s:STATE_NORRLAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_furniture_manufactory
-					level >= 3
-					occupancy > 0.50
-				}
-			}
+		effect = {
+			trigger_event = { id = sweden_flavor.14 }
+			set_variable = ttb_snilleindustri_timber
 		}
 	}
 
-	on_complete = {
-		trigger_event = { id = sweden_flavor.14 }
-		set_variable = ttb_snilleindustri_timber
-	}
 
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_folkhemmet = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_folkhemmet }
 
 	is_shown_when_inactive = {
 		owns_entire_state_region = STATE_SVEALAND
@@ -560,23 +643,28 @@ swedish_folkhemmet = {
 		}
 	}
 
-	complete = {
-		institution_investment_level = {
-			institution = institution_social_security
-			value = 4
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			institution_investment_level = {
+				institution = institution_social_security
+				value >= 4
+			}
 		}
-	
-	}
-	on_complete = {
-		trigger_event = { id = sweden_flavor.12 }
+		effect = {
+			trigger_event = { id = sweden_flavor.12 }
+		}
 	}
 	weight = 75
-	should_be_pinned_by_default = yes
 }
 
 swedish_iron_industry = {
 	icon = "gfx/interface/icons/goods_icons/prestige_goods/swedish_bar_iron_prestige.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_iron_industry }
 
 	is_shown_when_inactive = {
 		owns_entire_state_region = STATE_SVEALAND
@@ -588,80 +676,99 @@ swedish_iron_industry = {
 		has_technology_researched = mechanical_tools
 	}
 
-	complete = {
-		has_technology_researched = watertube_boiler
-		has_technology_researched = bessemer_process
-		s:STATE_SVEALAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_iron_mine
-					level >= 8
-					occupancy > 0.75
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			has_technology_researched = watertube_boiler
+			has_technology_researched = bessemer_process
+			s:STATE_SVEALAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_iron_mine
+						level >= 8
+						occupancy > 0.75
+					}
+				}
+			}
+			s:STATE_NORRLAND = {
+			    any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_iron_mine
+						level >= 4
+						occupancy > 0.50
+					}
 				}
 			}
 		}
-		s:STATE_NORRLAND = {
-		    any_scope_state = {
-				any_scope_building = {
-					is_building_type = building_iron_mine
-					level >= 4
-					occupancy > 0.50
-				}
-			}
+		effect = {
+			trigger_event = { id = sweden_flavor.11 }
+			set_variable = ttb_snilleindustri_iron
 		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.11 }
-		set_variable = ttb_snilleindustri_iron
-	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_retake_finland = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	group = je_group_foreign_affairs
+	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
 
-	complete = {
-		owns_entire_state_region = STATE_ALAND
-		owns_entire_state_region = STATE_UUSIMAA
-		owns_entire_state_region = STATE_OSTROBOTHNIA
-		owns_entire_state_region = STATE_OULU
-		owns_entire_state_region = STATE_KUOPIO
-		owns_entire_state_region = STATE_WEST_KARELIA
-	}
-	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.10 }
-		add_journal_entry = {
-			type = swedish_reklam_the_eastern_land
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_ALAND
+			owns_entire_state_region = STATE_UUSIMAA
+			owns_entire_state_region = STATE_OSTROBOTHNIA
+			owns_entire_state_region = STATE_OULU
+			owns_entire_state_region = STATE_KUOPIO
+			owns_entire_state_region = STATE_WEST_KARELIA
+		}
+		effect = {
+			trigger_event = { id = sweden_flavor.10 }
+			add_journal_entry = {
+				type = swedish_reklam_the_eastern_land
+			}
 		}
 	}
+
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_reklam_the_eastern_land = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	group = je_group_foreign_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_reklam_the_eastern_land }
 
-	complete = {
-		owns_entire_state_region = STATE_INGRIA
-		owns_entire_state_region = STATE_TALINN
-		owns_entire_state_region = STATE_RIGA
-		owns_entire_state_region = STATE_TARTU
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			owns_entire_state_region = STATE_INGRIA
+			owns_entire_state_region = STATE_TALINN
+			owns_entire_state_region = STATE_RIGA
+			owns_entire_state_region = STATE_TARTU
+		}
+		effect = {
+			trigger_event = { id = sweden_flavor.37 }
+		}
 	}
 	
-	on_complete = {
-		trigger_event = { id = sweden_flavor.37 }
-	}
 	weight = 100
 }
 
 swedish_snilleindustri = {
 	icon = "gfx/interface/icons/invention_icons/telephone.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_snilleindustri }
 
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
@@ -672,35 +779,41 @@ swedish_snilleindustri = {
 		has_technology_researched = rotary_valve_engine
 	}
 
-	complete = {
-		custom_tooltip ={
-			text = snilleindustri_mortala_complete
-			has_variable = ttb_snilleindustri_mortala
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			custom_tooltip ={
+				text = snilleindustri_mortala_complete
+				has_variable = ttb_snilleindustri_mortala
+			}
+			custom_tooltip ={
+				text = snilleindustri_glasriket_complete
+				has_variable = ttb_snilleindustri_glasriket
+			}
+			custom_tooltip ={
+				text = snilleindustri_timber_complete
+				has_variable = ttb_snilleindustri_timber
+			}
+			custom_tooltip ={
+				text = snilleindustri_iron_complete
+				has_variable = ttb_snilleindustri_iron
+			}
+			has_technology_researched = electrical_generation
 		}
-		custom_tooltip ={
-			text = snilleindustri_glasriket_complete
-			has_variable = ttb_snilleindustri_glasriket
+		effect = {
+			trigger_event = { id = sweden_flavor.38 }
 		}
-		custom_tooltip ={
-			text = snilleindustri_timber_complete
-			has_variable = ttb_snilleindustri_timber
-		}
-		custom_tooltip ={
-			text = snilleindustri_iron_complete
-			has_variable = ttb_snilleindustri_iron
-		}
-		has_technology_researched = electrical_generation
-	}
-	on_complete = {
-		trigger_event = { id = sweden_flavor.38 }
 	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_the_forestry_act = {
 	icon = "gfx/interface/icons/ig_icons/rural_folk.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_forestry_act }
 
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
@@ -712,30 +825,35 @@ swedish_the_forestry_act = {
 		has_technology_researched = steam_donkey
 	}
 
-	complete = {
-		has_technology_researched = threshing_machine
-		OR = {
-			ig:ig_rural_folk = {
-				is_in_government = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			has_technology_researched = threshing_machine
+			OR = {
+				ig:ig_rural_folk = {
+					is_in_government = yes
+				}
+				ig:ig_intelligentsia = {
+					is_in_government = yes
+				}
 			}
-			ig:ig_intelligentsia = {
-				is_in_government = yes
-			}
+		}
+		effect = {
+			add_modifier = sweden_forestry_act
 		}
 	}
 	
-	on_complete = {
-		add_modifier = sweden_forestry_act
-	}
 	weight = 100
-	should_be_pinned_by_default = yes
 }
 
 swedish_nordic_monarchy = {
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
 
-	should_be_pinned_by_default = yes
 	weight = 1000
 
 
@@ -773,24 +891,38 @@ swedish_nordic_monarchy = {
 		}
 	}
 
-	fail = {
-		NOT = {
-			has_law = law_type:law_monarchy
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = ttb_port_je_failure_conclusion
+		flags = { fails_subgoal }
+		trigger = {
+			NOT = {
+				has_law = law_type:law_monarchy
+			}
 		}
+		effect = { }
 	}
 
 	timeout = 10960
-	on_timeout = {
-		if = {
-			limit = { 
-				scope:journal_entry = {
-					"scripted_bar_progress(crowns_control_progress_bar)" >= 700
+	outcome = {
+		header = ttb_port_je_timeout_header
+		effect_header = ttb_port_je_timeout_effect_header
+		conclusion_desc = ttb_port_je_timeout_conclusion
+		flags = { timeout }
+		effect = {
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 700
+					}
 				}
+				trigger_event = { id = sweden_crown.2 popup = yes }
 			}
-			trigger_event = { id = sweden_crown.2 popup = yes }
-		}
-		else = {
-			trigger_event = { id = sweden_crown.8 popup = yes }
+			else = {
+				trigger_event = { id = sweden_crown.8 popup = yes }
+			}
 		}
 	}
 }

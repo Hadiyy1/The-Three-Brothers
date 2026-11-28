@@ -1,0 +1,16 @@
+﻿# Either journal may reach its outcome first. Emit at most one native verdict.
+ttb_den_springtime_victory = {
+	if = {
+		limit = { ttb_springtime_verdict_pending = yes }
+		trigger_event = { id = peoples_springtime.7 }
+	}
+}
+
+ttb_den_springtime_defeat = {
+	if = {
+		limit = { ttb_springtime_verdict_pending = yes }
+		# Native .8 accepts this handoff and consumes it in its immediate effect.
+		set_variable = red_summer_the_revolution_vanquished
+		trigger_event = { id = peoples_springtime.8 }
+	}
+}

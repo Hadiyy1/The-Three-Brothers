@@ -1,6 +1,6 @@
 ﻿l_english:
  # War Names
- first_schleswig_war: "First Schelswig War"
+ first_schleswig_war: "First Schleswig War"
  # Ideologies
  ideology_nordic_pan_nationalist: "Nordic Pan-Nationalist"
  ideology_nordic_pan_nationalist_desc: "I am Scandinavian."
@@ -26,6 +26,10 @@
  failure_pan_scan_tt: "The #v Pan-Scandinavian#! Movement fizzles away."
  scandinavianism_progress_succeeds: "The #v Pan-Scandinavian#! Movement has reached #v 350#! Progress"
  pan_scandinavism_suceeds_tt: "#v Pan-Scandinavianism#! dominates society"
+ succesful_sca_movement: "The Scandinavian movement had a great impact on our society."
+ sca_effects_most: "Pan-Scandinavian ideals strongly influenced our nation."
+ sca_effects_avg: "Pan-Scandinavian ideals moderately influenced our nation."
+ sca_effects_least: "Pan-Scandinavian ideals had a minor influence on our nation."
 
  scandinavia_monetary_union: "The Scandinavian Monetary Union"
  scandinavia_monetary_union_reason: "The Scandinavian Monetary Union is a proposed monetary union for the Scandinavian region. It aims to establish a common currency unit, the krone/krona, based on the gold standard."
@@ -55,9 +59,9 @@
  je_springtime_of_the_peoples_den: "Springtime of the Peoples"
  je_springtime_of_the_peoples_den_reason: "The call for liberal revolution is spreading throughout Denmark."
  
- denmark_rise_of_holstein_nationalism: "Schelswig-Holsteinism"
+ denmark_rise_of_holstein_nationalism: "The Schleswig-Holstein Uprising"
  #denmark_rise_of_holstein_nationalism_on_complete_reason: "Won"
- denmark_rise_of_holstein_nationalism_reason: "Nationalism is on rise in Schelswig-Holstein and it has become clearer and clearer by the day that the government"
+ denmark_rise_of_holstein_nationalism_reason: "Petitions from the two duchies call for a common constitution. Holstein belongs to the German Confederation, and the movement in Kiel wants Schleswig admitted alongside it. Copenhagen intends to preserve the king’s authority in both duchies."
  has_enacted_a_more_democratic_constitution: "Denmark has begun to enact or has enacted a more democratic constitution (Denmark holds elections)."
  is_not_in_diplo_play_or_trying_to_do_one_against_sch_hol: "Denmark isn't in a diplomatic play or is in a diplomatic play to reduce autonomy against Holstein or Schelswig."
  both_sch_and_hol_has_researched_nationalism: "Both Schelswig and Holstein has researched nationalism."
@@ -283,7 +287,6 @@
  prestige_good_carlsberg_beer: "Carlsberg Pilsner"
  prestige_volvo_ov4: "Volvo ÖV4"
 
- August: "August"
  # Modifiers
  denmark_national_humiliation: "The National Humiliation"
  denmark_national_humiliation_desc: "The loss of much of the richer regions of Denmark has caused a great national humiliation for us."

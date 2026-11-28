@@ -177,7 +177,7 @@ finland_flavor.3 = {
 		name = finland_flavor.3.a
 		default_option = yes
 		scope:the_conflict_state = {
-			add_radicals = {
+			add_radicals_in_state = {
 				culture = cu:swedish
 				strata = middle
 				value = 0.1
@@ -194,7 +194,7 @@ finland_flavor.3 = {
 			add = 1
 		}
 		scope:the_conflict_state = {
-			add_radicals = {
+			add_radicals_in_state = {
 				culture = cu:finnish
 				value = 0.05
 			}

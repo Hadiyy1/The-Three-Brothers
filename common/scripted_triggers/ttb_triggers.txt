@@ -7,3 +7,13 @@
 	p:xE3C876 = { owner = root } 
 	p:xBFCC21 = { owner = root } 
 }
+
+ttb_can_cede_aland_to_sweden = {
+	exists = c:SWE
+	exists = scope:aland_scope
+	scope:aland_scope ?= { owner = root }
+}
+
+ttb_uprising_over = {
+	NOT = { any_diplomatic_play = { is_diplomatic_play_type = dp_ttb_joint_uprising } }
+}

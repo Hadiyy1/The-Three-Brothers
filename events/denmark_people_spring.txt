@@ -17,20 +17,9 @@ peoples_springtime_den.1 = {
 	flavor = peoples_springtime_den.1.f
 
 	trigger = {
-		any_interest_group = {
-			is_marginal = no
-			OR = {
-				is_interest_group_type = ig_rural_folk
-				is_interest_group_type = ig_intelligentsia
-				is_interest_group_type = ig_trade_unions
-				is_interest_group_type = ig_petty_bourgeoisie
-				is_interest_group_type = ig_industrialists
-			}
-			has_ideology = ideology:ideology_radical
-			NOT = { has_modifier = denmark_angered_peoples_spring }
-		}
+		any_interest_group = { ttb_den_radical_petition_group = yes }
 		OR = {
-			has_law = law_type:law_autoarchy
+			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
 		}
 		# Give us some proper liberty denmark
@@ -49,17 +38,7 @@ peoples_springtime_den.1 = {
 
 	immediate = {
 		random_interest_group = {
-			limit = {
-				is_marginal = no
-				OR = {
-					is_interest_group_type = ig_rural_folk
-					is_interest_group_type = ig_intelligentsia
-					is_interest_group_type = ig_trade_unions
-					is_interest_group_type = ig_petty_bourgeoisie
-					is_interest_group_type = ig_industrialists
-				}
-				has_ideology = ideology:ideology_radical
-			}
+			limit = { ttb_den_radical_petition_group = yes }
 			save_scope_as = radical_ig
 		}
 	}
@@ -80,75 +59,6 @@ peoples_springtime_den.1 = {
 			name = denmark_concessions_to_stave_off_masses
 			days = short_modifier_time
 		}
-	}
-}
-
-# The Spread
-# Neighboring country has the Journal Entry
-peoples_springtime_den.2 = {
-	type = country_event
-	event_image = {
-		video = "gfx/event_pictures/europenorthamerica_political_extremism.bk2"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/political_extremism"
-
-	icon = "gfx/interface/icons/event_icons/event_protest.dds"
-
-	title = peoples_springtime.2.t
-	desc = peoples_springtime.2.d
-	flavor = peoples_springtime.2.f
-
-	trigger = {
-		# Triggered by peoples_springtime.4
-	}
-
-	duration = 3
-
-	immediate = {
-		random_interest_group = {
-			limit = {
-				is_marginal = no
-				OR = {
-					is_interest_group_type = ig_rural_folk
-					is_interest_group_type = ig_intelligentsia
-					is_interest_group_type = ig_trade_unions
-					is_interest_group_type = ig_petty_bourgeoisie
-					is_interest_group_type = ig_industrialists
-				}
-				leader = {
-					NOT = { has_ideology = ideology:ideology_radical }
-				}
-			}
-			save_scope_as = radical_ig
-		}
-	}
-
-	option = {
-		name = peoples_springtime.2.a
-		scope:radical_ig = {
-			leader = { set_ideology = ideology:ideology_radical 
-			add_modifier = {
-				name = revolutionary_hero
-				days = normal_modifier_time
-			}
-			}
-		}
-	}
-
-    option = {
-		name = peoples_springtime.2.b
-        default_option = yes
-        scope:radical_ig = {
-        	leader = { 
-			    set_ideology = ideology:ideology_radical
-        	add_modifier = {
-        		name = treasonous_traitor
-        		days = normal_modifier_time
-        	}
-			}
-        }
 	}
 }
 
@@ -249,22 +159,7 @@ peoples_springtime_den.4 = {
 	trigger = {
 		has_journal_entry = je_springtime_of_the_peoples_den
 		any_neighbouring_state = {
-			owner = {
-				has_technology_researched = egalitarianism
-				any_interest_group = {
-					is_powerful = yes
-					OR = {
-						is_interest_group_type = ig_rural_folk
-						is_interest_group_type = ig_intelligentsia
-						is_interest_group_type = ig_trade_unions
-						is_interest_group_type = ig_petty_bourgeoisie
-						is_interest_group_type = ig_industrialists
-					}
-					leader = {
-						NOT = { has_ideology = ideology:ideology_radical }
-					}
-				}
-			}
+			owner = { ttb_can_receive_springtime_propagation = yes }
 		}
 		any_interest_group = {
 			leader = { has_ideology = ideology:ideology_radical }
@@ -277,22 +172,7 @@ peoples_springtime_den.4 = {
 		name = peoples_springtime.4.a
 		random_neighbouring_state = {
 			limit = {
-				owner = {
-					has_technology_researched = egalitarianism
-					any_interest_group = {
-						is_powerful = yes
-						OR = {
-							is_interest_group_type = ig_rural_folk
-							is_interest_group_type = ig_intelligentsia
-							is_interest_group_type = ig_trade_unions
-							is_interest_group_type = ig_petty_bourgeoisie
-							is_interest_group_type = ig_industrialists
-						}
-						leader = {
-							NOT = { has_ideology = ideology:ideology_radical }
-						}
-					}
-				}
+				owner = { ttb_can_receive_springtime_propagation = yes }
 			}
 			owner = {
 				trigger_event = {
@@ -316,7 +196,7 @@ peoples_springtime_den.4 = {
 		name = peoples_springtime.4.b
 		every_interest_group = {
 			limit = {
-				leader = { has_ideology = ideology_radical }
+				leader = { has_ideology = ideology:ideology_radical }
 			}
 			add_modifier = {
 				name = constrained_the_revolution
@@ -344,9 +224,9 @@ peoples_springtime_den.5 = {
 	flavor = peoples_springtime.5.f
 
 	trigger = {
-		has_journal_entry = je_springtime_of_the_peoples
+		has_journal_entry = je_springtime_of_the_peoples_den
 		any_interest_group = {
-			leader = { has_ideology = ideology_radical }
+			leader = { has_ideology = ideology:ideology_radical }
 			ig_approval <= unhappy
 		}
 	}
@@ -369,70 +249,6 @@ peoples_springtime_den.5 = {
 		    limit = { is_capital = yes }
 			add_loyalists_in_state = {
 				value = very_large_radicals
-			}
-		}
-		default_option = yes
-	}
-}
-
-# End of the Springtime of the Peoples
-peoples_springtime_den.6 = {
-	type = country_event
-	event_image = {
-		video = "gfx/event_pictures/europenorthamerica_political_extremism.bk2"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/europenorthamerica/political_extremism"
-
-	icon = "gfx/interface/icons/event_icons/event_protest.dds"
-
-	title = peoples_springtime.6.t
-	desc = peoples_springtime.6.d
-	flavor = peoples_springtime.6.f
-
-	trigger = {
-		OR = {
-			has_variable = completed_peoples_stringtime
-			has_journal_entry = je_springtime_of_the_peoples_den
-		}
-		has_global_variable = peoples_springtime_happening
-		NOT = { has_global_variable = peoples_springtime_recent }
-		NOT = {
-			any_country = {
-				has_variable = completed_peoples_stringtime_recent
-			}
-		}
-
-	}
-
-	duration = 3
-
-	option = {
-		name = peoples_springtime.6.a
-		custom_tooltip = peoples_springtime.6.a.tt
-		hidden_effect = {
-			if = {
-				limit = {
-					NOT = { has_global_variable = peoples_springtime_happened }
-				}
-				every_country = {
-					limit = {
-						OR = {
-							has_journal_entry = je_springtime_of_the_peoples
-							has_variable = completed_peoples_stringtime
-						}
-						NOT = { this = root }
-					}
-					trigger_event = {
-						id = peoples_springtime.6
-						days = 1
-					}
-				}
-			}
-			set_global_variable = {
-				name = peoples_springtime_happened
-				value = yes
 			}
 		}
 		default_option = yes

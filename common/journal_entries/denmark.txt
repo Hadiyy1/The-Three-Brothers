@@ -3,6 +3,7 @@ denmark_return_of_danish_dominance = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 	
 	group = je_group_historical_content
+	activation_description = { custom_tooltip = ttb_je_at_start_denmark }
 
 	immediate = {
 		root = { save_scope_as = den_scope }
@@ -20,37 +21,40 @@ denmark_return_of_danish_dominance = {
 	# 	c:HOL = { is_subject_of = c:DEN }
 	# }
 	
-	complete = {
-		custom_tooltip = {
-			text = je_danish_unitary_state_complete_trigger_tt
-			
-			owns_the_lands_of_schelswig_and_holstein = yes
-			
-			NOT = { exists = c:HOL }
-			NOT = { exists = c:SCH }
-			
-			is_at_war = no
-			is_diplomatic_play_committed_participant = no
-		}
-	}
-	
-	on_complete = {
-		trigger_event = { id = denmark_flavor.2 }
-		show_as_tooltip = {
-			add_loyalists = {
-				culture = cu:danish
-				pop_type = aristocrats
-				value = 0.2
-			}
-			add_modifier = {
-				name = denmark_unification_time
-				days = normal_modifier_time
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_danish_unitary_state_complete_trigger_tt
+
+				owns_the_lands_of_schelswig_and_holstein = yes
+
+				NOT = { exists = c:HOL }
+				NOT = { exists = c:SCH }
+
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
 			}
 		}
+		effect = {
+			trigger_event = { id = denmark_flavor.2 }
+			show_as_tooltip = {
+				add_loyalists = {
+					culture = cu:danish
+					pop_type = aristocrats
+					value = 0.2
+				}
+				add_modifier = {
+					name = denmark_unification_time
+					days = normal_modifier_time
+				}
+			}
+		}
 	}
-	on_fail = {
-		trigger_event = { id = denmark_flavor.1 }
-	}
+
 	
 	on_monthly_pulse = {
 		#events = {
@@ -64,29 +68,38 @@ denmark_return_of_danish_dominance = {
 		}
 	}
 	
-	fail = {
-		custom_tooltip = {
-			text = has_no_control_over_holstein_or_scania
-			NOT = { has_variable = is_in_holstein_war }
-			c:HOL = { NOT = { is_subject_of = c:DEN } }
-			NOT = {
-				any_scope_state = {
-					OR = {
-						state_region = s:STATE_SCHLESWIG_HOLSTEIN
-						state_region = s:STATE_SCANIA
-					}
-					owner = {
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = ttb_port_je_failure_conclusion
+		flags = { fails_subgoal }
+		trigger = {
+			custom_tooltip = {
+				text = has_no_control_over_holstein_or_scania
+				ttb_uprising_over = yes
+				c:HOL ?= { NOT = { is_subject_of = root } }
+				NOT = {
+					any_scope_state = {
 						OR = {
-							c:DEN = THIS
-							is_subject_of = c:DEN
+							state_region = s:STATE_SCHLESWIG_HOLSTEIN
+							state_region = s:STATE_SCANIA
+						}
+						owner = {
+							OR = {
+								c:DEN = THIS
+								is_subject_of = c:DEN
+							}
 						}
 					}
 				}
 			}
 		}
+		effect = {
+			trigger_event = { id = denmark_flavor.1 }
+		}
 	}
 	
-	should_be_pinned_by_default = yes
 	weight = 100
 }
 # Schleswig-Holsteinism
@@ -95,16 +108,24 @@ denmark_rise_of_holstein_nationalism = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_denmark_rise_of_holstein_nationalism }
 	
 	is_shown_when_inactive = {
+		exists = c:DEN
 		exists = c:HOL
 		exists = c:SCH
-		c:HOL = THIS
+		NOT = { exists = c:SHL }
+		this = c:HOL
 		c:SCH = { is_subject_of = c:DEN }
 		c:HOL = { is_subject_of = c:DEN }
 	}
 	
 	possible = {
+		exists = c:DEN
+		exists = c:HOL
+		exists = c:SCH
+		is_subject_type = subject_type_personal_union
+		c:SCH = { is_subject_type = subject_type_personal_union }
 		c:DEN = {
 			custom_tooltip = {
 				text = has_enacted_a_more_democratic_constitution
@@ -120,27 +141,7 @@ denmark_rise_of_holstein_nationalism = {
 					}
 				}
 			}
-			custom_tooltip = {
-				text = is_not_in_diplo_play_or_trying_to_do_one_against_sch_hol
-				OR = {
-					NOT = {
-						any_diplomatic_play = {
-							any_scope_play_involved = { this ?= c:DEN }
-						}
-					}
-					any_diplomatic_play = {
-						initiator_is ?= c:DEN
-						OR = {
-							target_is ?= c:SCH
-							target_is ?= c:HOL
-						}
-						OR = {
-							has_play_goal = annex_country
-							has_play_goal = make_puppet
-						}
-					}
-				}
-			}
+			is_diplomatic_play_committed_participant = no
 		}
 		custom_tooltip = {
 			text = both_sch_and_hol_has_researched_nationalism
@@ -156,159 +157,93 @@ denmark_rise_of_holstein_nationalism = {
 			}
 			has_technology_researched = nationalism
 		}
-		custom_tooltip = {
-			text = both_sch_and_hol_arent_in_diplo_play
-			NOT = {
-				any_diplomatic_play = {
-					OR = {
-						initiator_is ?= c:SCH
-						#target_is = c:SCH
-						initiator_is ?= c:HOL
-						#target_is = c:HOL
-					}
-				}
-			}
-		}
+		c:SCH = { is_diplomatic_play_committed_participant = no }
+		is_diplomatic_play_committed_participant = no
 	}
-	
-	complete = {
-		is_subject = no
-		NOT = {
-			any_diplomatic_play = {
-				initiator_is ?= c:HOL
-				target_is ?= c:DEN
-			}
-		}
-	}
-	fail = {
-		is_subject = yes
-		NOT = {
-			any_diplomatic_play = {
-				initiator_is ?= c:HOL
-				target_is ?= c:DEN
-			}
-		}
-	}
+
 	immediate = {
 		c:DEN = {
-			trigger_event = {
-				id = denmark_flavor.7
-			}
-			# Just to give leeway
-			set_variable = {
-				name = is_in_holstein_war
-				years = 5
-			}
+			trigger_event = { id = denmark_flavor.7 }
 		}
-		trigger_event = {
-			id = denmark_flavor.5
+		trigger_event = { id = denmark_flavor.5 }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_duchies_united
+		trigger = {
+			ttb_uprising_over = yes
+			exists = c:DEN
+			exists = c:SCH
+			c:SCH ?= { is_subject = no }
+			OR = { is_subject = no is_subject_of = c:DEN }
+		}
+		effect = {
+			c:DEN ?= {
+				trigger_event = { id = denmark_flavor.9 }
+			}
+			if = {
+				limit = { is_player = no c:SCH = { is_player = yes } }
+				c:SCH = { ttb_unite_duchies = { OTHER = HOL } }
+			}
+			else = { ttb_unite_duchies = { OTHER = SCH } }
 		}
 	}
-	
-	on_complete = {
-		c:DEN = {
-			remove_variable = is_in_holstein_war
-			trigger_event = {
-				id = denmark_flavor.9
-			}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = ttb_duchies_under_crown
+		flags = { fails_subgoal }
+		trigger = {
+			ttb_uprising_over = yes
+			exists = c:DEN
+			exists = c:SCH
+			c:SCH ?= { is_subject_of = c:DEN }
+			is_subject_of = c:DEN
 		}
-		c:HOL = {
-			trigger_event = {
-				id = denmark_flavor.8
-			}
-		}
-		c:SCH = {
-			trigger_event = {
-				id = denmark_flavor.8
-			}
-		}
-		add_loyalists = {
-			culture = cu:north_german
-			value = 0.25
-		}
-	}
-	
-	on_fail = {
-		# Make this make you union subject
-		custom_tooltip = recreation_of_the_unions_over_sch_hol
-		c:DEN = {
-			trigger_event = {
-				id = denmark_flavor.8
-			}
-		}
-		c:HOL = {
-			trigger_event = {
-				id = denmark_flavor.9
-			}
-		}
-		c:SCH = {
-			trigger_event = {
-				id = denmark_flavor.9
-			}
-		}
-		hidden_effect = {
+		effect = {
 			c:DEN = {
-				remove_variable = is_in_holstein_war
-				create_diplomatic_pact = {
-					country = c:SCH
-					type = personal_union
-				}
-				create_diplomatic_pact = {
-					country = c:HOL
-					type = personal_union
-				}
+				trigger_event = { id = denmark_flavor.8 }
 			}
-		}
-		add_radicals = {
-			culture = cu:north_german
-			value = 0.05
+			trigger_event = { id = denmark_flavor.9 }
+			c:SCH = { trigger_event = { id = denmark_flavor.9 } }
+			add_radicals = { culture = cu:north_german value = 0.05 }
 		}
 	}
-	
-	timeout = 1135
-	on_timeout = {
-		custom_tooltip = recreation_of_the_unions_over_sch_hol
-		c:DEN = {
-			trigger_event = {
-				id = denmark_flavor.8
+
+	# Another sovereign may remove a participant before the play is settled.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			ttb_uprising_over = yes
+			OR = {
+				NOT = { exists = c:DEN }
+				NOT = { exists = c:SCH }
+				AND = { is_subject = yes NOT = { is_subject_of = c:DEN } }
+				AND = { is_subject = no c:SCH ?= { is_subject_of = c:DEN } }
+				c:SCH ?= { is_subject = yes NOT = { is_subject_of = c:DEN } }
 			}
 		}
-		c:HOL = {
-			trigger_event = {
-				id = denmark_flavor.9
-			}
-		}
-		c:SCH = {
-			trigger_event = {
-				id = denmark_flavor.9
-			}
-		}
-		hidden_effect = {
-			c:DEN = {
-				remove_variable = is_in_holstein_war
-				create_diplomatic_pact = {
-					country = c:SCH
-					type = personal_union
-				}
-				create_diplomatic_pact = {
-					country = c:HOL
-					type = personal_union
-				}
-			}
-		}
+		effect = { }
 	}
-	
+
 	weight = 100
 }
 je_springtime_of_the_peoples_den = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 	
 	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_je_springtime_of_the_peoples_den }
 	
 	is_shown_when_inactive = {
 	    has_technology_researched = egalitarianism
 		exists = c:DEN
-		c:DEN = THIS
+		this = c:DEN
 	}
 
 	possible = {
@@ -335,82 +270,83 @@ je_springtime_of_the_peoples_den = {
 		trigger_event = { id = 1848.4 }
 	}
 
-	complete = {
-		custom_tooltip = {
-			text = je_springtime_of_the_peoples_tt_1
-			always = no
-		}
-        AND = {
-			any_interest_group = {
-				is_in_government = yes
-				leader = { has_ideology = ideology:ideology_radical }
-			}
-			NOT = { has_law = law_type:law_monarchy }
-			OR = {
-				has_law = law_type:law_census_voting
-				has_law = law_type:law_universal_suffrage
-			}
-		}			
-	}
-	
-	on_complete = {
-		set_variable = {
-			name = completed_peoples_stringtime
-		}
-		set_variable = {
-			name = completed_peoples_stringtime_recent
-			days = short_modifier_time
-		}
-		trigger_event = { id = peoples_springtime.7 }
-	}
-
-	fail = {
-		trigger_if = {
-			limit = {
-				exists = var:springtime_timer_var
-			}
-			custom_tooltip = { 
-				text = springtime_of_the_peoples_timer_tt
-				var:springtime_timer_var >= 12
-			}
-		}
-		trigger_else = {
-			custom_tooltip = { 
-				text = springtime_of_the_peoples_timer_dummy_tt
-				always = no
-			}
-		}
-		AND = {
-			scope:radical_movement_scope ?= {
-				political_movement_support <= 0.10
-				is_being_suppressed = yes
-			}
-			NOT = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
+		trigger = {
+	        AND = {
 				any_interest_group = {
+					is_in_government = yes
 					leader = { has_ideology = ideology:ideology_radical }
-					is_marginal = no
 				}
-				any_scope_character = {
-					has_ideology = ideology:ideology_radical
-					has_role = agitator
+				NOT = { has_law = law_type:law_monarchy }
+				OR = {
+					has_law = law_type:law_census_voting
+					has_law = law_type:law_universal_suffrage
 				}
 			}
 		}
+		effect = {
+			ttb_den_springtime_victory = yes
+		}
 	}
 
-	on_fail = {
-		set_variable = {
-			name = completed_peoples_stringtime
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = ttb_port_je_failure_conclusion
+		flags = { fails_subgoal }
+		trigger = {
+			trigger_if = {
+				limit = {
+					exists = var:springtime_timer_var
+				}
+				custom_tooltip = {
+					text = springtime_of_the_peoples_timer_tt
+					var:springtime_timer_var >= 12
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = springtime_of_the_peoples_timer_dummy_tt
+					always = no
+				}
+			}
+			AND = {
+				scope:radical_movement_scope ?= {
+					political_movement_support <= 0.10
+					is_being_suppressed = yes
+				}
+				NOT = {
+					any_interest_group = {
+						leader = { has_ideology = ideology:ideology_radical }
+						is_marginal = no
+					}
+					any_scope_character = {
+						has_ideology = ideology:ideology_radical
+						has_role_of_type = agitator
+					}
+				}
+			}
 		}
-		set_variable = {
-			name = completed_peoples_stringtime_recent
-			days = short_modifier_time
+		effect = {
+			ttb_den_springtime_defeat = yes
 		}
-		trigger_event = { id = peoples_springtime.8 }
 	}
 
-	on_timeout = {
-		trigger_event = { id = peoples_springtime.8 }
+
+	outcome = {
+		header = ttb_port_je_timeout_header
+		effect_header = ttb_port_je_timeout_effect_header
+		conclusion_desc = ttb_port_je_timeout_conclusion
+		flags = { timeout }
+		effect = {
+			ttb_den_springtime_defeat = yes
+		}
 	}
 
 	on_monthly_pulse = {
@@ -429,7 +365,7 @@ je_springtime_of_the_peoples_den = {
 							}
 							any_scope_character = {
 								has_ideology = ideology:ideology_radical
-								has_role = agitator
+								has_role_of_type = agitator
 							}
 						}
 					}
@@ -456,9 +392,6 @@ je_springtime_of_the_peoples_den = {
 	}
 
 	weight = 10000
-	should_be_pinned_by_default = yes
-
-	inheritable = no
 
 	timeout = 3650
 }

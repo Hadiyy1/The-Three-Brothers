@@ -1,0 +1,86 @@
+﻿# Explicitly opened by Sweden's 1836 history. Country variables persist between
+# the journal, its buttons and its delayed events. No world pulse or tag lookup.
+# Phases: 0 open, 1 lawful inquiry, 2 covert inquiry, 3 report, 4 domestic,
+# 5 paid trial, 6 closed. An established working installation can finish early.
+ttb_jernkontoret = {
+	icon = "gfx/interface/icons/invention_icons/watertube_boiler.dds"
+	group = je_group_technology
+	context = country
+	is_shown_when_inactive = { has_variable = ttb_jk_1836_commission }
+	possible = { has_variable = ttb_jk_1836_commission }
+	activation_description = { custom_tooltip = { text = ttb_jk_start_tt has_variable = ttb_jk_1836_commission } }
+
+	immediate = {
+		remove_variable = ttb_jk_1836_commission
+		set_variable = { name = ttb_jk_phase value = 0 }
+		set_variable = { name = ttb_jk_months value = 0 }
+		set_variable = ttb_jk_offer_pending
+		trigger_event = { id = ttb_jernkontoret.1 days = 1 popup = yes }
+	}
+
+	scripted_button = ttb_jk_consider
+	scripted_button = ttb_jk_fund
+	scripted_button = ttb_jk_close
+
+	current_value = { value = root.var:ttb_jk_months }
+	goal_add_value = { value = 6 }
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = { trigger = { NOT = { ttb_jk_has_site = yes } } desc = ttb_jk_status_lost }
+			triggered_desc = { trigger = { var:ttb_jk_phase = 0 } desc = ttb_jk_status_open }
+			triggered_desc = { trigger = { var:ttb_jk_phase <= 3 } desc = ttb_jk_status_inquiry }
+			triggered_desc = { trigger = { var:ttb_jk_phase = 4 } desc = ttb_jk_status_prepare }
+			desc = ttb_jk_status_trial
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { var:ttb_jk_phase = 5 }
+				if = {
+					limit = { ttb_jk_operating = yes }
+					change_variable = { name = ttb_jk_months add = 1 }
+				}
+				else = { set_variable = { name = ttb_jk_months value = 0 } }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_jk_finish
+		trigger = {
+			ttb_jk_operating = yes
+			OR = {
+				var:ttb_jk_phase = 0
+				var:ttb_jk_phase = 4
+				AND = { var:ttb_jk_phase = 5 var:ttb_jk_months >= 6 }
+			}
+		}
+		effect = {
+			if = {
+				limit = { var:ttb_jk_phase = 5 }
+				s:STATE_SVEALAND = {
+					random_scope_state = {
+						limit = { owner = root has_building = building_iron_mine }
+						add_modifier = { name = ttb_jk_published_trials months = 12 }
+					}
+				}
+				trigger_event = { id = ttb_jernkontoret.3 }
+			}
+			else = { trigger_event = { id = ttb_jernkontoret.4 } }
+			ttb_jk_clear_project = yes
+		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_jk_closed
+		trigger = { var:ttb_jk_phase = 6 }
+		effect = { ttb_jk_clear_project = yes }
+	}
+	weight = 50
+}

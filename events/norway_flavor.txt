@@ -421,3 +421,25 @@ norway_flavor.11 = {
 
 	}
 }
+
+# Consular Reform Accepted
+# The benefits are applied by sweden_crown.11.b; this event only informs Norway.
+norway_flavor.12 = {
+	type = country_event
+
+	title = norway_flavor.12.t
+	desc = norway_flavor.12.d
+	flavor = norway_flavor.12.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	duration = 3
+
+	option = {
+		name = norway_flavor.12.a
+		default_option = yes
+	}
+}

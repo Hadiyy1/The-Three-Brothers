@@ -66,7 +66,12 @@ crowns_control_progress_bar = {
 	desc = "crowns_control_progress_bar_desc"
 	second_desc = "crowns_control_progress_bar_desc"
 
-	double_sided_bad = yes
+	# 1.15 replaces the old double-sided preset with explicit styling.
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+	marker = yes
 
 	monthly_progress = {
 		add = {
