@@ -269,13 +269,7 @@ sweden_flavor.7 = {
         S:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							this = c:SWE
-							this = c:SCA	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = svea_state
 			}
@@ -473,13 +467,7 @@ sweden_flavor.11 = {
 		S:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							this = c:SWE
-							this = c:SCA	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = svea_state
 			}
@@ -487,13 +475,7 @@ sweden_flavor.11 = {
 		s:STATE_NORRLAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							this = c:SWE
-							this = c:SCA	
-						}
-						
-					}
+					owner = root
 				}
 				save_scope_as = norrland_state
 			}
@@ -860,12 +842,7 @@ sweden_flavor.20 = {
         S:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
-					owner = {
-						OR = {
-							this = c:SWE
-							this = c:SCA
-						}
-					}
+					owner = root
 				}
 				save_scope_as = svea_state
 			}

@@ -56,12 +56,12 @@ finland_fennoman_movement = {
 				add_modifier = {
 					name = finland_language_question_solved
 					days = normal_modifier_time
+					is_decaying = yes
 				}
 				add_loyalists = {
 					culture = cu:finnish
-					value = 0.1
+					value = 0.2
 				}
-				remove_primary_culture = cu:swedish
 			}
 		}
 	}
@@ -82,9 +82,18 @@ finland_fennoman_movement = {
 				id = finland_flavor.2
 			}
 			show_as_tooltip = {
+				add_modifier = {
+					name = finland_language_question_unsolved
+					days = long_modifier_time
+				}
+				add_loyalists = {
+					culture = cu:swedish
+					pop_type = academics
+					value = 0.5
+				}
 				add_radicals = {
 					culture = cu:finnish
-					value = 0.1
+					value = 0.2
 				}
 			}
 		}
