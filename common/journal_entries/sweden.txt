@@ -431,9 +431,7 @@ swedish_sundsvall_timber = {
 		}
 		effect = {
 			trigger_event = { id = sweden_flavor.9 }
-			add_journal_entry = {
-				type = swedish_timber_export
-			}
+			set_variable = ttb_sundsvall_reached
 		}
 	}
 
@@ -584,11 +582,11 @@ swedish_timber_export = {
 	context = country
 
 	is_shown_when_inactive = {
-		# This follow-up is added by swedish_sundsvall_timber, not automatically.
-		always = no
+		has_variable = ttb_sundsvall_reached
 	}
-	
+
 	possible = {
+		has_variable = ttb_sundsvall_reached
 	}
 
 	outcome = {

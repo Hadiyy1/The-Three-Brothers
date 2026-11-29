@@ -45,7 +45,7 @@ denmark_return_of_danish_dominance = {
 				add_loyalists = {
 					culture = cu:danish
 					pop_type = aristocrats
-					value = 0.2
+					value = 0.33
 				}
 				add_modifier = {
 					name = denmark_unification_time

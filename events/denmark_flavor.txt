@@ -113,7 +113,8 @@ denmark_flavor.3 = {
 	
 	trigger = {
 		enacting_any_law = yes	# So it'll now happen only when relevant
-		c:HOL = { is_subject_of = ROOT }
+		exists = c:HOL
+		c:HOL ?= { is_subject_of = ROOT }
 		NOT = { has_modifier = denmark_concessions_to_holstein }
 	}
 	cooldown = { days = normal_modifier_time }
@@ -138,9 +139,9 @@ denmark_flavor.3 = {
 			culture = cu:north_german
 			value = 0.05
 		}
-		c:HOL = {
-			change_relations = { 
-				country = c:DEN
+		c:HOL ?= {
+			change_relations = {
+				country = root
 				value = -20
 			}
 		}
