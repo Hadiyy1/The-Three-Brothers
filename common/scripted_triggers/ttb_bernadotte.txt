@@ -69,3 +69,35 @@ ttb_crown_can_convene_settlement = {
 		}
 	}
 }
+
+ttb_enacting_monarchy_abolition = {
+	country_has_monarchy_law = yes
+	OR = {
+		is_enacting_law = law_type:law_presidential_republic
+		is_enacting_law = law_type:law_parliamentary_republic
+		is_enacting_law = law_type:law_council_republic
+		is_enacting_law = law_type:law_theocracy
+		is_enacting_law = law_type:law_corporate_state
+	}
+}
+
+ttb_can_trigger_royal_coup_plot = {
+	country_has_monarchy_law = yes
+	has_gov_regency = no
+	ig:ig_armed_forces ?= {
+		ig_counts_as_marginal = no
+	}
+}
+
+# The Riksdag of the Estates is an amendment on Oligarchy (ttb_amendment_riksdag_of_the_estates).
+ttb_has_estates_riksdag = {
+	active_law:lawgroup_distribution_of_power ?= {
+		has_amendment = amendment_type:ttb_amendment_riksdag_of_the_estates
+	}
+}
+
+ttb_has_kungsed = {
+	active_law:lawgroup_governance_principles ?= {
+		has_amendment = amendment_type:ttb_amendment_kungsed
+	}
+}

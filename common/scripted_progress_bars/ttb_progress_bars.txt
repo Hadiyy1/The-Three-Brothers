@@ -163,6 +163,16 @@ crowns_control_progress_bar = {
 
 		progress_condition = {
 			limit = {
+				ttb_has_kungsed = yes
+			}
+			add = {
+				desc = "ttb_crown_kungsed_drift"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
 				ruler ?= {
 					popularity >= 50
 				}
@@ -412,6 +422,27 @@ ttb_constitutional_tension_bar = {
 			add = {
 				desc = "ttb_tension_royal_overreach"
 				value = 1.5
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ttb_enacting_monarchy_abolition = yes
+			}
+			add = {
+				desc = "ttb_tension_monarchy_on_trial"
+				value = 3.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ttb_has_kungsed = yes
+				country_has_voting_franchise = yes
+			}
+			add = {
+				desc = "ttb_tension_kungsed_franchise_clash"
+				value = 0.5
 			}
 		}
 

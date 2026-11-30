@@ -68,6 +68,7 @@ sweden_crown.1 = {
 # The Crown Endures (Finale 1: Sovereign Crown)
 sweden_crown.2 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.2.t
 	desc = sweden_crown.2.d
@@ -104,9 +105,13 @@ sweden_crown.2 = {
 		}
 		add_modifier = {
 			name = ttb_bernadotte_sovereign_crown
+			years = 15
 		}
 		scope:swedish_king = {
-			add_modifier = sweden_strong_king
+			add_modifier = {
+				name = sweden_strong_king
+				years = 15
+			}
 		}
 	}
 
@@ -123,9 +128,13 @@ sweden_crown.2 = {
 		}
 		add_modifier = {
 			name = ttb_bernadotte_martial_crown
+			years = 15
 		}
 		scope:swedish_king = {
-			add_modifier = sweden_strong_king
+			add_modifier = {
+				name = sweden_strong_king
+				years = 15
+			}
 		}
 	}
 }
@@ -485,6 +494,7 @@ sweden_crown.7 = {
 # The Crown's Fading Influence (Finale 3: Shadow Crown or Republic)
 sweden_crown.8 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.8.t
 	desc = sweden_crown.8.d
@@ -506,6 +516,7 @@ sweden_crown.8 = {
 		ttb_crown_suppress_royalists = { YEARS = 5 }
 		add_modifier = {
 			name = ttb_bernadotte_shadow_crown
+			years = 15
 		}
 		if = {
 			limit = {
@@ -567,6 +578,7 @@ sweden_crown.8 = {
 # The King's Health
 sweden_crown.9 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.9.t
 	desc = sweden_crown.9.d
@@ -707,6 +719,7 @@ sweden_crown.10 = {
 # The Consulate Question
 sweden_crown.11 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.11.t
 	desc = sweden_crown.11.d
@@ -766,6 +779,7 @@ sweden_crown.11 = {
 # A Pure Flag for Norway
 sweden_crown.12 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.12.t
 	desc = sweden_crown.12.d
@@ -823,6 +837,7 @@ sweden_crown.12 = {
 # The Storting's Defiance
 sweden_crown.13 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.13.t
 	desc = sweden_crown.13.d
@@ -909,6 +924,7 @@ sweden_crown.13 = {
 # The Occupation of the Storting
 sweden_crown.14 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.14.t
 	desc = sweden_crown.14.d
@@ -955,6 +971,7 @@ sweden_crown.14 = {
 # The Karlstad Negotiations: A Union's End?
 sweden_crown.15 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.15.t
 	desc = sweden_crown.15.d
@@ -1031,10 +1048,6 @@ sweden_crown.15 = {
 			add_loyalists = {
 				value = 0.10
 			}
-			change_relations = {
-				country = root
-				value = 30
-			}
 			add_modifier = {
 				name = ttb_norway_autonomous_union
 			}
@@ -1067,6 +1080,7 @@ sweden_crown.15 = {
 # The Royal Progress (Eriksgata)
 sweden_crown.16 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.16.t
 	desc = {
@@ -1135,6 +1149,7 @@ sweden_crown.16 = {
 # The Settlement of the Realm (Constitutional Settlement)
 sweden_crown.17 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.17.t
 	desc = sweden_crown.17.d
@@ -1203,6 +1218,7 @@ sweden_crown.17 = {
 sweden_crown.18 = {
 	type = country_event
 	placement = root
+	is_popup = yes
 
 	title = sweden_crown.18.t
 	desc = sweden_crown.18.d
@@ -1273,6 +1289,7 @@ sweden_crown.18 = {
 # Red Line 1: A Shot in the Royal Opera (Crown Overreach)
 sweden_crown.20 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.20.t
 	desc = sweden_crown.20.d
@@ -1351,12 +1368,32 @@ sweden_crown.20 = {
 	}
 }
 
-# Red Line 2: Whispers in the Officers' Mess (Humiliated Crown)
+# Red Line 2 / Stage 3 Climax: Whispers in the Officers' Mess
 sweden_crown.21 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.21.t
-	desc = sweden_crown.21.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.21.d_abolition
+				trigger = {
+					OR = {
+						has_variable = ttb_coup_plot_source_abolition
+						ttb_enacting_monarchy_abolition = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = sweden_crown.21.d_forewarned
+				trigger = {
+					has_variable = ttb_coup_forewarned
+				}
+			}
+			desc = sweden_crown.21.d
+		}
+	}
 	flavor = sweden_crown.21.f
 
 	gui_window = event_window_2char
@@ -1371,9 +1408,34 @@ sweden_crown.21 = {
 
 	duration = 3
 
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+		has_variable = ttb_coup_plot_active
+		OR = {
+			NOT = { has_variable = ttb_coup_plot_source_abolition }
+			ttb_enacting_monarchy_abolition = yes
+		}
+	}
+
 	immediate = {
-		set_variable = ttb_redline_officers_fired
-		ruler = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = ttb_coup_plot_source_abolition
+					ttb_enacting_monarchy_abolition = yes
+				}
+			}
+			set_variable = ttb_abolition_coup_fired
+		}
+		else = {
+			set_variable = ttb_redline_officers_fired
+		}
+		if = {
+			limit = { has_variable = ttb_coup_plot_active }
+			remove_variable = ttb_coup_plot_active
+		}
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		if = {
@@ -1397,7 +1459,17 @@ sweden_crown.21 = {
 
 	option = {
 		name = sweden_crown.21.a
-		ttb_crown_change_control = { AMOUNT = 300 }
+		if = {
+			limit = { ttb_enacting_monarchy_abolition = yes }
+			cancel_enactment = yes
+		}
+		if = {
+			limit = { has_variable = ttb_coup_plot_prepared }
+			ttb_crown_change_control = { AMOUNT = 325 }
+		}
+		else = {
+			ttb_crown_change_control = { AMOUNT = 250 }
+		}
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		if = {
 			limit = {
@@ -1415,6 +1487,7 @@ sweden_crown.21 = {
 			name = ttb_officers_coup
 			years = 5
 		}
+		ttb_crown_enrage_anti_coup_movements = { YEARS = 5 }
 		add_radicals = {
 			value = 0.20
 			pop_type = academics
@@ -1427,6 +1500,19 @@ sweden_crown.21 = {
 			value = 0.15
 			pop_type = laborers
 		}
+		if = {
+			limit = { has_variable = ttb_coup_forewarned }
+			add_radicals = {
+				value = 0.10
+				pop_type = academics
+			}
+			add_radicals = {
+				value = 0.10
+				pop_type = laborers
+			}
+		}
+		trigger_event = { id = sweden_crown.28 popup = yes days = 45 }
+		trigger_event = { id = sweden_crown.29 popup = yes days = 240 }
 	}
 
 	option = {
@@ -1438,7 +1524,7 @@ sweden_crown.21 = {
 			name = ttb_officers_purged
 			years = 5
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_trait = honorable } }
 				add_trait = honorable
@@ -1461,12 +1547,50 @@ sweden_crown.21 = {
 			pop_type = aristocrats
 		}
 		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 5 }
+		if = {
+			limit = { ttb_enacting_monarchy_abolition = yes }
+			ttb_crown_enrage_royalist_movements = { YEARS = 5 }
+		}
+		trigger_event = { id = sweden_crown.30 popup = yes days = 60 }
+		ttb_crown_clear_coup_plot_vars = yes
+	}
+
+	option = {
+		name = sweden_crown.21.c
+		trigger = {
+			ttb_enacting_monarchy_abolition = yes
+		}
+		cancel_enactment = yes
+		ttb_crown_change_control = { AMOUNT = -250 }
+		ttb_crown_change_tension = { AMOUNT = -30 }
+		ttb_crown_clear_prerogative = yes
+		add_modifier = {
+			name = ttb_crown_deferred_to_riksdag
+			years = 5
+		}
+		ttb_crown_suppress_royalists = { YEARS = 5 }
+		add_loyalists = {
+			value = 0.08
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = officers
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_betrayed_ig YEARS = 6 }
+		ttb_crown_enrage_royalist_movements = { YEARS = 4 }
+		ttb_crown_clear_coup_plot_vars = yes
 	}
 }
 
 # The People's King (Historical Finale 2)
 sweden_crown.22 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.22.t
 	desc = sweden_crown.22.d
@@ -1494,9 +1618,13 @@ sweden_crown.22 = {
 		default_option = yes
 		add_modifier = {
 			name = ttb_bernadotte_peoples_king
+			years = 15
 		}
 		scope:swedish_king = {
-			add_modifier = sweden_strong_king
+			add_modifier = {
+				name = sweden_strong_king
+				years = 15
+			}
 		}
 		add_loyalists = {
 			value = 0.15
@@ -1507,6 +1635,7 @@ sweden_crown.22 = {
 # The Throne Lies Empty (Monarchy Abolished Finale)
 sweden_crown.23 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.23.t
 	desc = sweden_crown.23.d
@@ -1567,9 +1696,20 @@ sweden_crown.23 = {
 # The End of the Four Estates (Estates -> Voting Franchise)
 sweden_crown.24 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.24.t
-	desc = sweden_crown.24.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.24.d_bicameral
+				trigger = {
+					country_has_voting_franchise = no
+				}
+			}
+			desc = sweden_crown.24.d
+		}
+	}
 	flavor = sweden_crown.24.f
 
 	event_image = {
@@ -1635,6 +1775,7 @@ sweden_crown.24 = {
 # The Dissolution of the Estates (Estates -> Autocracy)
 sweden_crown.25 = {
 	type = country_event
+	is_popup = yes
 
 	title = sweden_crown.25.t
 	desc = sweden_crown.25.d
@@ -1696,6 +1837,622 @@ sweden_crown.25 = {
 		add_radicals = {
 			value = 0.05
 			pop_type = farmers
+		}
+	}
+}
+
+# Coup Buildup Stage 1: Unscheduled Autumn Maneuvers
+sweden_crown.26 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.26.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.26.d_abolition
+				trigger = {
+					OR = {
+						has_variable = ttb_coup_plot_source_abolition
+						ttb_enacting_monarchy_abolition = yes
+					}
+				}
+			}
+			desc = sweden_crown.26.d
+		}
+	}
+	flavor = sweden_crown.26.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = ttb_coup_plot_active } }
+			set_variable = ttb_coup_plot_active
+		}
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					exists = leader
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = af_leader
+				}
+			}
+		}
+		else = {
+			random_scope_character = {
+				save_scope_as = af_leader
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.26.a
+		set_variable = ttb_coup_plot_prepared
+		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_radicals = {
+			value = 0.05
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = clerks
+		}
+		add_loyalists = {
+			value = 0.08
+			pop_type = officers
+		}
+		trigger_event = { id = sweden_crown.27 popup = yes days = 45 }
+	}
+
+	option = {
+		name = sweden_crown.26.b
+		default_option = yes
+		set_variable = ttb_coup_plot_opposed
+		add_radicals = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = aristocrats
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 3 }
+		if = {
+			limit = {
+				NOT = { has_variable = ttb_coup_plot_source_abolition }
+				ig:ig_armed_forces ?= {
+					ig_clout < 0.25
+				}
+			}
+			custom_tooltip = ttb_coup_plot_defused_early_tt
+			ttb_crown_clear_coup_plot_vars = yes
+			ttb_crown_change_control = { AMOUNT = -50 }
+			ttb_crown_change_tension = { AMOUNT = -15 }
+			add_loyalists = {
+				value = 0.05
+				strata = middle
+			}
+		}
+		else = {
+			custom_tooltip = ttb_coup_plot_stalled_tt
+			trigger_event = { id = sweden_crown.27 popup = yes days = 65 }
+		}
+	}
+}
+
+# Coup Buildup Stage 2: The Night Parade at Ladugårdsgärdet
+sweden_crown.27 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.27.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.27.d_abolition
+				trigger = {
+					OR = {
+						has_variable = ttb_coup_plot_source_abolition
+						ttb_enacting_monarchy_abolition = yes
+					}
+				}
+			}
+			desc = sweden_crown.27.d
+		}
+	}
+	flavor = sweden_crown.27.f
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+		has_variable = ttb_coup_plot_active
+		OR = {
+			NOT = { has_variable = ttb_coup_plot_source_abolition }
+			ttb_enacting_monarchy_abolition = yes
+		}
+	}
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					exists = leader
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = af_leader
+				}
+			}
+		}
+		else = {
+			random_scope_character = {
+				save_scope_as = af_leader
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.27.a
+		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		add_radicals = {
+			value = 0.08
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = clerks
+		}
+		add_loyalists = {
+			value = 0.08
+			pop_type = officers
+		}
+		trigger_event = { id = sweden_crown.21 popup = yes days = 30 }
+	}
+
+	option = {
+		name = sweden_crown.27.b
+		default_option = yes
+		add_radicals = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = aristocrats
+		}
+		if = {
+			limit = {
+				has_variable = ttb_coup_plot_opposed
+				NOT = { has_variable = ttb_coup_plot_source_abolition }
+			}
+			custom_tooltip = ttb_coup_oath_backed_down_tt
+			ttb_crown_clear_coup_plot_vars = yes
+			add_modifier = {
+				name = ttb_officers_purged
+				years = 3
+			}
+			ttb_crown_change_control = { AMOUNT = -80 }
+			ttb_crown_change_tension = { AMOUNT = -20 }
+			add_loyalists = {
+				value = 0.08
+				strata = middle
+			}
+			ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 4 }
+		}
+		else = {
+			custom_tooltip = ttb_coup_precipitated_tt
+			set_variable = ttb_coup_forewarned
+			set_variable = ttb_coup_plot_opposed
+			trigger_event = { id = sweden_crown.21 popup = yes days = 7 }
+		}
+	}
+}
+
+# Coup Aftermath Beat 1: Bayonets on Helgeandsholmen
+sweden_crown.28 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.28.t
+	desc = sweden_crown.28.d
+	flavor = sweden_crown.28.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+		has_modifier = ttb_officers_coup
+	}
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.28.a
+		if = {
+			limit = {
+				ttb_has_kungsed = no
+				exists = ig:ig_armed_forces
+			}
+			active_law:lawgroup_governance_principles ?= { # Monarchy
+				add_amendment = {
+					type = ttb_amendment_kungsed
+					sponsor = ROOT.ig:ig_armed_forces
+					cooldown = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_enacting_law = law_type:law_landed_voting
+					is_enacting_law = law_type:law_wealth_voting
+					is_enacting_law = law_type:law_census_voting
+					is_enacting_law = law_type:law_universal_suffrage
+					is_enacting_law = law_type:law_anarchy
+				}
+			}
+			cancel_enactment = yes
+		}
+		ttb_crown_change_control = { AMOUNT = 100 }
+		ttb_crown_change_tension = { AMOUNT = 25 }
+		add_modifier = {
+			name = ttb_coup_riksdag_suspended
+			years = 5
+		}
+		ttb_crown_enrage_anti_coup_movements = { YEARS = 5 }
+		add_radicals = {
+			value = 0.25
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = clerks
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = laborers
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = shopkeepers
+		}
+		if = {
+			limit = {
+				c:NOR ?= {
+					is_subject_of = root
+				}
+			}
+			c:NOR = {
+				change_relations = {
+					country = root
+					value = -25
+				}
+				add_liberty_desire = 15
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.28.b
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_modifier = {
+			name = ttb_coup_cowed_riksdag
+			years = 5
+		}
+		add_radicals = {
+			value = 0.08
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = officers
+		}
+		if = {
+			limit = {
+				c:NOR ?= {
+					is_subject_of = root
+				}
+			}
+			c:NOR = {
+				change_relations = {
+					country = root
+					value = -10
+				}
+				add_liberty_desire = 5
+			}
+		}
+	}
+}
+
+# Coup Aftermath Beat 2: The Generals' Bill
+sweden_crown.29 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.29.t
+	desc = sweden_crown.29.d
+	flavor = sweden_crown.29.f
+
+	gui_window = event_window_2char
+
+	left_icon = scope:swedish_king
+	right_icon = scope:af_leader
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+		has_modifier = ttb_officers_coup
+	}
+
+	immediate = {
+		ttb_crown_clear_coup_plot_vars = yes
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					exists = leader
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = af_leader
+				}
+			}
+		}
+		else = {
+			random_scope_character = {
+				save_scope_as = af_leader
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.29.a
+		add_modifier = {
+			name = ttb_praetorian_expenses
+			years = 8
+			multiplier = {
+				value = gdp
+				divide = 8000
+				min = 250
+				max = 4000
+			}
+		}
+		add_modifier = {
+			name = ttb_praetorian_crown
+			years = 8
+		}
+		ttb_crown_change_control = { AMOUNT = 60 }
+		add_loyalists = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = clerks
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = laborers
+		}
+	}
+
+	option = {
+		name = sweden_crown.29.b
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_change_tension = { AMOUNT = -15 }
+		if = {
+			limit = { has_modifier = ttb_officers_coup }
+			remove_modifier = ttb_officers_coup
+		}
+		if = {
+			limit = { ttb_has_kungsed = yes }
+			custom_tooltip = ttb_kungsed_released_tt
+			active_law:lawgroup_governance_principles ?= {
+				every_scope_amendment = {
+					limit = { amendment_type:ttb_amendment_kungsed ?= this.type }
+					remove_amendment = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_officers_returned_to_barracks
+			years = 5
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = aristocrats
+		}
+		add_loyalists = {
+			value = 0.08
+			strata = middle
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_crown_betrayed_ig
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# Arrest Aftermath: The Court-Martial at Vaxholm
+sweden_crown.30 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.30.t
+	desc = sweden_crown.30.d
+	flavor = sweden_crown.30.f
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		has_journal_entry = swedish_nordic_monarchy
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					exists = leader
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = af_leader
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.30.a
+		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_change_tension = { AMOUNT = -20 }
+		add_loyalists = {
+			value = 0.10
+			strata = middle
+		}
+		add_loyalists = {
+			value = 0.08
+			strata = lower
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = aristocrats
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					leader ?= {
+						is_ruler = no
+						is_heir = no
+					}
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					retire_character = yes
+				}
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_crown_betrayed_ig
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.30.b
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = -75 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		if = {
+			limit = { has_modifier = ttb_officers_purged }
+			remove_modifier = ttb_officers_purged
+		}
+		add_modifier = {
+			name = ttb_crown_clemency_scandal
+			years = 5
+		}
+		add_loyalists = {
+			value = 0.10
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.12
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = clerks
 		}
 	}
 }

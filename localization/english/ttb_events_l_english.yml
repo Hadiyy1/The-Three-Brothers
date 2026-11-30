@@ -372,9 +372,12 @@
 
  sweden_crown.21.t: "Whispers in the Officers' Mess"
  sweden_crown.21.d: "At two in the morning, a side door to the Royal Palace opened without announcement. Senior officers of the Svea Life Guards—men whose fathers fought under the Marshal-King—stood in full dress uniform before [SCOPE.sCharacter('swedish_king').GetFullName]. Their spokesman laid a single sealed envelope on the table: lists of radical deputies, plans to cordon the Riksdag, and regiments already waiting under arms."
+ sweden_crown.21.d_abolition: "While the Riksdag prepares to vote away the throne itself, a side door to Stockholm Palace opened at two in the morning. Senior officers of the Svea Life Guards—the white armbands of 1772 already tucked beneath their greatcoats—stood before [SCOPE.sCharacter('swedish_king').GetFullName]. On the baize table lay orders to seal Helgeandsholmen before dawn and scatter the republican deputies before the final division bell."
+ sweden_crown.21.d_forewarned: "The Palace's demand for a public constitutional oath has driven the conspirators into the open ahead of schedule. At two in the morning, hardline officers of the Svea Life Guards slipped through a postern gate before [SCOPE.sCharacter('swedish_king').GetFullName], while outside in Stockholm's printing houses and union halls, word of the night's muster is already spreading."
  sweden_crown.21.f: "\"The frock-coats have bled the army dry and made a mockery of your house, Sire,\" [SCOPE.sCharacter('af_leader').GetFullName] spoke quietly, never blinking. \"Give us one word before dawn, and Stockholm will remember who forged this kingdom.\""
  sweden_crown.21.a: "Give the word. Sound the bugles and lock the Riksdag!"
  sweden_crown.21.b: "Arrest the colonels at once. A Bernadotte will not bathe Sweden in brothers' blood."
+ sweden_crown.21.c: "Call off both sword and republic—swear the Paper Crown Pact with the Riksdag."
 
  sweden_crown.22.t: "The People's King"
  sweden_crown.22.d: "In a quiet, solemn ceremony far removed from the tumult of past crises, the House of Bernadotte and the Swedish Riksdag have sealed an enduring pact. The King lays down the contested weapons of personal rule and veto, taking up instead a rarer power: to stand above every party as the living emblem of Swedish unity, continuity, and civic peace."
@@ -389,6 +392,7 @@
 
  sweden_crown.24.t: "The End of the Four Estates"
  sweden_crown.24.d: "For centuries Sweden's laws passed through four separate halls—Nobility, Clergy, Burghers, and Peasants—where privilege and deadlock guarded the old order. Now the Four Estates have voted their own demise to make way for an elected Riksdag, leaving [SCOPE.sCharacter('swedish_king').GetFullName] to decide how the House of Bernadotte greets the new constitutional age."
+ sweden_crown.24.d_bicameral: "For four centuries Sweden's laws passed through four separate halls—Nobility, Clergy, Burghers, and Peasants. Now the Estates have voted themselves out of existence. In their place rises a two-chamber Riksdag of county notables and men of property: narrower than any radical hoped, yet no longer bound to birth and order. In Riddarhuset, old barons wept openly as the last division bell rang."
  sweden_crown.24.f: "\"Today Riddarhuset closed its doors on four hundred years of Swedish history,\" wrote #bold Aftonbladet#! as cheering crowds packed the bridges outside. \"Yet the palace across the water still watches to see whether a new parliament will be its partner—or its master.\""
  sweden_crown.24.a: "Welcome the elected Riksdag and step back into constitutional balance."
  sweden_crown.24.b: "Remind the new chambers that the King still holds the realm's prerogative."
@@ -398,6 +402,43 @@
  sweden_crown.25.f: "\"The Estates quarrelled for a generation while Sweden waited,\" declared #bold Post- och Inrikes Tidningar#! in solemn black type. \"Now one hand holds the rudder—and every storm in the kingdom will break against the palace steps.\""
  sweden_crown.25.a: "Rule directly from Stockholm Palace; Sweden needs one sovereign will."
  sweden_crown.25.b: "Convene an appointed royal council of notables to steady the realm."
+
+ sweden_crown.26.t: "Unscheduled Autumn Maneuvers"
+ sweden_crown.26.d: "Dispatches from the provincial #bold länsstyrelser#! reveal a curious pattern in the War Ministry's seasonal orders. While the rank-and-file #bold Indelningsverket#! regiments have been marched off to distant autumn camps far from any railway, trusted aristocratic officers and household batteries are quietly rotating toward Stockholm, Uppsala, and the southern garrison towns."
+ sweden_crown.26.d_abolition: "As the Riksdag debates a bill to abolish the Swedish monarchy, the General Staff has issued sudden marching orders across the kingdom. Ordinary provincial regiments have been kept dispersed in distant field camps, while the most staunchly monarchist officers and loyal cavalry squadrons have quietly concentrated around Stockholm and the key regional seats."
+ sweden_crown.26.f: "\"Routine inspections of the bridgeheads,\" insisted [SCOPE.sCharacter('af_leader').GetFullName] when questioned at the War Office. Yet #bold Aftonbladet#! noted dryly that seldom before have inspections required live ball ammunition and doubled guards at the telegraph office."
+ sweden_crown.26.a: "Look the other way; [SCOPE.sCharacter('swedish_king').GetFullName] may have need of loyal steel."
+ sweden_crown.26.b: "Order the War Minister to countermand the transfers and disperse the officers."
+ ttb_coup_plot_defused_early_tt: "With the Armed Forces lacking decisive clout, the conspiracy unravels before it can reach the capital."
+ ttb_coup_plot_stalled_tt: "The hardline clique delays its timetable, though royalist officers remain dangerously restless."
+
+ sweden_crown.27.t: "The Night Parade at Ladugårdsgärdet"
+ sweden_crown.27.d: "Before dawn, bugles sounded across Ladugårdsgärdet as the Svea Life Guards turned out for an unannounced night muster. By noon, Stockholm's coffeehouses buzzed with a darker rumor: that junior captains had passed around white armbands in the style of Gustav III's 1772 coup, swearing a personal #bold kungsed#!—an oath to the King above parliament and constitution."
+ sweden_crown.27.d_abolition: "With the abolition bill advancing on Helgeandsholmen, the Svea Life Guards assembled under torchlight on Ladugårdsgärdet without a cabinet warrant. Whispers from the barracks speak of white linen tied around officer sleeves and a renewed #bold kungsed#!—an oath to defend the House of Bernadotte against the Riksdag itself."
+ sweden_crown.27.f: "\"A soldiers' torchlight tattoo, nothing more,\" scoffed #bold Post- och Inrikes Tidningar#!. Across Riddarhustorget, liberal deputies slept with their travel trunks packed beneath their beds."
+ sweden_crown.27.a: "Dismiss the press as alarmists; leave the Life Guards to their parade."
+ sweden_crown.27.b: "Summon the Guard Commander and demand a public oath to the 1809 Constitution."
+ ttb_coup_oath_backed_down_tt: "Already checked once by the War Ministry, the Guard officers lose their nerve and stand down."
+ ttb_coup_precipitated_tt: "Cornered by the demand, the plotters accelerate their plans—while Stockholm's liberals take alarm."
+
+ sweden_crown.28.t: "Bayonets on Helgeandsholmen"
+ sweden_crown.28.d: "Snow drifts against stacked rifles along Norrbro as guardsmen seal the approaches to Helgeandsholmen. Inside Stockholm Palace, [SCOPE.sCharacter('swedish_king').GetFullName] and the triumphant colonels face the first hard question of the new morning: how far to break the constitutional order—and whether Stockholm will swallow a military-backed crown in silence."
+ sweden_crown.28.f: "\"A coup is the easiest thing in the world at four in the morning,\" murmured an old court chamberlain, watching smoke rise over the harbor. \"It is nine o'clock, when the bakeries open and the telegrams reach Christiania, that tests a king.\""
+ sweden_crown.28.a: "Enforce the Kungsed across the army and seal the Riksdag's chambers!"
+ sweden_crown.28.b: "Leave the chambers standing beneath guard—a cowed Riksdag is safer than an empty street."
+
+ sweden_crown.29.t: "The Generals' Bill"
+ sweden_crown.29.d: "Months after the night march on the Riksdag, the Svea Life Guards have shown no haste to return their bayonets to the armory. [SCOPE.sCharacter('af_leader').GetFullName] has presented the palace with a sweeping memorandum: permanent garrison expansions, noble officer stipends, and a seat beside the throne whenever policy is weighed."
+ sweden_crown.29.f: "\"We did not stake our commissions and our honor to watch civilians creep back into the cabinet,\" [SCOPE.sCharacter('af_leader').GetFullName] reminded [SCOPE.sCharacter('swedish_king').GetFullName] across the map table. \"A throne saved by the sword must keep the sword well sharpened.\""
+ sweden_crown.29.a: "Pay the garrison its due—crown and army shall rule as one."
+ sweden_crown.29.b: "Thank the regiments for their service and order them back to the barracks."
+ ttb_kungsed_released_tt: "The officer corps is released from the #bold Kungsed#!; the army swears again to the constitution."
+
+ sweden_crown.30.t: "The Court-Martial at Vaxholm"
+ sweden_crown.30.d: "Beneath the grey granite casemates of Vaxholm Fortress, the officers arrested after the nocturnal palace intrigue stand before a military tribunal. Outside the archipelago, liberal editors in #bold Aftonbladet#! demand exemplary treason verdicts, while half the noble officer corps petitions [SCOPE.sCharacter('swedish_king').GetFullName] to spare misguided patriots whose only crime was zeal for the dynasty."
+ sweden_crown.30.f: "\"Hang a traitor and you frighten a regiment; pardon him and you invite the next captain to try his luck,\" warned the Crown Advocate as the sealed sentencing dossiers were laid before the throne."
+ sweden_crown.30.a: "Confirm the verdicts—cashier the ringleaders and purge the General Staff."
+ sweden_crown.30.b: "Grant quiet royal clemency; let the colonels resign into country exile."
 
 # Denmark
  denmark_flavor.1.t: "Failure of Our Nation"

@@ -74,6 +74,9 @@ ttb_crown_cleanup = {
 	if = { limit = { has_variable = ttb_settlement_pending } remove_variable = ttb_settlement_pending }
 	if = { limit = { has_variable = ttb_redline_opera_fired } remove_variable = ttb_redline_opera_fired }
 	if = { limit = { has_variable = ttb_redline_officers_fired } remove_variable = ttb_redline_officers_fired }
+	if = { limit = { has_variable = ttb_abolition_coup_fired } remove_variable = ttb_abolition_coup_fired }
+	if = { limit = { has_variable = ttb_coup_abort_cooldown } remove_variable = ttb_coup_abort_cooldown }
+	ttb_crown_clear_coup_plot_vars = yes
 	if = { limit = { has_variable = ttb_had_estates_riksdag } remove_variable = ttb_had_estates_riksdag }
 	if = { limit = { has_variable = ttb_estates_transition_handled } remove_variable = ttb_estates_transition_handled }
 	if = { limit = { has_variable = speech_from_the_throne } remove_variable = speech_from_the_throne }
@@ -84,6 +87,35 @@ ttb_crown_cleanup = {
 	if = { limit = { has_variable = the_debate_on_the_crown } remove_variable = the_debate_on_the_crown }
 	if = { limit = { has_variable = ttb_the_kings_health } remove_variable = ttb_the_kings_health }
 	if = { limit = { has_variable = ttb_a_reform_from_the_crown } remove_variable = ttb_a_reform_from_the_crown }
+	if = { limit = { has_modifier = ttb_crown_powder_keg } remove_modifier = ttb_crown_powder_keg }
+}
+
+# Finale rewards belong to the Crown: strip them the moment the monarchy is gone.
+ttb_crown_strip_monarchy_modifiers = {
+	if = {
+		limit = {
+			country_has_monarchy_law = no
+		}
+		if = { limit = { has_modifier = ttb_bernadotte_sovereign_crown } remove_modifier = ttb_bernadotte_sovereign_crown }
+		if = { limit = { has_modifier = ttb_bernadotte_martial_crown } remove_modifier = ttb_bernadotte_martial_crown }
+		if = { limit = { has_modifier = ttb_bernadotte_peoples_king } remove_modifier = ttb_bernadotte_peoples_king }
+		if = { limit = { has_modifier = ttb_bernadotte_shadow_crown } remove_modifier = ttb_bernadotte_shadow_crown }
+		if = { limit = { has_modifier = ttb_iron_regency } remove_modifier = ttb_iron_regency }
+		if = { limit = { has_modifier = ttb_officers_coup } remove_modifier = ttb_officers_coup }
+		if = { limit = { has_modifier = ttb_coup_riksdag_suspended } remove_modifier = ttb_coup_riksdag_suspended }
+		if = { limit = { has_modifier = ttb_coup_cowed_riksdag } remove_modifier = ttb_coup_cowed_riksdag }
+		if = { limit = { has_modifier = ttb_praetorian_crown } remove_modifier = ttb_praetorian_crown }
+		if = { limit = { has_modifier = ttb_praetorian_expenses } remove_modifier = ttb_praetorian_expenses }
+		if = { limit = { has_modifier = ttb_crown_clemency_scandal } remove_modifier = ttb_crown_clemency_scandal }
+		every_scope_character = {
+			limit = { has_modifier = sweden_strong_king }
+			remove_modifier = sweden_strong_king
+		}
+		every_scope_character = {
+			limit = { has_modifier = sweden_rally_around_the_king }
+			remove_modifier = sweden_rally_around_the_king
+		}
+	}
 }
 
 ttb_retire_non_historical_heir = {
@@ -281,6 +313,32 @@ ttb_crown_enrage_royalist_movements = {
 		}
 		add_modifier = {
 			name = ttb_royalist_fury_movement
+			years = $YEARS$
+			is_decaying = yes
+		}
+	}
+}
+
+ttb_crown_clear_coup_plot_vars = {
+	if = { limit = { has_variable = ttb_coup_plot_active } remove_variable = ttb_coup_plot_active }
+	if = { limit = { has_variable = ttb_coup_plot_source_abolition } remove_variable = ttb_coup_plot_source_abolition }
+	if = { limit = { has_variable = ttb_coup_plot_prepared } remove_variable = ttb_coup_plot_prepared }
+	if = { limit = { has_variable = ttb_coup_plot_opposed } remove_variable = ttb_coup_plot_opposed }
+	if = { limit = { has_variable = ttb_coup_forewarned } remove_variable = ttb_coup_forewarned }
+}
+
+ttb_crown_enrage_anti_coup_movements = {
+	every_political_movement = {
+		limit = {
+			OR = {
+				is_political_movement_type = movement_radical
+				is_political_movement_type = movement_liberal
+				is_political_movement_type = movement_socialist
+				is_political_movement_type = movement_labor
+			}
+		}
+		add_modifier = {
+			name = ttb_anti_coup_outrage_movement
 			years = $YEARS$
 			is_decaying = yes
 		}

@@ -15,6 +15,7 @@ sweden_monthly_pulse = {
 	}
 	effect = {
 		ttb_ensure_bernadotte_line = yes
+		ttb_crown_strip_monarchy_modifiers = yes
 	}
 	events = {
 		sweden_flavor.19

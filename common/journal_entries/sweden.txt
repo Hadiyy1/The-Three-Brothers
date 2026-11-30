@@ -13,7 +13,6 @@ swedish_the_rise_of_lantmanna_partiet = {
 		NOR = {
 			has_law = law_type:law_autocracy
 			has_law = law_type:law_oligarchy
-			has_law = law_type:law_riksdag_of_the_estates
 		}
 		ig:ig_rural_folk = {
 			is_marginal = no
@@ -122,7 +121,6 @@ swedish_champions_of_national_defence = {
 			NOR = {
 				has_law = law_type:law_autocracy
 				has_law = law_type:law_oligarchy
-				has_law = law_type:law_riksdag_of_the_estates
 			}
 			NOR = {
 				has_law = law_type:law_peasant_levies
@@ -872,7 +870,7 @@ swedish_nordic_monarchy = {
 
 	immediate = {
 		if = {
-			limit = { has_law = law_type:law_riksdag_of_the_estates }
+			limit = { ttb_has_estates_riksdag = yes }
 			set_variable = ttb_had_estates_riksdag
 		}
 	}
@@ -943,7 +941,7 @@ swedish_nordic_monarchy = {
 		effect = {
 			if = {
 				limit = {
-					has_law = law_type:law_riksdag_of_the_estates
+					ttb_has_estates_riksdag = yes
 					NOT = { has_variable = ttb_had_estates_riksdag }
 					NOT = { has_variable = ttb_estates_transition_handled }
 				}
@@ -952,7 +950,7 @@ swedish_nordic_monarchy = {
 			if = {
 				limit = {
 					has_variable = ttb_had_estates_riksdag
-					NOT = { has_law = law_type:law_riksdag_of_the_estates }
+					ttb_has_estates_riksdag = no
 					NOT = { has_variable = ttb_estates_transition_handled }
 				}
 				if = {
@@ -970,6 +968,15 @@ swedish_nordic_monarchy = {
 					remove_variable = ttb_had_estates_riksdag
 					set_variable = ttb_estates_transition_handled
 					trigger_event = { id = sweden_crown.25 popup = yes }
+				}
+				else_if = {
+					# Estates amendment repealed while Oligarchy stays: the 1866 bicameral reform
+					limit = {
+						has_law_or_variant = law_type:law_oligarchy
+					}
+					remove_variable = ttb_had_estates_riksdag
+					set_variable = ttb_estates_transition_handled
+					trigger_event = { id = sweden_crown.24 popup = yes }
 				}
 			}
 			if = {
@@ -1014,8 +1021,13 @@ swedish_nordic_monarchy = {
 							"scripted_bar_progress(crowns_control_progress_bar)" < 500
 						}
 						NOT = { has_variable = ttb_redline_officers_fired }
+						NOT = { has_variable = ttb_coup_plot_active }
+						ttb_can_trigger_royal_coup_plot = yes
+						is_at_war = no
 					}
-					trigger_event = { id = sweden_crown.21 popup = yes }
+					set_variable = ttb_redline_officers_fired
+					set_variable = ttb_coup_plot_active
+					trigger_event = { id = sweden_crown.26 popup = yes }
 				}
 				else = {
 					scope:journal_entry = {
@@ -1028,6 +1040,50 @@ swedish_nordic_monarchy = {
 						value = 0.08
 					}
 				}
+			}
+			if = {
+				limit = {
+					has_variable = ttb_coup_plot_active
+					has_variable = ttb_coup_plot_source_abolition
+					ttb_enacting_monarchy_abolition = no
+				}
+				ttb_crown_clear_coup_plot_vars = yes
+				set_variable = {
+					name = ttb_coup_abort_cooldown
+					days = 90
+				}
+			}
+			if = {
+				limit = {
+					ttb_enacting_monarchy_abolition = yes
+					ttb_can_trigger_royal_coup_plot = yes
+					is_at_war = no
+					NOT = { has_variable = ttb_abolition_coup_fired }
+					NOT = { has_variable = ttb_coup_plot_active }
+					NOT = { has_variable = ttb_coup_abort_cooldown }
+					NOT = { has_modifier = ttb_officers_coup }
+				}
+				set_variable = ttb_coup_plot_active
+				set_variable = ttb_coup_plot_source_abolition
+				trigger_event = { id = sweden_crown.26 popup = yes }
+			}
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_constitutional_tension_bar)" >= 75
+					}
+					NOT = { has_modifier = ttb_crown_powder_keg }
+				}
+				add_modifier = { name = ttb_crown_powder_keg }
+			}
+			else_if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_constitutional_tension_bar)" < 70
+					}
+					has_modifier = ttb_crown_powder_keg
+				}
+				remove_modifier = ttb_crown_powder_keg
 			}
 		}
 	}
@@ -1135,6 +1191,57 @@ swedish_nordic_monarchy = {
 		}
 		effect = {
 			trigger_event = { id = sweden_crown.8 popup = yes }
+			ttb_crown_cleanup = yes
+		}
+	}
+
+	# Fallback: if no settlement has been reached by 1925, history settles it by the bar's zone.
+	outcome = {
+		header = ttb_bernadotte_settled_by_time_header
+		effect_header = ttb_bernadotte_settled_by_time_effect_header
+		color = "white_outcome"
+		conclusion_desc = ttb_bernadotte_settled_by_time_conclusion
+		trigger = {
+			country_has_monarchy_law = yes
+			custom_tooltip = {
+				text = ttb_bernadotte_settled_by_time_tt
+				game_date >= 1925.1.1
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 750
+					}
+				}
+				trigger_event = { id = sweden_crown.2 popup = yes }
+			}
+			else_if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(crowns_control_progress_bar)" <= 250
+					}
+				}
+				trigger_event = { id = sweden_crown.8 popup = yes }
+			}
+			else_if = {
+				limit = {
+					country_has_voting_franchise = yes
+				}
+				trigger_event = { id = sweden_crown.22 popup = yes }
+			}
+			else_if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 500
+					}
+				}
+				trigger_event = { id = sweden_crown.2 popup = yes }
+			}
+			else = {
+				trigger_event = { id = sweden_crown.8 popup = yes }
+			}
 			ttb_crown_cleanup = yes
 		}
 	}

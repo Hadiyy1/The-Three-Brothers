@@ -129,6 +129,14 @@ ttb_bernadotte_defer_council_button = {
 			name = ttb_crown_deferred_to_riksdag
 			years = 3
 		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = officers
+		}
 	}
 }
 
