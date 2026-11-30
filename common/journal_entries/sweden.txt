@@ -951,21 +951,21 @@ swedish_nordic_monarchy = {
 					NOT = { has_law = law_type:law_riksdag_of_the_estates }
 					NOT = { has_variable = ttb_estates_transition_handled }
 				}
-				remove_variable = ttb_had_estates_riksdag
-				set_variable = ttb_estates_transition_handled
 				if = {
 					limit = {
 						country_has_voting_franchise = yes
 					}
-					ttb_crown_change_control = { AMOUNT = -60 }
-					ttb_crown_change_tension = { AMOUNT = -10 }
+					remove_variable = ttb_had_estates_riksdag
+					set_variable = ttb_estates_transition_handled
+					trigger_event = { id = sweden_crown.24 popup = yes }
 				}
 				else_if = {
 					limit = {
 						has_law_or_variant = law_type:law_autocracy
 					}
-					ttb_crown_change_control = { AMOUNT = 75 }
-					ttb_crown_change_tension = { AMOUNT = 20 }
+					remove_variable = ttb_had_estates_riksdag
+					set_variable = ttb_estates_transition_handled
+					trigger_event = { id = sweden_crown.25 popup = yes }
 				}
 			}
 			if = {

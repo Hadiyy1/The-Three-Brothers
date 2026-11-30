@@ -1512,3 +1512,139 @@ sweden_crown.23 = {
 		ttb_crown_enrage_royalist_movements = { YEARS = 8 }
 	}
 }
+
+# The End of the Four Estates (Estates -> Voting Franchise)
+sweden_crown.24 = {
+	type = country_event
+
+	title = sweden_crown.24.t
+	desc = sweden_crown.24.d
+	flavor = sweden_crown.24.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.24.a
+		default_option = yes
+		ai_chance = {
+			base = 65
+		}
+		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
+		add_loyalists = {
+			value = 0.08
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = clergymen
+		}
+	}
+
+	option = {
+		name = sweden_crown.24.b
+		ai_chance = {
+			base = 35
+		}
+		ttb_crown_change_control = { AMOUNT = -30 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		add_loyalists = {
+			value = 0.08
+			pop_type = aristocrats
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.06
+			strata = middle
+		}
+	}
+}
+
+# The Dissolution of the Estates (Estates -> Autocracy)
+sweden_crown.25 = {
+	type = country_event
+
+	title = sweden_crown.25.t
+	desc = sweden_crown.25.d
+	flavor = sweden_crown.25.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.25.a
+		default_option = yes
+		ai_chance = {
+			base = 50
+		}
+		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_change_tension = { AMOUNT = 20 }
+		add_loyalists = {
+			value = 0.10
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.12
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = farmers
+		}
+	}
+
+	option = {
+		name = sweden_crown.25.b
+		ai_chance = {
+			base = 50
+		}
+		ttb_crown_change_control = { AMOUNT = 45 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_loyalists = {
+			value = 0.08
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.06
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = farmers
+		}
+	}
+}

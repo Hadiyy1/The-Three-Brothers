@@ -387,6 +387,18 @@
  sweden_crown.23.a: "Grant the Bernadottes dignified exile; let the republic begin without spite."
  sweden_crown.23.b: "Seize the crown estates for the treasury—they lived off Sweden long enough."
 
+ sweden_crown.24.t: "The End of the Four Estates"
+ sweden_crown.24.d: "For centuries Sweden's laws passed through four separate halls—Nobility, Clergy, Burghers, and Peasants—where privilege and deadlock guarded the old order. Now the Four Estates have voted their own demise to make way for an elected Riksdag, leaving [SCOPE.sCharacter('swedish_king').GetFullName] to decide how the House of Bernadotte greets the new constitutional age."
+ sweden_crown.24.f: "\"Today Riddarhuset closed its doors on four hundred years of Swedish history,\" wrote #bold Aftonbladet#! as cheering crowds packed the bridges outside. \"Yet the palace across the water still watches to see whether a new parliament will be its partner—or its master.\""
+ sweden_crown.24.a: "Welcome the elected Riksdag and step back into constitutional balance."
+ sweden_crown.24.b: "Remind the new chambers that the King still holds the realm's prerogative."
+
+ sweden_crown.25.t: "The Dissolution of the Estates"
+ sweden_crown.25.d: "The ancient four-chamber Riksdag has been swept aside not for a broader electorate, but for the undivided authority of the throne. In Stockholm Palace, [SCOPE.sCharacter('swedish_king').GetFullName] now commands the state without the Estates' consent—while burghers, freeholders, and liberal editors whisper of a return to Gustav III's coup."
+ sweden_crown.25.f: "\"The Estates quarrelled for a generation while Sweden waited,\" declared #bold Post- och Inrikes Tidningar#! in solemn black type. \"Now one hand holds the rudder—and every storm in the kingdom will break against the palace steps.\""
+ sweden_crown.25.a: "Rule directly from Stockholm Palace; Sweden needs one sovereign will."
+ sweden_crown.25.b: "Convene an appointed royal council of notables to steady the realm."
+
 # Denmark
  denmark_flavor.1.t: "Failure of Our Nation"
  denmark_flavor.1.d: "The loss of Scania, Norway and Schelswig-Holstein has caused a heavy blow to the Danish identity and now people are looking at all the territorial losses and wanting to look inwards on what should be done now. What should be done now is up to the government."
