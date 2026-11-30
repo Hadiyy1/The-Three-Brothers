@@ -385,3 +385,46 @@ ttb_debug.9 = {
 		trigger_event = { id = scandinavia_flavor.1 popup = yes }
 	}
 }
+
+# Jump Crown's Influence (+300 -> 800 from 500) to inspect Riksdag resistance and extreme tension
+ttb_debug.10 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:swedish_nordic_monarchy ?= {
+			add_progress = {
+				name = crowns_control_progress_bar
+				value = 300
+			}
+		}
+	}
+}
+
+# Jump Crown's Influence (+120 -> 920 from 800) to inspect crisis tension and gated reductions
+ttb_debug.11 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:swedish_nordic_monarchy ?= {
+			add_progress = {
+				name = crowns_control_progress_bar
+				value = 120
+			}
+		}
+	}
+}
+
+# Apply scaled Crown control gain (+40 base: +40 at 500, +20 at 800, +10 at 920)
+ttb_debug.12 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		ttb_crown_gain_control = { AMOUNT = 40 }
+	}
+}

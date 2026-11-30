@@ -1,10 +1,50 @@
 ﻿# Country-scope effects for the House of Bernadotte journal entry (swedish_nordic_monarchy).
 
-ttb_crown_change_control = {
+ttb_crown_gain_control = {
 	je:swedish_nordic_monarchy ?= {
 		add_progress = {
 			name = crowns_control_progress_bar
-			value = $AMOUNT$
+			value = {
+				value = $AMOUNT$
+				if = {
+					limit = {
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 900
+					}
+					multiply = 0.25
+				}
+				else_if = {
+					limit = {
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 750
+					}
+					multiply = 0.5
+				}
+				round = yes
+			}
+		}
+	}
+}
+
+ttb_crown_lose_control = {
+	je:swedish_nordic_monarchy ?= {
+		add_progress = {
+			name = crowns_control_progress_bar
+			value = {
+				value = $AMOUNT$
+				if = {
+					limit = {
+						"scripted_bar_progress(crowns_control_progress_bar)" <= 100
+					}
+					multiply = 0.25
+				}
+				else_if = {
+					limit = {
+						"scripted_bar_progress(crowns_control_progress_bar)" <= 250
+					}
+					multiply = 0.5
+				}
+				multiply = -1
+				round = yes
+			}
 		}
 	}
 }

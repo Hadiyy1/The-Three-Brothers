@@ -41,7 +41,7 @@ sweden_crown.1 = {
 		name = sweden_crown.1.a
 		default_option = yes
 		ttb_crown_boost_royalists = { YEARS = 2 }
-		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		scope:swedish_king = {
 			if = {
@@ -56,7 +56,7 @@ sweden_crown.1 = {
 	option = {
 		name = sweden_crown.1.b
 		ttb_crown_suppress_royalists = { YEARS = 2 }
-		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		add_modifier = {
 			name = ttb_crown_press_liberty
@@ -176,7 +176,7 @@ sweden_crown.3 = {
 		name = sweden_crown.3.a
 		default_option = yes
 		ttb_crown_boost_royalists = { YEARS = 2 }
-		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		add_modifier = {
 			name = ttb_crown_press_patronage
@@ -186,7 +186,7 @@ sweden_crown.3 = {
 	option = {
 		name = sweden_crown.3.b
 		ttb_crown_suppress_royalists = { YEARS = 2 }
-		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		add_modifier = {
 			name = ttb_crown_press_liberty
@@ -254,7 +254,7 @@ sweden_crown.4 = {
 				years = 5
 			}
 		}
-		ttb_crown_change_control = { AMOUNT = 50 }
+		ttb_crown_gain_control = { AMOUNT = 50 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 	option = {
@@ -268,7 +268,7 @@ sweden_crown.4 = {
 			name = ttb_crown_social_relief
 			years = 5
 		}
-		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
@@ -318,7 +318,7 @@ sweden_crown.5 = {
 			value = 0.03
 			pop_type = academics
 		}
-		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 	option = {
@@ -328,7 +328,7 @@ sweden_crown.5 = {
 			name = ttb_crown_press_liberty
 			years = 5
 		}
-		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 	}
 }
@@ -409,7 +409,7 @@ sweden_crown.6 = {
 			value = 0.05
 			pop_type = clergymen
 		}
-		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 	}
 	option = {
@@ -422,7 +422,7 @@ sweden_crown.6 = {
 			value = 0.05
 			pop_type = clergymen
 		}
-		ttb_crown_change_control = { AMOUNT = -25 }
+		ttb_crown_lose_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 }
@@ -472,7 +472,7 @@ sweden_crown.7 = {
 			value = 0.05
 			pop_type = academics
 		}
-		ttb_crown_change_control = { AMOUNT = 80 }
+		ttb_crown_gain_control = { AMOUNT = 80 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 	}
 	option = {
@@ -486,7 +486,7 @@ sweden_crown.7 = {
 			value = 0.05
 			pop_type = aristocrats
 		}
-		ttb_crown_change_control = { AMOUNT = -80 }
+		ttb_crown_lose_control = { AMOUNT = 80 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
@@ -619,7 +619,7 @@ sweden_crown.9 = {
 				}
 			}
 		}
-		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_gain_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 
@@ -628,7 +628,7 @@ sweden_crown.9 = {
 		add_loyalists = {
 			value = 0.03
 		}
-		ttb_crown_change_control = { AMOUNT = -20 }
+		ttb_crown_lose_control = { AMOUNT = 20 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
@@ -686,7 +686,7 @@ sweden_crown.10 = {
 				years = 2
 			}
 		}
-		ttb_crown_change_control = { AMOUNT = 60 }
+		ttb_crown_gain_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_modifier = {
 			name = ttb_crown_social_relief
@@ -706,7 +706,7 @@ sweden_crown.10 = {
 		name = sweden_crown.10.b
 		default_option = yes
 		ttb_crown_suppress_royalists = { YEARS = 2 }
-		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 		ttb_crown_clear_prerogative = yes
 		add_modifier = {
@@ -738,7 +738,7 @@ sweden_crown.11 = {
 	option = {
 		name = sweden_crown.11.a
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		c:NOR ?= {
 			change_relations = {
@@ -753,7 +753,7 @@ sweden_crown.11 = {
 	}
 	option = {
 		name = sweden_crown.11.b
-		ttb_crown_change_control = { AMOUNT = -45 }
+		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		c:NOR ?= {
 			change_relations = {
@@ -798,7 +798,7 @@ sweden_crown.12 = {
 	option = {
 		name = sweden_crown.12.a
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		c:NOR ?= {
 			change_relations = {
@@ -812,7 +812,7 @@ sweden_crown.12 = {
 	}
 	option = {
 		name = sweden_crown.12.b
-		ttb_crown_change_control = { AMOUNT = -45 }
+		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		c:NOR ?= {
 			change_relations = {
@@ -874,7 +874,7 @@ sweden_crown.13 = {
 				add = 20
 			}
 		}
-		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_gain_control = { AMOUNT = 75 }
 		ttb_crown_change_tension = { AMOUNT = 20 }
 		c:NOR ?= {
 			change_relations = {
@@ -902,7 +902,7 @@ sweden_crown.13 = {
 				add = 100
 			}
 		}
-		ttb_crown_change_control = { AMOUNT = -50 }
+		ttb_crown_lose_control = { AMOUNT = 50 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		c:NOR ?= {
 			change_relations = {
@@ -951,7 +951,7 @@ sweden_crown.14 = {
 		ai_chance = {
 			base = 20
 		}
-		ttb_crown_change_control = { AMOUNT = 60 }
+		ttb_crown_gain_control = { AMOUNT = 60 }
 		add_loyalists = {
 			value = 0.05
 		}
@@ -993,7 +993,7 @@ sweden_crown.15 = {
 		ai_chance = {
 			base = 100
 		}
-		ttb_crown_change_control = { AMOUNT = -100 }
+		ttb_crown_lose_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_radicals = {
 			value = 0.05
@@ -1023,7 +1023,7 @@ sweden_crown.15 = {
 		ai_chance = {
 			base = 0
 		}
-		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 		add_modifier = {
 			name = ttb_karlstad_equal_union
@@ -1060,7 +1060,7 @@ sweden_crown.15 = {
 		ai_chance = {
 			base = 0
 		}
-		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_gain_control = { AMOUNT = 75 }
 		ttb_crown_change_tension = { AMOUNT = 20 }
 		c:NOR ?= {
 			change_relations = {
@@ -1117,7 +1117,7 @@ sweden_crown.16 = {
 	option = {
 		name = sweden_crown.16.a
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = 55 }
+		ttb_crown_gain_control = { AMOUNT = 55 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		ttb_crown_boost_royalists = { YEARS = 2 }
 		scope:swedish_king = {
@@ -1133,7 +1133,7 @@ sweden_crown.16 = {
 
 	option = {
 		name = sweden_crown.16.b
-		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_gain_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = -15 }
 		add_loyalists = {
 			value = 0.03
@@ -1315,7 +1315,7 @@ sweden_crown.20 = {
 	option = {
 		name = sweden_crown.20.a
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = 120 }
+		ttb_crown_gain_control = { AMOUNT = 120 }
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		ttb_crown_clear_deference = yes
 		add_modifier = {
@@ -1344,7 +1344,7 @@ sweden_crown.20 = {
 
 	option = {
 		name = sweden_crown.20.b
-		ttb_crown_change_control = { AMOUNT = -200 }
+		ttb_crown_lose_control = { AMOUNT = 200 }
 		ttb_crown_suppress_royalists = { YEARS = 5 }
 		ttb_crown_clear_prerogative = yes
 		add_modifier = {
@@ -1465,10 +1465,10 @@ sweden_crown.21 = {
 		}
 		if = {
 			limit = { has_variable = ttb_coup_plot_prepared }
-			ttb_crown_change_control = { AMOUNT = 325 }
+			ttb_crown_gain_control = { AMOUNT = 325 }
 		}
 		else = {
-			ttb_crown_change_control = { AMOUNT = 250 }
+			ttb_crown_gain_control = { AMOUNT = 250 }
 		}
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		if = {
@@ -1518,7 +1518,7 @@ sweden_crown.21 = {
 	option = {
 		name = sweden_crown.21.b
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = -150 }
+		ttb_crown_lose_control = { AMOUNT = 150 }
 		ttb_crown_clear_prerogative = yes
 		add_modifier = {
 			name = ttb_officers_purged
@@ -1561,7 +1561,7 @@ sweden_crown.21 = {
 			ttb_enacting_monarchy_abolition = yes
 		}
 		cancel_enactment = yes
-		ttb_crown_change_control = { AMOUNT = -250 }
+		ttb_crown_lose_control = { AMOUNT = 250 }
 		ttb_crown_change_tension = { AMOUNT = -30 }
 		ttb_crown_clear_prerogative = yes
 		add_modifier = {
@@ -1734,7 +1734,7 @@ sweden_crown.24 = {
 		ai_chance = {
 			base = 65
 		}
-		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
 		add_loyalists = {
 			value = 0.08
@@ -1755,7 +1755,7 @@ sweden_crown.24 = {
 		ai_chance = {
 			base = 35
 		}
-		ttb_crown_change_control = { AMOUNT = -30 }
+		ttb_crown_lose_control = { AMOUNT = 30 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		add_loyalists = {
 			value = 0.08
@@ -1803,7 +1803,7 @@ sweden_crown.25 = {
 		ai_chance = {
 			base = 50
 		}
-		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_gain_control = { AMOUNT = 75 }
 		ttb_crown_change_tension = { AMOUNT = 20 }
 		add_loyalists = {
 			value = 0.10
@@ -1824,7 +1824,7 @@ sweden_crown.25 = {
 		ai_chance = {
 			base = 50
 		}
-		ttb_crown_change_control = { AMOUNT = 45 }
+		ttb_crown_gain_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		add_loyalists = {
 			value = 0.08
@@ -1909,7 +1909,7 @@ sweden_crown.26 = {
 	option = {
 		name = sweden_crown.26.a
 		set_variable = ttb_coup_plot_prepared
-		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		add_radicals = {
 			value = 0.05
@@ -1948,7 +1948,7 @@ sweden_crown.26 = {
 			}
 			custom_tooltip = ttb_coup_plot_defused_early_tt
 			ttb_crown_clear_coup_plot_vars = yes
-			ttb_crown_change_control = { AMOUNT = -50 }
+			ttb_crown_lose_control = { AMOUNT = 50 }
 			ttb_crown_change_tension = { AMOUNT = -15 }
 			add_loyalists = {
 				value = 0.05
@@ -2029,7 +2029,7 @@ sweden_crown.27 = {
 
 	option = {
 		name = sweden_crown.27.a
-		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_radicals = {
 			value = 0.08
@@ -2068,7 +2068,7 @@ sweden_crown.27 = {
 				name = ttb_officers_purged
 				years = 3
 			}
-			ttb_crown_change_control = { AMOUNT = -80 }
+			ttb_crown_lose_control = { AMOUNT = 80 }
 			ttb_crown_change_tension = { AMOUNT = -20 }
 			add_loyalists = {
 				value = 0.08
@@ -2143,7 +2143,7 @@ sweden_crown.28 = {
 			}
 			cancel_enactment = yes
 		}
-		ttb_crown_change_control = { AMOUNT = 100 }
+		ttb_crown_gain_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = 25 }
 		add_modifier = {
 			name = ttb_coup_riksdag_suspended
@@ -2185,7 +2185,7 @@ sweden_crown.28 = {
 	option = {
 		name = sweden_crown.28.b
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_gain_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		add_modifier = {
 			name = ttb_coup_cowed_riksdag
@@ -2283,7 +2283,7 @@ sweden_crown.29 = {
 			name = ttb_praetorian_crown
 			years = 8
 		}
-		ttb_crown_change_control = { AMOUNT = 60 }
+		ttb_crown_gain_control = { AMOUNT = 60 }
 		add_loyalists = {
 			value = 0.15
 			pop_type = officers
@@ -2301,7 +2301,7 @@ sweden_crown.29 = {
 	option = {
 		name = sweden_crown.29.b
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -15 }
 		if = {
 			limit = { has_modifier = ttb_officers_coup }
@@ -2387,7 +2387,7 @@ sweden_crown.30 = {
 
 	option = {
 		name = sweden_crown.30.a
-		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -20 }
 		add_loyalists = {
 			value = 0.10
@@ -2432,7 +2432,7 @@ sweden_crown.30 = {
 	option = {
 		name = sweden_crown.30.b
 		default_option = yes
-		ttb_crown_change_control = { AMOUNT = -75 }
+		ttb_crown_lose_control = { AMOUNT = 75 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		if = {
 			limit = { has_modifier = ttb_officers_purged }

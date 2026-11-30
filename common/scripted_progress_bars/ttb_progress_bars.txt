@@ -412,9 +412,33 @@ crowns_control_progress_bar = {
 				value = 1.0
 			}
 		}
+
+		progress_condition = {
+			limit = {
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(crowns_control_progress_bar)" >= 750
+				}
+			}
+			subtract = {
+				desc = "ttb_crown_riksdag_resists_overreach"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(crowns_control_progress_bar)" <= 250
+				}
+			}
+			add = {
+				desc = "ttb_crown_palace_defends_prerogative"
+				value = 1.0
+			}
+		}
 	}
 
-	start_value = 550
+	start_value = 500
 	min_value = 0
 	max_value = 1000
 }
@@ -431,14 +455,28 @@ ttb_constitutional_tension_bar = {
 			limit = {
 				je:swedish_nordic_monarchy ?= {
 					OR = {
-						"scripted_bar_progress(crowns_control_progress_bar)" >= 800
-						"scripted_bar_progress(crowns_control_progress_bar)" <= 200
+						"scripted_bar_progress(crowns_control_progress_bar)" >= 900
+						"scripted_bar_progress(crowns_control_progress_bar)" <= 100
 					}
 				}
 			}
 			add = {
-				desc = "ttb_tension_constitutional_extremes"
-				value = 1.0
+				desc = "ttb_tension_constitutional_crisis_extremes"
+				value = 3.0
+			}
+			else = {
+				limit = {
+					je:swedish_nordic_monarchy ?= {
+						OR = {
+							"scripted_bar_progress(crowns_control_progress_bar)" >= 800
+							"scripted_bar_progress(crowns_control_progress_bar)" <= 200
+						}
+					}
+				}
+				add = {
+					desc = "ttb_tension_constitutional_extremes"
+					value = 2.0
+				}
 			}
 		}
 
@@ -522,6 +560,10 @@ ttb_constitutional_tension_bar = {
 		progress_condition = {
 			limit = {
 				government_legitimacy >= 75
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(crowns_control_progress_bar)" > 100
+					"scripted_bar_progress(crowns_control_progress_bar)" < 900
+				}
 			}
 			subtract = {
 				desc = "ttb_tension_high_legitimacy"
@@ -533,6 +575,10 @@ ttb_constitutional_tension_bar = {
 			limit = {
 				radical_fraction = {
 					value < 0.08
+				}
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(crowns_control_progress_bar)" > 100
+					"scripted_bar_progress(crowns_control_progress_bar)" < 900
 				}
 			}
 			subtract = {

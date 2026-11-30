@@ -75,7 +75,7 @@ ttb_bernadotte_dictamen_button = {
 	}
 
 	effect = {
-		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_modifier = {
 			name = ttb_royal_prerogative_invoked
@@ -123,7 +123,7 @@ ttb_bernadotte_defer_council_button = {
 	}
 
 	effect = {
-		ttb_crown_change_control = { AMOUNT = -75 }
+		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -15 }
 		add_modifier = {
 			name = ttb_crown_deferred_to_riksdag
