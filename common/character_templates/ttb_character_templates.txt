@@ -2,11 +2,12 @@
 swe_louis_gerard_de_geer_template = {
 	first_name = Louis
 	last_name = Gerard_De_Geer
+	historical = yes
 	culture = cu:swedish
 	female = no
 	religion = protestant
-	ideology = ideology_radical
-	interest_group = ig_rural_folk
+	ideology = ideology_liberal_leader
+	interest_group = ig_intelligentsia
 	birth_date = 1818.7.18
 	traits = {
 		tactful
@@ -15,12 +16,17 @@ swe_louis_gerard_de_geer_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:SWE
-			this = c:SWE
+			OR = {
+				c:SWE ?= this
+				c:SCA ?= this
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
-			is_interest_group_type = ig_rural_folk
+			OR = {
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_landowners
+			}
 		}
 		earliest_usage_date = 1840.1.1
 		latest_usage_date = 1896.9.24
@@ -30,6 +36,7 @@ swe_louis_gerard_de_geer_template = {
 swe_axel_adlercreutz_template = {
 	first_name = Axel
 	last_name = Adlercreutz
+	historical = yes
 	culture = cu:swedish
 	female = no
 	religion = protestant
@@ -42,8 +49,10 @@ swe_axel_adlercreutz_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:SWE
-			this = c:SWE
+			OR = {
+				c:SWE ?= this
+				c:SCA ?= this
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -126,6 +135,22 @@ swe_hjalmar_branting_template = {
 		earliest_usage_date = 1880.1.1
 		latest_usage_date = 1920.1.1
 		chance = 80
+	}
+}
+ttb_swe_gustaf_vi_adolf_bernadotte_template = {
+	first_name = "Gustaf_Adolf"
+	last_name = "Bernadotte"
+	historical = yes
+	birth_date = 1882.11.11
+	culture = cu:swedish
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_SVEALAND
+	traits = {
+		meticulous
+		tactful
+		innovative
 	}
 }
 # executives

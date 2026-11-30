@@ -1,0 +1,287 @@
+﻿# Country-scope effects for the House of Bernadotte journal entry (swedish_nordic_monarchy).
+
+ttb_crown_change_control = {
+	je:swedish_nordic_monarchy ?= {
+		add_progress = {
+			name = crowns_control_progress_bar
+			value = $AMOUNT$
+		}
+	}
+}
+
+ttb_crown_change_tension = {
+	je:swedish_nordic_monarchy ?= {
+		add_progress = {
+			name = ttb_constitutional_tension_bar
+			value = $AMOUNT$
+		}
+	}
+}
+
+ttb_crown_clear_prerogative = {
+	if = {
+		limit = { has_modifier = ttb_royal_prerogative_invoked }
+		remove_modifier = ttb_royal_prerogative_invoked
+	}
+}
+
+ttb_crown_clear_deference = {
+	if = {
+		limit = { has_modifier = ttb_crown_deferred_to_riksdag }
+		remove_modifier = ttb_crown_deferred_to_riksdag
+	}
+}
+
+ttb_crown_boost_royalists = {
+	every_political_movement = {
+		limit = {
+			OR = {
+				is_political_movement_type = movement_royalist_absolutist
+				is_political_movement_type = movement_royalist_constitutional
+			}
+		}
+		add_modifier = {
+			name = sweden_royal_support
+			years = $YEARS$
+		}
+	}
+}
+
+ttb_crown_suppress_royalists = {
+	every_political_movement = {
+		limit = {
+			OR = {
+				is_political_movement_type = movement_royalist_absolutist
+				is_political_movement_type = movement_royalist_constitutional
+			}
+		}
+		add_modifier = {
+			name = sweden_royal_suppress
+			years = $YEARS$
+		}
+	}
+}
+
+ttb_crown_cleanup = {
+	if = { limit = { has_modifier = ttb_eriksgata_progress } remove_modifier = ttb_eriksgata_progress }
+	ttb_crown_clear_prerogative = yes
+	ttb_crown_clear_deference = yes
+	if = { limit = { has_variable = ttb_crown_redline_cooldown } remove_variable = ttb_crown_redline_cooldown }
+	if = { limit = { has_variable = ttb_bernadotte_sovereign_settled } remove_variable = ttb_bernadotte_sovereign_settled }
+	if = { limit = { has_variable = ttb_bernadotte_peoples_king_settled } remove_variable = ttb_bernadotte_peoples_king_settled }
+	if = { limit = { has_variable = ttb_bernadotte_parliament_settled } remove_variable = ttb_bernadotte_parliament_settled }
+	if = { limit = { has_variable = ttb_settlement_pending } remove_variable = ttb_settlement_pending }
+	if = { limit = { has_variable = ttb_redline_opera_fired } remove_variable = ttb_redline_opera_fired }
+	if = { limit = { has_variable = ttb_redline_officers_fired } remove_variable = ttb_redline_officers_fired }
+	if = { limit = { has_variable = ttb_had_estates_riksdag } remove_variable = ttb_had_estates_riksdag }
+	if = { limit = { has_variable = ttb_estates_transition_handled } remove_variable = ttb_estates_transition_handled }
+	if = { limit = { has_variable = speech_from_the_throne } remove_variable = speech_from_the_throne }
+	if = { limit = { has_variable = a_defense_of_the_crown } remove_variable = a_defense_of_the_crown }
+	if = { limit = { has_variable = ttb_the_kings_effigy } remove_variable = ttb_the_kings_effigy }
+	if = { limit = { has_variable = ttb_the_lecture_halls_acclamation } remove_variable = ttb_the_lecture_halls_acclamation }
+	if = { limit = { has_variable = A_question_of_inheritance } remove_variable = A_question_of_inheritance }
+	if = { limit = { has_variable = the_debate_on_the_crown } remove_variable = the_debate_on_the_crown }
+	if = { limit = { has_variable = ttb_the_kings_health } remove_variable = ttb_the_kings_health }
+	if = { limit = { has_variable = ttb_a_reform_from_the_crown } remove_variable = ttb_a_reform_from_the_crown }
+}
+
+ttb_retire_non_historical_heir = {
+	hidden_effect = {
+		if = {
+			limit = {
+				any_scope_character = {
+					is_heir_of_own_country = yes
+					is_historical = no
+				}
+			}
+			random_scope_character = {
+				limit = {
+					is_heir_of_own_country = yes
+					is_historical = no
+				}
+				retire_character = yes
+			}
+		}
+	}
+}
+
+ttb_ensure_bernadotte_line = {
+	if = {
+		limit = {
+			country_has_monarchy_law = yes
+			has_gov_regency = no
+			OR = {
+				c:SWE ?= this
+				was_formed_from = SWE
+			}
+		}
+		if = {
+			limit = {
+				any_scope_character = {
+					has_template = swe_gustaf_v_bernadotte_template
+					NOT = { has_variable = ttb_gustaf_v_traits_initialized }
+				}
+			}
+			every_scope_character = {
+				limit = {
+					has_template = swe_gustaf_v_bernadotte_template
+					NOT = { has_variable = ttb_gustaf_v_traits_initialized }
+				}
+				set_variable = ttb_gustaf_v_traits_initialized
+				if = {
+					limit = { NOT = { has_trait = persistent } }
+					add_trait = persistent
+				}
+				if = {
+					limit = { NOT = { has_trait = cautious } }
+					add_trait = cautious
+				}
+			}
+		}
+		if = {
+			limit = {
+				game_date < 1870.1.1
+				ruler ?= {
+					has_template = swe_charles_bernadotte_template
+					has_trait = cancer
+					has_trait = tuberculosis
+				}
+			}
+			ruler = {
+				remove_trait = cancer
+			}
+		}
+		if = {
+			limit = {
+				any_scope_character = { has_template = swe_charles_bernadotte_template }
+				NOT = { has_variable = ttb_spawned_karl_xv }
+			}
+			set_variable = ttb_spawned_karl_xv
+		}
+		if = {
+			limit = {
+				any_scope_character = { has_template = swe_oscar_ii_bernadotte_template }
+				NOT = { has_variable = ttb_spawned_oscar_ii }
+			}
+			set_variable = ttb_spawned_oscar_ii
+		}
+		if = {
+			limit = {
+				any_scope_character = { has_template = swe_gustaf_v_bernadotte_template }
+				NOT = { has_variable = ttb_spawned_gustaf_v }
+			}
+			set_variable = ttb_spawned_gustaf_v
+		}
+		if = {
+			limit = {
+				any_scope_character = { has_template = ttb_swe_gustaf_vi_adolf_bernadotte_template }
+				NOT = { has_variable = ttb_spawned_gustaf_vi_adolf }
+			}
+			set_variable = ttb_spawned_gustaf_vi_adolf
+		}
+		if = {
+			limit = {
+				ruler ?= { has_template = swe_oscar_bernadotte_template }
+				game_date >= 1844.1.1
+				game_date < 1872.9.18
+				NOT = { has_variable = ttb_spawned_karl_xv }
+			}
+			set_variable = ttb_spawned_karl_xv
+			ttb_retire_non_historical_heir = yes
+			create_character = {
+				template = swe_charles_bernadotte_template
+				heir = yes
+			}
+		}
+		if = {
+			limit = {
+				ruler ?= { has_template = swe_charles_bernadotte_template }
+				game_date >= 1847.1.21
+				game_date < 1907.12.8
+				NOT = { has_variable = ttb_spawned_oscar_ii }
+			}
+			set_variable = ttb_spawned_oscar_ii
+			ttb_retire_non_historical_heir = yes
+			create_character = {
+				template = swe_oscar_ii_bernadotte_template
+				heir = yes
+				is_admiral = yes
+			}
+		}
+		if = {
+			limit = {
+				ruler ?= { has_template = swe_oscar_ii_bernadotte_template }
+				game_date >= 1858.6.16
+				NOT = { has_variable = ttb_spawned_gustaf_v }
+			}
+			set_variable = ttb_spawned_gustaf_v
+			ttb_retire_non_historical_heir = yes
+			create_character = {
+				template = swe_gustaf_v_bernadotte_template
+				heir = yes
+			}
+		}
+		if = {
+			limit = {
+				game_date >= 1907.12.8
+				NOT = { has_variable = ttb_oscar_ii_succession_fired }
+				ruler ?= { has_template = swe_oscar_ii_bernadotte_template }
+				heir ?= { has_template = swe_gustaf_v_bernadotte_template }
+			}
+			trigger_event = { id = sweden_crown.18 popup = yes }
+		}
+		if = {
+			limit = {
+				ruler ?= { has_template = swe_gustaf_v_bernadotte_template }
+				game_date >= 1882.11.11
+				NOT = { has_variable = ttb_spawned_gustaf_vi_adolf }
+			}
+			set_variable = ttb_spawned_gustaf_vi_adolf
+			ttb_retire_non_historical_heir = yes
+			create_character = {
+				template = ttb_swe_gustaf_vi_adolf_bernadotte_template
+				heir = yes
+			}
+		}
+	}
+}
+
+ttb_crown_anger_monarchists = {
+	every_interest_group = {
+		limit = {
+			OR = {
+				law_stance = {
+					law = law_type:law_monarchy
+					value > neutral
+				}
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_royalist
+						has_ideology = ideology:ideology_authoritarian
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = $MODIFIER$
+			years = $YEARS$
+			is_decaying = yes
+		}
+	}
+}
+
+ttb_crown_enrage_royalist_movements = {
+	every_political_movement = {
+		limit = {
+			OR = {
+				is_political_movement_type = movement_royalist_absolutist
+				is_political_movement_type = movement_royalist_constitutional
+			}
+		}
+		add_modifier = {
+			name = ttb_royalist_fury_movement
+			years = $YEARS$
+			is_decaying = yes
+		}
+	}
+}

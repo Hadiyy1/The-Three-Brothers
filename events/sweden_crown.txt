@@ -14,11 +14,14 @@ sweden_crown.1 = {
 
 	left_icon = scope:swedish_king
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = speech_from_the_throne }
 	}
 
@@ -32,55 +35,32 @@ sweden_crown.1 = {
 	option = {
 		name = sweden_crown.1.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
+		ttb_crown_boost_royalists = { YEARS = 2 }
+		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
+				add_modifier = {
+					name = sweden_rally_around_the_king
+					years = 2
 				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 2
 			}
 		}
-		custom_tooltip = {
-			text = ttb_add_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 25
-				}
-			}
-		}			
 	}
 	option = {
 		name = sweden_crown.1.b
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
-		}
-		custom_tooltip = {
-			text = ttb_remove_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -25
-				}
-			}	
+		ttb_crown_suppress_royalists = { YEARS = 2 }
+		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		add_modifier = {
+			name = ttb_crown_press_liberty
+			years = 2
 		}
 	}
 }
 
-# The Crown Endures
+# The Crown Endures (Finale 1: Sovereign Crown)
 sweden_crown.2 = {
 	type = country_event
 
@@ -92,13 +72,12 @@ sweden_crown.2 = {
 		video = "votp_monarch_holding_court"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
-
-	trigger = {
-		
-	}
 
 	immediate = {
 		ruler = {
@@ -109,24 +88,36 @@ sweden_crown.2 = {
 	option = {
 		name = sweden_crown.2.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 5
-			}
-		}
+		ttb_crown_boost_royalists = { YEARS = 5 }
 		add_loyalists = {
 			value = 0.1
+			pop_type = aristocrats
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = clergymen
 		}
 		add_modifier = {
-			name = sweden_monarchy_influence
-			years = 5
+			name = ttb_bernadotte_sovereign_crown
+		}
+		scope:swedish_king = {
+			add_modifier = sweden_strong_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.2.b
+		ttb_crown_boost_royalists = { YEARS = 5 }
+		add_loyalists = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = soldiers
+		}
+		add_modifier = {
+			name = ttb_bernadotte_martial_crown
 		}
 		scope:swedish_king = {
 			add_modifier = sweden_strong_king
@@ -142,16 +133,18 @@ sweden_crown.3 = {
 	desc = sweden_crown.3.d
 	flavor = sweden_crown.3.f
 
-
 	event_image = {
 		video = "europenorthamerica_london_center"
 	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = a_defense_of_the_crown }
 	}
 
@@ -162,50 +155,22 @@ sweden_crown.3 = {
 	option = {
 		name = sweden_crown.3.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 2
-			}
-		}
-		custom_tooltip = {
-			text = ttb_add_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 25
-				}
-			}
+		ttb_crown_boost_royalists = { YEARS = 2 }
+		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		add_modifier = {
+			name = ttb_crown_press_patronage
+			years = 5
 		}
 	}
 	option = {
 		name = sweden_crown.3.b
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
-		}
-		custom_tooltip = {
-			text = ttb_remove_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -25
-				}
-			}	
+		ttb_crown_suppress_royalists = { YEARS = 2 }
+		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		add_modifier = {
+			name = ttb_crown_press_liberty
+			years = 5
 		}
 	}
 }
@@ -222,72 +187,63 @@ sweden_crown.4 = {
 		video = "europenorthamerica_london_center"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = ttb_the_kings_effigy }
 	}
 
 	immediate = {
+		ruler = {
+			save_scope_as = swedish_king
+		}
 		set_variable = ttb_the_kings_effigy
 	}
 
 	option = {
 		name = sweden_crown.4.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 2
+		add_modifier = {
+			name = ttb_crown_monument_expenses
+			years = 2
+			multiplier = {
+				value = gdp
+				divide = 10000
+				min = 150
+				max = 2500
 			}
 		}
+		ttb_crown_boost_royalists = { YEARS = 2 }
 		add_loyalists = {
-			value = 0.02
+			value = 0.03
 		}
-		custom_tooltip = {
-			text = ttb_add_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 25
-				}
+		scope:swedish_king = {
+			add_modifier = {
+				name = sweden_rally_around_the_king
+				years = 5
 			}
-		}	
+		}
+		ttb_crown_change_control = { AMOUNT = 50 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 	option = {
 		name = sweden_crown.4.b
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
+		ttb_crown_suppress_royalists = { YEARS = 2 }
+		add_loyalists = {
+			value = 0.03
+			pop_type = laborers
 		}
-		add_radicals = {
-			value = 0.02
+		add_modifier = {
+			name = ttb_crown_social_relief
+			years = 5
 		}
-		custom_tooltip = {
-			text = ttb_remove_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -25
-				}
-			}	
-		}
+		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
 
@@ -299,16 +255,18 @@ sweden_crown.5 = {
 	desc = sweden_crown.5.d
 	flavor = sweden_crown.5.f
 
-
 	event_image = {
 		video = "europenorthamerica_london_center"
 	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = ttb_the_lecture_halls_acclamation }
 	}
 
@@ -319,51 +277,27 @@ sweden_crown.5 = {
 	option = {
 		name = sweden_crown.5.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 2
-			}
+		ttb_crown_boost_royalists = { YEARS = 2 }
+		add_loyalists = {
+			value = 0.05
+			pop_type = aristocrats
 		}
-		custom_tooltip = {
-			text = ttb_add_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 25
-				}
-			}
-		}	
+		add_radicals = {
+			value = 0.03
+			pop_type = academics
+		}
+		ttb_crown_change_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 	option = {
 		name = sweden_crown.5.b
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
+		ttb_crown_suppress_royalists = { YEARS = 2 }
+		add_modifier = {
+			name = ttb_crown_press_liberty
+			years = 5
 		}
-		custom_tooltip = {
-			text = ttb_remove_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -25
-				}
-			}	
-		}
+		ttb_crown_change_control = { AMOUNT = -40 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
 	}
 }
 
@@ -379,13 +313,16 @@ sweden_crown.6 = {
 
 	left_icon = scope:swedish_king
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = A_question_of_inheritance }
-		ruler = {
+		ruler ?= {
 			has_template = swe_oscar_bernadotte_template
 		}
 	}
@@ -395,34 +332,48 @@ sweden_crown.6 = {
 			save_scope_as = swedish_king
 		}
 		set_variable = A_question_of_inheritance
-
 	}
 
 	option = {
 		name = sweden_crown.6.a
 		default_option = yes
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_no_womens_rights
+					has_law = law_type:law_women_in_the_fields
+				}
+			}
+			activate_law = law_type:law_women_own_property
+		}
+		else = {
+			add_loyalists = {
+				value = 0.05
+			}
+		}
 		every_political_movement = {
-		    limit = {
+			limit = {
 				OR = {
 					is_political_movement_type = movement_royalist_absolutist
 					is_political_movement_type = movement_royalist_constitutional
 					is_political_movement_type = movement_liberal
 				}
 			}
-            add_modifier = {
+			add_modifier = {
 				name = sweden_royal_support
 				years = 2
 			}
 		}
-		custom_tooltip = {
-			text = ttb_add_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 25
-				}
-			}
-		}	
+		add_radicals = {
+			value = 0.05
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = clergymen
+		}
+		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
 	}
 	option = {
 		name = sweden_crown.6.b
@@ -434,15 +385,8 @@ sweden_crown.6 = {
 			value = 0.05
 			pop_type = clergymen
 		}
-		custom_tooltip = {
-			text = ttb_remove_25_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -25
-				}
-			}	
-		}
+		ttb_crown_change_control = { AMOUNT = -25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 }
 
@@ -458,70 +402,53 @@ sweden_crown.7 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = the_debate_on_the_crown }
 	}
 
-	immediate = {	
+	immediate = {
 		set_variable = the_debate_on_the_crown
 	}
 
 	option = {
 		name = sweden_crown.7.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 2
-			}
+		ttb_crown_boost_royalists = { YEARS = 3 }
+		add_loyalists = {
+			value = 0.05
+			pop_type = officers
 		}
-		custom_tooltip = {
-			text = ttb_add_60_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-				name = crowns_control_progress_bar
-				value = 60
-				}
-			}
-		}	
+		add_radicals = {
+			value = 0.05
+			pop_type = academics
+		}
+		ttb_crown_change_control = { AMOUNT = 80 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
 	}
 	option = {
 		name = sweden_crown.7.b
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
+		ttb_crown_suppress_royalists = { YEARS = 3 }
+		add_loyalists = {
+			value = 0.05
+			pop_type = academics
 		}
-		custom_tooltip = {
-			text = ttb_remove_60_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -60
-				}
-			}	
+		add_radicals = {
+			value = 0.05
+			pop_type = aristocrats
 		}
+		ttb_crown_change_control = { AMOUNT = -80 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
 
-# The Crown's Fading Influence
+# The Crown's Fading Influence (Finale 3: Shadow Crown or Republic)
 sweden_crown.8 = {
 	type = country_event
 
@@ -533,40 +460,22 @@ sweden_crown.8 = {
 		video = "votp_monarch_holding_court"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
-	trigger = {
-		
-	}
-
-	immediate = {
-		
-	}
-
 	option = {
 		name = sweden_crown.8.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 3
-			}
-		}
+		ttb_crown_suppress_royalists = { YEARS = 5 }
 		add_modifier = {
-			name = sweden_monarchy_diminishing_influence
-			years = 5
+			name = ttb_bernadotte_shadow_crown
 		}
 		if = {
-			limit = { 
-				ig:ig_intelligentsia = {
+			limit = {
+				ig:ig_intelligentsia ?= {
 					has_ideology = ideology:ideology_constitutionalist
 				}
 			}
@@ -574,6 +483,49 @@ sweden_crown.8 = {
 				remove_ideology = ideology_constitutionalist
 				add_ideology = ideology_republican
 			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.8.b
+		activate_law = law_type:law_parliamentary_republic
+		if = {
+			limit = {
+				ig:ig_intelligentsia ?= {
+					has_ideology = ideology:ideology_constitutionalist
+				}
+			}
+			ig:ig_intelligentsia = {
+				remove_ideology = ideology_constitutionalist
+				add_ideology = ideology_republican
+			}
+		}
+		add_loyalists = {
+			value = 0.10
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.40
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.35
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = clergymen
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = soldiers
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_betrayed_ig YEARS = 10 }
+		ttb_crown_enrage_royalist_movements = { YEARS = 10 }
+		add_modifier = {
+			name = ttb_republic_born_in_fury
+			years = 5
+			is_decaying = yes
 		}
 	}
 }
@@ -590,11 +542,14 @@ sweden_crown.9 = {
 
 	left_icon = scope:swedish_king
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 		NOT = { has_variable = ttb_the_kings_health }
 	}
 
@@ -608,21 +563,27 @@ sweden_crown.9 = {
 	option = {
 		name = sweden_crown.9.a
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
+		ttb_crown_boost_royalists = { YEARS = 2 }
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
+				add_modifier = {
+					name = sweden_rally_around_the_king
+					years = 2
 				}
 			}
-            add_modifier = {
-				name = sweden_royal_support
-				years = 1
-			}
 		}
-		scope:swedish_king = {
-			add_modifier = sweden_rally_around_the_king
+		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+	}
+
+	option = {
+		name = sweden_crown.9.b
+		add_loyalists = {
+			value = 0.03
 		}
+		ttb_crown_change_control = { AMOUNT = -20 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 }
 
@@ -634,23 +595,25 @@ sweden_crown.10 = {
 	desc = sweden_crown.10.d
 	flavor = sweden_crown.10.f
 
-	event_image = {
-		video = "europenorthamerica_london_center"
-	}
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:swedish_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
 	trigger = {
-		ruler = {
+		country_has_monarchy_law = yes
+		ruler ?= {
 			has_template = swe_oscar_bernadotte_template
 		}
 		NOT = { has_variable = ttb_a_reform_from_the_crown }
-		
 	}
 
-	immediate = {	
+	immediate = {
 		ruler = {
 			save_scope_as = swedish_king
 		}
@@ -660,55 +623,44 @@ sweden_crown.10 = {
 	option = {
 		name = sweden_crown.10.a
 		every_political_movement = {
-		    limit = {
+			limit = {
 				OR = {
 					is_political_movement_type = movement_royalist_absolutist
 					is_political_movement_type = movement_royalist_constitutional
 					is_political_movement_type = movement_liberal
 				}
 			}
-            add_modifier = {
+			add_modifier = {
 				name = sweden_royal_support
 				years = 2
 			}
 		}
-		
-		custom_tooltip = {
-			text = ttb_add_50_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = 50
+		ttb_crown_change_control = { AMOUNT = 60 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		add_modifier = {
+			name = ttb_crown_social_relief
+			years = 5
+		}
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
+				add_modifier = {
+					name = sweden_rally_around_the_king
+					years = 3
 				}
 			}
 		}
-		scope:swedish_king = {
-			add_modifier = sweden_rally_around_the_king
-		}	
 	}
 	option = {
 		name = sweden_crown.10.b
 		default_option = yes
-		every_political_movement = {
-		    limit = {
-				OR = {
-					is_political_movement_type = movement_royalist_absolutist
-					is_political_movement_type = movement_royalist_constitutional
-				}
-			}
-            add_modifier = {
-				name = sweden_royal_suppress
-				years = 2
-			}
-		}
-		custom_tooltip = {
-			text = ttb_remove_50_progress_crown_control
-			je:swedish_nordic_monarchy = {
-				add_progress = {
-					name = crowns_control_progress_bar
-					value = -50
-				}
-			}
+		ttb_crown_suppress_royalists = { YEARS = 2 }
+		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
+		ttb_crown_clear_prerogative = yes
+		add_modifier = {
+			name = ttb_crown_deferred_to_riksdag
+			years = 3
 		}
 	}
 }
@@ -725,17 +677,20 @@ sweden_crown.11 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
-
 	option = {
 		name = sweden_crown.11.a
 		default_option = yes
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = -10
 			}
 			add_radicals = {
@@ -746,9 +701,11 @@ sweden_crown.11 = {
 	}
 	option = {
 		name = sweden_crown.11.b
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = -45 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = 10
 			}
 			add_loyalists = {
@@ -779,18 +736,20 @@ sweden_crown.12 = {
 		video = "votp_gunboat_diplomacy"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
-
-
 	option = {
 		name = sweden_crown.12.a
 		default_option = yes
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = -10
 			}
 			add_radicals = {
@@ -800,13 +759,19 @@ sweden_crown.12 = {
 	}
 	option = {
 		name = sweden_crown.12.b
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = -45 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = 10
 			}
 			add_loyalists = {
 				value = 0.05
+			}
+			if = {
+				limit = { has_variable = ttb_norway_the_flag_controversy }
+				remove_variable = ttb_norway_the_flag_controversy
 			}
 		}
 		add_modifier = {
@@ -828,13 +793,14 @@ sweden_crown.13 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
-
 	immediate = {
-		c:NOR = {
+		c:NOR ?= {
 			save_scope_as = NOR
 		}
 	}
@@ -845,18 +811,20 @@ sweden_crown.13 = {
 			base = 0
 			modifier = {
 				trigger = {
+					exists = c:NOR
 					has_attitude = {
- 					who = c:NOR
- 					attitude = domineering
+						who = c:NOR
+						attitude = domineering
 					}
 				}
 				add = 20
 			}
-				
 		}
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_change_tension = { AMOUNT = 20 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = -20
 			}
 			add_radicals = {
@@ -872,16 +840,19 @@ sweden_crown.13 = {
 		default_option = yes
 		ai_chance = {
 			base = 10
-			modifier = { 
+			modifier = {
 				trigger = {
+					exists = c:NOR
 					c:NOR = { army_power_projection > root.army_power_projection }
 				}
 				add = 100
 			}
 		}
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = -50 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = 10
 			}
 			add_loyalists = {
@@ -908,15 +879,14 @@ sweden_crown.14 = {
 		video = "europenorthamerica_springtime_of_nations"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
 
-	trigger = {
-	}
-
 	immediate = {
-		c:NOR = {
+		c:NOR ?= {
 			trigger_event = { id = norway_flavor.9 popup = yes }
 		}
 	}
@@ -926,10 +896,11 @@ sweden_crown.14 = {
 		ai_chance = {
 			base = 20
 		}
+		ttb_crown_change_control = { AMOUNT = 60 }
 		add_loyalists = {
 			value = 0.05
 		}
-		c:NOR = {
+		c:NOR ?= {
 			add_radicals = {
 				value = 0.05
 			}
@@ -942,6 +913,7 @@ sweden_crown.14 = {
 	}
 }
 
+# The Karlstad Negotiations: A Union's End?
 sweden_crown.15 = {
 	type = country_event
 
@@ -953,12 +925,11 @@ sweden_crown.15 = {
 		video = "ep1_clandestine_meeting"
 	}
 
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
 	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
 
 	duration = 3
-
-	trigger = {
-	}
 
 	option = {
 		name = sweden_crown.15.a
@@ -966,10 +937,12 @@ sweden_crown.15 = {
 		ai_chance = {
 			base = 100
 		}
+		ttb_crown_change_control = { AMOUNT = -100 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_radicals = {
 			value = 0.05
 		}
-		c:NOR = {
+		c:NOR ?= {
 			make_independent = yes
 			trigger_event = { id = norway_flavor.11 popup = yes }
 		}
@@ -977,23 +950,54 @@ sweden_crown.15 = {
 
 	option = {
 		name = sweden_crown.15.b
+		trigger = {
+			country_has_monarchy_law = yes
+			country_has_voting_franchise = yes
+			exists = c:NOR
+			NOT = {
+				has_attitude = {
+					who = c:NOR
+					attitude = domineering
+				}
+			}
+			c:NOR ?= {
+				relations:root >= -25
+			}
+		}
 		ai_chance = {
 			base = 0
 		}
-		add_loyalists = {
-			value = 0.05
+		ttb_crown_change_control = { AMOUNT = -60 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
+		add_modifier = {
+			name = ttb_karlstad_equal_union
+			years = 5
 		}
-		change_relations = {
-			country = c:NOR
-			value = 30
+		add_radicals = {
+			value = 0.15
+			pop_type = officers
 		}
-		c:NOR = {
+		add_radicals = {
+			value = 0.10
+			pop_type = aristocrats
+		}
+		if = {
+			limit = { exists = c:NOR }
+			change_relations = {
+				country = c:NOR
+				value = 30
+			}
+		}
+		c:NOR ?= {
 			add_loyalists = {
 				value = 0.10
 			}
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = 30
+			}
+			add_modifier = {
+				name = ttb_norway_autonomous_union
 			}
 			set_variable = ttb_norway_dominion
 		}
@@ -1004,17 +1008,507 @@ sweden_crown.15 = {
 		ai_chance = {
 			base = 0
 		}
-		c:NOR = {
+		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_change_tension = { AMOUNT = 20 }
+		c:NOR ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = -20
 			}
 			add_radicals = {
 				value = 0.1
 			}
-			trigger_event = { id = norway_flavor.5 popup = yes }
+			trigger_event = { id = norway_flavor.8 popup = yes }
 		}
 		change_infamy = 10
 		trigger_event = { id = sweden_crown.14 popup = yes days = 5 }
+	}
+}
+
+# The Royal Progress (Eriksgata)
+sweden_crown.16 = {
+	type = country_event
+
+	title = sweden_crown.16.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.16.d_tense
+				trigger = {
+					radical_fraction = {
+						value >= 0.15
+					}
+				}
+			}
+			desc = sweden_crown.16.d
+		}
+	}
+	flavor = sweden_crown.16.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:swedish_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler = {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.16.a
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = 55 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ttb_crown_boost_royalists = { YEARS = 2 }
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
+				add_modifier = {
+					name = sweden_rally_around_the_king
+					years = 2
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.16.b
+		ttb_crown_change_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = -15 }
+		add_loyalists = {
+			value = 0.03
+			pop_type = farmers
+		}
+		add_loyalists = {
+			value = 0.03
+			pop_type = laborers
+		}
+	}
+}
+
+# The Settlement of the Realm (Constitutional Settlement)
+sweden_crown.17 = {
+	type = country_event
+
+	title = sweden_crown.17.t
+	desc = sweden_crown.17.d
+	flavor = sweden_crown.17.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_crown.17.a
+		trigger = {
+			ttb_crown_can_settle_sovereign = yes
+		}
+		set_variable = ttb_bernadotte_sovereign_settled
+		custom_tooltip = ttb_bernadotte_sovereign_settled_effect_tt
+	}
+
+	option = {
+		name = sweden_crown.17.b
+		trigger = {
+			ttb_crown_can_settle_peoples_king = yes
+		}
+		default_option = yes
+		set_variable = ttb_bernadotte_peoples_king_settled
+		custom_tooltip = ttb_bernadotte_peoples_king_settled_effect_tt
+	}
+
+	option = {
+		name = sweden_crown.17.c
+		trigger = {
+			ttb_crown_can_settle_parliament = yes
+		}
+		set_variable = ttb_bernadotte_parliament_settled
+		custom_tooltip = ttb_bernadotte_parliament_settled_effect_tt
+	}
+
+	option = {
+		name = sweden_crown.17.e
+		if = {
+			limit = { has_variable = ttb_settlement_pending }
+			remove_variable = ttb_settlement_pending
+		}
+	}
+}
+
+# The Passing of King Oscar II (1907 Succession to Gustaf V)
+sweden_crown.18 = {
+	type = country_event
+	placement = root
+
+	title = sweden_crown.18.t
+	desc = sweden_crown.18.d
+	flavor = sweden_crown.18.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:gustaf_v_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = ttb_oscar_ii_succession_fired
+		random_scope_character = {
+			limit = { has_template = swe_oscar_ii_bernadotte_template }
+			save_scope_as = oscar_ii_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+		random_scope_character = {
+			limit = { has_template = swe_gustaf_v_bernadotte_template }
+			save_scope_as = gustaf_v_scope
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	option = {
+		name = sweden_crown.18.a
+		default_option = yes
+		custom_tooltip = {
+			text = ttb_oscar_ii_death_tt
+			revoke_temporary_event_immortality = { CHARACTER = scope:oscar_ii_scope }
+			scope:oscar_ii_scope = {
+				kill_character = yes
+			}
+		}
+		show_as_tooltip = {
+			scope:gustaf_v_scope = {
+				set_character_as_ruler = yes
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						any_scope_character = { has_template = ttb_swe_gustaf_vi_adolf_bernadotte_template }
+					}
+				}
+				ttb_retire_non_historical_heir = yes
+				create_character = {
+					template = ttb_swe_gustaf_vi_adolf_bernadotte_template
+					heir = yes
+				}
+				set_variable = ttb_spawned_gustaf_vi_adolf
+			}
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:oscar_ii_scope }
+		revoke_temporary_event_immortality = { CHARACTER = scope:gustaf_v_scope }
+	}
+}
+
+# Red Line 1: A Shot in the Royal Opera (Crown Overreach)
+sweden_crown.20 = {
+	type = country_event
+
+	title = sweden_crown.20.t
+	desc = sweden_crown.20.d
+	flavor = sweden_crown.20.f
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = ttb_redline_opera_fired
+		ruler = {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.20.a
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = 120 }
+		ttb_crown_boost_royalists = { YEARS = 5 }
+		ttb_crown_clear_deference = yes
+		add_modifier = {
+			name = ttb_iron_regency
+			years = 5
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = clerks
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = laborers
+		}
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_trait = imperious } }
+				add_trait = imperious
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.20.b
+		ttb_crown_change_control = { AMOUNT = -200 }
+		ttb_crown_suppress_royalists = { YEARS = 5 }
+		ttb_crown_clear_prerogative = yes
+		add_modifier = {
+			name = ttb_crown_deferred_to_riksdag
+			years = 5
+		}
+		add_loyalists = {
+			value = 0.10
+			strata = lower
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = officers
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 5 }
+		ttb_crown_enrage_royalist_movements = { YEARS = 5 }
+	}
+}
+
+# Red Line 2: Whispers in the Officers' Mess (Humiliated Crown)
+sweden_crown.21 = {
+	type = country_event
+
+	title = sweden_crown.21.t
+	desc = sweden_crown.21.d
+	flavor = sweden_crown.21.f
+
+	gui_window = event_window_2char
+
+	left_icon = scope:swedish_king
+	right_icon = scope:af_leader
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = ttb_redline_officers_fired
+		ruler = {
+			save_scope_as = swedish_king
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					exists = leader
+				}
+			}
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = af_leader
+				}
+			}
+		}
+		else = {
+			random_scope_character = {
+				save_scope_as = af_leader
+			}
+		}
+	}
+
+	option = {
+		name = sweden_crown.21.a
+		ttb_crown_change_control = { AMOUNT = 300 }
+		ttb_crown_boost_royalists = { YEARS = 5 }
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					is_in_government = no
+					ig_counts_as_marginal = no
+				}
+			}
+			ig:ig_armed_forces = {
+				add_ruling_interest_group = yes
+			}
+		}
+		ttb_crown_clear_deference = yes
+		add_modifier = {
+			name = ttb_officers_coup
+			years = 5
+		}
+		add_radicals = {
+			value = 0.20
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = clerks
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = laborers
+		}
+	}
+
+	option = {
+		name = sweden_crown.21.b
+		default_option = yes
+		ttb_crown_change_control = { AMOUNT = -150 }
+		ttb_crown_clear_prerogative = yes
+		add_modifier = {
+			name = ttb_officers_purged
+			years = 5
+		}
+		scope:swedish_king = {
+			if = {
+				limit = { NOT = { has_trait = honorable } }
+				add_trait = honorable
+			}
+		}
+		add_loyalists = {
+			value = 0.10
+			strata = middle
+		}
+		add_loyalists = {
+			value = 0.10
+			strata = lower
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = aristocrats
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 5 }
+	}
+}
+
+# The People's King (Historical Finale 2)
+sweden_crown.22 = {
+	type = country_event
+
+	title = sweden_crown.22.t
+	desc = sweden_crown.22.d
+	flavor = sweden_crown.22.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/military_parade"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler = {
+			save_scope_as = swedish_king
+		}
+	}
+
+	option = {
+		name = sweden_crown.22.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_bernadotte_peoples_king
+		}
+		scope:swedish_king = {
+			add_modifier = sweden_strong_king
+		}
+		add_loyalists = {
+			value = 0.15
+		}
+	}
+}
+
+# The Throne Lies Empty (Monarchy Abolished Finale)
+sweden_crown.23 = {
+	type = country_event
+
+	title = sweden_crown.23.t
+	desc = sweden_crown.23.d
+	flavor = sweden_crown.23.f
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_crown.23.a
+		default_option = yes
+		add_loyalists = {
+			value = 0.10
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = officers
+		}
+		add_modifier = {
+			name = ttb_crown_press_liberty
+			years = 5
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 5 }
+	}
+
+	option = {
+		name = sweden_crown.23.b
+		add_treasury = 25000
+		add_modifier = {
+			name = ttb_bernadotte_exiled_estates
+			years = 5
+		}
+		add_radicals = {
+			value = 0.35
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.25
+			pop_type = officers
+		}
+		ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_betrayed_ig YEARS = 8 }
+		ttb_crown_enrage_royalist_movements = { YEARS = 8 }
 	}
 }

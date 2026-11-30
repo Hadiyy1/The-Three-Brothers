@@ -1,0 +1,156 @@
+﻿ttb_bernadotte_eriksgata_button = {
+	name = "ttb_bernadotte_eriksgata_button"
+	desc = "ttb_bernadotte_eriksgata_button_desc"
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+
+	visible = { always = yes }
+
+	cooldown = { days = normal_modifier_time }
+
+	possible = {
+		country_has_monarchy_law = yes
+		is_at_war = no
+		in_default = no
+		bureaucracy >= 0
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { bureaucracy >= 50 }
+			add = 10
+		}
+	}
+
+	effect = {
+		add_modifier = {
+			name = ttb_eriksgata_progress
+			years = 1
+		}
+		trigger_event = { id = sweden_crown.16 popup = yes }
+	}
+}
+
+ttb_bernadotte_dictamen_button = {
+	name = "ttb_bernadotte_dictamen_button"
+	desc = "ttb_bernadotte_dictamen_button_desc"
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+
+	visible = { always = yes }
+
+	cooldown = { days = 1460 }
+
+	possible = {
+		country_has_monarchy_law = yes
+		NOR = {
+			has_modifier = ttb_royal_prerogative_invoked
+			has_modifier = ttb_crown_deferred_to_riksdag
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				ig:ig_landowners ?= { is_in_government = yes }
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= { is_in_government = yes }
+			}
+			add = 10
+		}
+	}
+
+	effect = {
+		ttb_crown_change_control = { AMOUNT = 75 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		add_modifier = {
+			name = ttb_royal_prerogative_invoked
+			years = 3
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = academics
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clerks
+		}
+	}
+}
+
+ttb_bernadotte_defer_council_button = {
+	name = "ttb_bernadotte_defer_council_button"
+	desc = "ttb_bernadotte_defer_council_button_desc"
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+
+	visible = { always = yes }
+
+	cooldown = { days = 1460 }
+
+	possible = {
+		country_has_monarchy_law = yes
+		NOR = {
+			has_modifier = ttb_royal_prerogative_invoked
+			has_modifier = ttb_crown_deferred_to_riksdag
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					government_legitimacy < 60
+					ig:ig_intelligentsia ?= { is_in_government = yes }
+				}
+			}
+			add = 15
+		}
+	}
+
+	effect = {
+		ttb_crown_change_control = { AMOUNT = -75 }
+		ttb_crown_change_tension = { AMOUNT = -15 }
+		add_modifier = {
+			name = ttb_crown_deferred_to_riksdag
+			years = 3
+		}
+	}
+}
+
+ttb_bernadotte_constitutional_settlement_button = {
+	name = "ttb_bernadotte_constitutional_settlement_button"
+	desc = "ttb_bernadotte_constitutional_settlement_button_desc"
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+
+	visible = {
+		country_has_monarchy_law = yes
+	}
+
+	possible = {
+		ttb_crown_can_convene_settlement = yes
+		NOT = { has_variable = ttb_settlement_pending }
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = {
+				game_date >= 1905.1.1
+			}
+			add = 75
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = ttb_settlement_pending
+			days = 120
+		}
+		trigger_event = { id = sweden_crown.17 popup = yes }
+	}
+}
