@@ -841,3 +841,58 @@ fin_fredrik_cygnaeus_template = {
 		chance = 50
 	}
 }
+
+# Pan-Scandinavian Historical Agitators
+ttb_swe_sturzen_becker_template = {
+	first_name = Oscar_Patric
+	last_name = Sturzen_Becker
+	historical = yes
+	female = no
+	birth_date = 1811.11.28
+	culture = cu:swedish
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_nordic_pan_nationalist
+	home_region = STATE_SCANIA
+	traits = {
+		literary
+		romantic
+		inspirational_orator
+	}
+}
+
+ttb_den_carl_ploug_template = {
+	first_name = Carl
+	last_name = Ploug
+	historical = yes
+	female = no
+	birth_date = 1813.10.29
+	culture = cu:danish
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_nordic_pan_nationalist
+	home_region = STATE_ZEALAND
+	traits = {
+		literary
+		firebrand
+		charismatic
+	}
+}
+
+ttb_nor_johan_welhaven_template = {
+	first_name = Johan_Sebastian
+	last_name = Welhaven
+	historical = yes
+	female = no
+	birth_date = 1807.12.22
+	culture = cu:norwegian
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_nordic_pan_nationalist
+	home_region = STATE_EASTERN_NORWAY
+	traits = {
+		literary
+		erudite
+		romantic
+	}
+}

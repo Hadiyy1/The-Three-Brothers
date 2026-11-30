@@ -742,11 +742,9 @@ finland_finnish_pride = {
 # Shared
 scandinavian_monetary_union_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_minting_mult = 0.10
+	state_trade_advantage_mult = 0.10
 	country_influence_mult = -0.05
-	country_minting_mult = 0.1
-	country_military_goods_cost_mult = -0.05
-	country_loyalists_from_legitimacy_mult = 0.05
-	state_loyalists_from_political_movements_mult = 0.05
 }
 
 scandinavianism_rising = {
@@ -887,4 +885,71 @@ scandinavia_high_local_autonomy = {
 	country_aristocrats_pol_str_mult = 0.05
 	country_farmers_pol_str_mult = 0.05
 	country_loyalism_increases_full_acceptance_mult = 0.05
+}
+
+ttb_monetary_union_spurned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_scandinavism_censorship_authority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = 20
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_devout_approval_add = 2
+}
+
+ttb_scandinavism_nordic_solidarity = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_intelligentsia_approval_add = 2
+}
+
+ttb_scandinavism_broken_pledge = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_intelligentsia_approval_add = -3
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+ttb_dynastic_restraint = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ttb_nordic_postal_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_nordic_postal_convention = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_advantage_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+ttb_nordic_defense_pledge_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_diplomatic_play_maneuvers_add = 10
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+ttb_union_transition_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_negotiated_union_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_mult = -0.10
+	interest_group_ig_landowners_approval_add = -2
+}
+
+ttb_union_summit_rebuffed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = -0.05
 }

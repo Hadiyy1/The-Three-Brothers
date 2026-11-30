@@ -1,9 +1,10 @@
 ﻿l_english:
 # Shared Events
- scandinavia_flavor.1.t: "Scandinavian Monetary Union"
- scandinavia_flavor.1.d: "Bankers and finance ministers from across the Nordic capitals have ratified a treaty anchoring a decimal currency—the #yellow krona#! and #yellow krone#!—to a uniform gold standard, letting coins circulate at par across the Sound and the Kattegat."
+ scandinavia_flavor.1.t: "Invitation to the Scandinavian Monetary Union"
+ scandinavia_flavor.1.d: "Envoys from [SCOPE.sCountry('ttb_monetary_union_founder').GetName] have invited our treasury to join a #yellow Scandinavian Monetary Union#!, anchoring a uniform decimal gold #yellow krona#! and #yellow krone#! across the North. Joining will ease cross-Baltic commerce and draw our economies closer, though traditionalists warn against surrendering monetary autonomy."
  scandinavia_flavor.1.f: "\"From Copenhagen's counting houses to Stockholm's quays, a merchant shall no longer pay tribute to the moneychanger merely for crossing the water.\""
- scandinavia_flavor.1.a: "Coin the golden crowns of the North."
+ scandinavia_flavor.1.a: "Adopt the gold krona and join the monetary union."
+ scandinavia_flavor.1.b: "Preserve our separate coinage and minting sovereignty."
 
  scandinavia_flavor.2.t: "The Dream of a United North"
  scandinavia_flavor.2.d: "What began in student reading rooms has captured the #yellow Rigsdag#!, the #yellow Riksdag#!, and the daily columns of #yellow Fædrelandet#! and #yellow Aftonbladet#!. Across town squares and port cities, statesmen now debate how to translate Nordic brotherhood into lasting statehood."
@@ -12,7 +13,7 @@
  scandinavia_flavor.2.b: "Pursue union through patient diplomacy and shared institutions."
 
  scandinavia_flavor.3.t: "The Inception of Pan-Scandinavism"
- scandinavia_flavor.3.d: "As ideas of popular nationality spread northward, circles of professors, poets, and young officers have begun styling themselves #yellow Pan-Scandinavians#!. They argue that Sweden, Denmark, and Norway share a common destiny that petty dynastic borders no longer suffice to contain."
+ scandinavia_flavor.3.d: "As ideas of popular nationality spread northward, circles of professors, poets, and young officers led by #yellow [SCOPE.sCharacter('sca_agitator').GetFullName]#! have begun styling themselves #yellow Pan-Scandinavians#!. They argue that Sweden, Denmark, and Norway share a common destiny that petty dynastic borders no longer suffice to contain."
  scandinavia_flavor.3.f: "\"Do we not read the same ballads, sail the same narrow seas, and stand under the same northern winter? Why then keep three sentries where one shield would guard us all?\""
  scandinavia_flavor.3.a: "Hear out these northern dreamers."
  scandinavia_flavor.3.b: "Keep a watchful eye on such reckless enthusiasm."
@@ -41,11 +42,11 @@
  scandinavia_flavor.7.a: "Celebrate this display of Nordic solidarity!"
  scandinavia_flavor.7.b: "Censor Frederik Barfod's speeches."
 
- scandinavia_flavor.8.t: "Pilgrimage for Pan-Scandinavism"
- scandinavia_flavor.8.d: "Carrying banners woven with all three kingdoms' colors, hundreds of students from #yellow Copenhagen#! and #yellow Lund#! have marched northward to #yellow Uppsala#!. Greeted at the cathedral steps by ringing bells and cheering townsfolk, this \"pilgrimage for Pan-Scandinavism\" proves the movement has escaped the cloister and seized the public street."
- scandinavia_flavor.8.f: "\"Look at the road from the harbor!\" remarked an alderman watching the column file beneath ancient oaks. \"Yesterday they were undergraduates with pamphlets; today the burghers are marching beside them.\""
- scandinavia_flavor.8.a: "Embrace this public display of unity!"
- scandinavia_flavor.8.b: "Denounce these types of demonstrations."
+ scandinavia_flavor.8.t: "The Brotherhood Pledge"
+ scandinavia_flavor.8.d: "Carrying banners woven with all three kingdoms' colors, hundreds of students from #yellow Copenhagen#!, #yellow Lund#!, and #yellow Christiania#! have gathered in #yellow Uppsala#! to swear solidarity with Nordic brothers threatened along the Ejder and the eastern marches. Berlin and St. Petersburg watch nervously as crowds demand that our foreign ministry back lofty words with steel."
+ scandinavia_flavor.8.f: "\"A pledge sworn at student banquets means little if the drums beat on the frontier,\" declared a fiery speaker beneath the cathedral bells. \"The North must stand shoulder to shoulder—come Prussian needle-gun or Russian bayonets!\""
+ scandinavia_flavor.8.a: "Pledge solidarity with our Nordic brothers, whatever Berlin or St. Petersburg say."
+ scandinavia_flavor.8.b: "Counsel sober restraint lest student speeches drag us into Great Power war."
 
  scandinavia_flavor.9.t: "The Royal Families' Sympathy"
  scandinavia_flavor.9.d: "Even inside the gilded drawing rooms of #yellow Stockholm#! and #yellow Copenhagen#!, the clamor of #yellow Pan-Scandinavianism#! can no longer be ignored. Though older courtiers still counsel mistrust of popular agitation, younger princes and ambitious envoys quietly sound one another out on whether a single northern crown might elevate their dynasty among Europe's Great Powers."
@@ -64,6 +65,34 @@
  scandinavia_flavor.11.d: "After weeks of grueling committee sittings, the newly convened legislature of #yellow Scandinavia#! has ratified the #yellow Kalmar Constitution#!. Cannon salutes echo from the castle bastions out across Kalmar Sound as the compact enters into force as the supreme law of the united North."
  scandinavia_flavor.11.f: "\"Three crowns weighed on separate scales have found their common beam at last,\" the Speaker declared as the parchment received the Great Seal."
  scandinavia_flavor.11.a: "Our united realm stands upon firm law!"
+
+ scandinavia_flavor.12.t: "The Gold Krona Proclaimed"
+ scandinavia_flavor.12.d: "With international exchange treaties signed and our treasury's gold reserves aligned, we have launched the #yellow Scandinavian Monetary Union#!. Envoys have been dispatched across the Sound and Kattegat to invite our fellow Nordic realms to mint the new decimal gold coinage alongside us."
+ scandinavia_flavor.12.d_sca: "With the realms now united under #yellow Scandinavia#! and international exchange standards secured, the #yellow Nordic Central Bank#! has swept away the patchwork of old riksdalers, speciedalers, and rigsbankdalers in favor of a single gold krona."
+ scandinavia_flavor.12.f: "\"One measure in the market, one coin in the purse, and one credit rating in the bourses of London and Hamburg.\""
+ scandinavia_flavor.12.a: "Mint the golden currency of the North."
+
+ scandinavia_flavor.13.t: "A Proposal for Nordic Mutual Defense"
+ scandinavia_flavor.13.d: "Envoys from #yellow [SCOPE.sCountry('ttb_defense_proposer').GetName]#! have arrived with an extraordinary proposal: a formal #yellow Treaty of Nordic Defense#! binding our armies and fleets together against foreign aggression. Accepting will secure our flank and draw the northern kingdoms closer—at the price of alarming rival Great Powers on the Baltic."
+ scandinavia_flavor.13.f: "\"Neither Stockholm nor Copenhagen nor Christiania can hold the Sound alone should an imperial fleet sail north. Bound together, our coasts become a fortress.\""
+ scandinavia_flavor.13.a: "Sign the Northern Defense Pact."
+ scandinavia_flavor.13.b: "Decline military entanglements abroad."
+
+ scandinavia_flavor.14.t: "The Treaty of Union"
+ scandinavia_flavor.14.d: "Statesmen from #yellow [SCOPE.sCountry('ttb_union_leader').GetName]#! have summoned an extraordinary northern convention, proposing a constitutional #yellow Treaty of Union#! to merge our realms peacefully into a single sovereign #yellow Scandinavia#!. Our laws, alliances, and public sentiment are aligned as never before—yet signing means laying down separate statehood forever."
+ scandinavia_flavor.14.f: "\"Must the North repeat Germany's trail of blood and iron to stand as one, or shall the Three Brothers clasp hands of their own free will?\""
+ scandinavia_flavor.14.a: "Sign the Treaty of Union and forge one Scandinavia!"
+ scandinavia_flavor.14.b: "Our realm will not surrender its separate sovereignty."
+
+ scandinavia_flavor.15.t: "The Northern Compact Signed!"
+ scandinavia_flavor.15.d: "In solemn ceremony, the envoys of our sister realms have placed their seals beside ours upon the #yellow Treaty of Union#!. Without a shot fired between brothers, the northern crowns dissolve into one #yellow Scandinavia#!—though the treasury and traditionalists already tally the price of unifying ministries and debts."
+ scandinavia_flavor.15.f: "\"Let Europe look northward in wonder: no conquered provinces here, but free kingdoms choosing one banner.\""
+ scandinavia_flavor.15.a: "Proclaim the Kingdom of Scandinavia!"
+
+ scandinavia_flavor.16.t: "The Union Summit Breaks Down"
+ scandinavia_flavor.16.d: "After days of tense parleys behind closed doors, our sister realm's plenipotentiaries have packed their dispatches and returned home, refusing to merge their crown into #yellow Scandinavia#! by treaty. Our chancellery suffers a stinging diplomatic rebuff."
+ scandinavia_flavor.16.f: "\"Words of brotherhood come cheap in banquets; sovereignty is another coin altogether.\""
+ scandinavia_flavor.16.a: "Diplomacy has failed us this time."
  
  
 

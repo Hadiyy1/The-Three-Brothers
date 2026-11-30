@@ -329,3 +329,320 @@ ttb_retake_finland_renounce_button = {
 		}
 	}
 }
+
+ttb_nordic_postal_legal_button = {
+	name = "ttb_nordic_postal_legal_button"
+	desc = "ttb_nordic_postal_legal_button_desc"
+
+	visible = {
+		NOT = { exists = c:SCA }
+	}
+
+	possible = {
+		is_subject = no
+		is_at_war = no
+		NOT = { has_modifier = ttb_nordic_postal_convention }
+		custom_tooltip = {
+			text = ttb_postal_partner_tt
+			any_country = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+				relations:root >= relations_threshold:cordial
+				NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					is_subject = no
+					is_at_war = no
+					relations:root >= relations_threshold:amicable
+					NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = { in_default = yes }
+			add = -10
+		}
+	}
+
+	effect = {
+		add_modifier = {
+			name = ttb_nordic_postal_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 150
+				max = 1200
+			}
+		}
+		add_modifier = {
+			name = ttb_nordic_postal_convention
+			years = 5
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+				relations:root >= relations_threshold:cordial
+				NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+			}
+			change_relations = {
+				country = root
+				value = 20
+			}
+			if = {
+				limit = { NOT = { has_modifier = ttb_nordic_postal_convention } }
+				add_modifier = {
+					name = ttb_nordic_postal_convention
+					years = 5
+				}
+			}
+		}
+	}
+}
+
+ttb_nordic_defense_pledge_button = {
+	name = "ttb_nordic_defense_pledge_button"
+	desc = "ttb_nordic_defense_pledge_button_desc"
+
+	visible = {
+		NOT = { exists = c:SCA }
+	}
+
+	possible = {
+		is_subject = no
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		NOT = {
+			custom_tooltip = {
+				text = ttb_defense_pledge_cooldown_tt
+				has_variable = ttb_defense_pledge_cooldown
+			}
+		}
+		custom_tooltip = {
+			text = ttb_defense_pledge_partner_tt
+			any_country = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				relations:root >= relations_threshold:cordial
+				NOT = {
+					any_scope_treaty = {
+						binds = root
+						any_scope_article = {
+							OR = {
+								has_type = defensive_pact
+								has_type = alliance
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					is_subject = no
+					is_at_war = no
+					is_diplomatic_play_committed_participant = no
+					relations:root >= relations_threshold:amicable
+					NOT = {
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
+					}
+				}
+			}
+			add = 10
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_defense_pledge_cooldown years = 5 }
+		save_scope_as = ttb_defense_proposer
+		custom_tooltip = ttb_defense_pledge_sent_tt
+		hidden_effect = {
+			ordered_country = {
+				limit = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					is_subject = no
+					is_at_war = no
+					is_diplomatic_play_committed_participant = no
+					relations:root >= relations_threshold:cordial
+					NOT = {
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
+					}
+				}
+				order_by = prestige
+				position = 0
+				trigger_event = { id = scandinavia_flavor.13 popup = yes }
+			}
+		}
+	}
+}
+
+ttb_nordic_treaty_of_union_button = {
+	name = "ttb_nordic_treaty_of_union_button"
+	desc = "ttb_nordic_treaty_of_union_button_desc"
+
+	visible = {
+		NOT = { exists = c:SCA }
+	}
+
+	possible = {
+		is_subject = no
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		is_unification_candidate = SCA
+		NOT = {
+			custom_tooltip = {
+				text = ttb_treaty_of_union_cooldown_tt
+				has_variable = ttb_treaty_of_union_cooldown
+			}
+		}
+		custom_tooltip = {
+			text = ttb_union_has_brother_tt
+			any_country = {
+				NOT = { this = root }
+				OR = {
+					c:SWE ?= this
+					c:DEN ?= this
+					c:NOR ?= this
+				}
+				is_subject = no
+			}
+		}
+		custom_tooltip = {
+			text = ttb_union_brothers_ready_tt
+			any_country = {
+				filter = {
+					NOT = { this = root }
+					OR = {
+						c:SWE ?= this
+						c:DEN ?= this
+						c:NOR ?= this
+					}
+					is_subject = no
+				}
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				relations:root >= relations_threshold:friendly
+				OR = {
+					AND = {
+						country_has_monarchy_law = yes
+						root = { country_has_monarchy_law = yes }
+					}
+					AND = {
+						country_has_monarchy_law = no
+						root = { country_has_monarchy_law = no }
+					}
+				}
+				OR = {
+					is_in_same_power_bloc = root
+					any_scope_treaty = {
+						binds = root
+						any_scope_article = {
+							OR = {
+								has_type = defensive_pact
+								has_type = alliance
+							}
+						}
+					}
+				}
+				count = all
+			}
+		}
+		trigger_if = {
+			limit = {
+				any_subject_or_below = {
+					ttb_is_scandinavian_core_country = yes
+				}
+			}
+			custom_tooltip = {
+				text = ttb_union_subjects_loyal_tt
+				any_subject_or_below = {
+					filter = {
+						ttb_is_scandinavian_core_country = yes
+					}
+					liberty_desire < 25
+					count = all
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					is_player = yes
+				}
+			}
+			add = -100
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_treaty_of_union_cooldown years = 5 }
+		save_scope_as = ttb_union_leader
+		custom_tooltip = ttb_treaty_of_union_sent_tt
+		hidden_effect = {
+			remove_variable = ttb_union_summit_aborted
+			every_country = {
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+			every_country = {
+				limit = {
+					NOT = { this = root }
+					OR = {
+						c:SWE ?= this
+						c:DEN ?= this
+						c:NOR ?= this
+					}
+					is_subject = no
+				}
+				trigger_event = { id = scandinavia_flavor.14 popup = yes }
+			}
+		}
+	}
+}

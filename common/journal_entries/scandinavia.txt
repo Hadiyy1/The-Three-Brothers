@@ -175,6 +175,10 @@ je_form_scandinavia = {
 	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
 	group = je_group_historical_content
 	activation_description = { custom_tooltip = ttb_je_activation_je_form_scandinavia }
+
+	scripted_button = ttb_nordic_postal_legal_button
+	scripted_button = ttb_nordic_defense_pledge_button
+	scripted_button = ttb_nordic_treaty_of_union_button
 	
 	is_shown_when_inactive = {
 		ttb_is_scandinavian_core_country = yes
@@ -234,7 +238,10 @@ scandinavia_monetary_union = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = ttb_port_je_invalid_conclusion
 		trigger = {
-			has_global_variable = scandinvia_monetary_union_var
+			OR = {
+				has_global_variable = scandinvia_monetary_union_var
+				NOT = { ttb_is_scandinavian_core_country = yes }
+			}
 		}
 		effect = { }
 	}
@@ -245,62 +252,42 @@ scandinavia_monetary_union = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
+			NOT = { c:SCA ?= this }
+			is_at_war = no
 			NOT = { has_law = law_type:law_isolationism }
 			has_technology_researched = international_exchange_standards
-		# 	custom_tooltip = {
-		# 		text = scandinavian_monetary_union_relations_tt
-		# 		any_in_global_list = {
-		# 			variable = scandinavian_countries_list
-		# 			is_subject = no
-		# 			relations:root <= relations_threshold:amicable
-		# 		}
-		# 	}
+			custom_tooltip = {
+				text = ttb_monetary_union_partner_tt
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					is_subject = no
+					is_at_war = no
+					relations:root >= relations_threshold:amicable
+				}
+			}
 		}
 		effect = {
-			set_global_variable = scandinvia_monetary_union_var
-			show_as_tooltip = {
-				add_modifier = {
-					name = scandinavian_monetary_union_mod
-				}
-			}
-			every_country = {
-				limit = {
-					ttb_is_scandinavian_core_country = yes
-					# is_target_in_global_variable_list = { name = scandinavian_countries_list target = THIS }
-					# OR = {
-					# 	is_subject = no
-					# 	top_overlord = {
-					# 		any_primary_culture = {
-					# 			is_target_in_global_variable_list = { name = scandinavian_countries_list target = PREV }
-					# 		}
-					# 	}
-					# }
-				}
-				trigger_event = { id = scandinavia_flavor.1 }
-			}
+			ttb_launch_scandinavian_monetary_union = yes
 		}
 	}
-	
+
 	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = ttb_port_je_failure_conclusion
-		flags = { fails_subgoal }
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-		    OR = {
-		        NOT = {
-				    any_primary_culture = {
-				        has_discrimination_trait = language_scandinavian
-			        }
-			    }
-				custom_tooltip = {
-				    text = ttb_is_scandinavia
-			        c:SCA ?= THIS
-				}
+			custom_tooltip = {
+				text = ttb_is_scandinavia
+				c:SCA ?= this
 			}
+			NOT = { has_law = law_type:law_isolationism }
+			has_technology_researched = international_exchange_standards
 		}
-		effect = { }
+		effect = {
+			ttb_launch_scandinavian_monetary_union = yes
+		}
 	}
 	
 

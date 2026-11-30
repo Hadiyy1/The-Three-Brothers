@@ -1,6 +1,6 @@
 ﻿namespace = scandinavia_flavor
 
-# Scandinavian Monetary Union
+# Scandinavian Monetary Union Invitation
 scandinavia_flavor.1 = {
 	type = country_event
 	
@@ -9,10 +9,10 @@ scandinavia_flavor.1 = {
 	flavor = scandinavia_flavor.1.f
 
 	event_image = {
-		video = "gfx/event_pictures/europenorthamerica_art_gallery.bk2"
+		video = "europenorthamerica_capitalists_meeting"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/invention_icons/international_exchange_standards.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -24,24 +24,60 @@ scandinavia_flavor.1 = {
 	option = {
 		name = scandinavia_flavor.1.a
 		default_option = yes
-		add_modifier = {
-			name = scandinavian_monetary_union_mod
+		ai_chance = {
+			base = 85
+			modifier = {
+				trigger = { has_law = law_type:law_isolationism }
+				add = -70
+			}
 		}
-		# Add follow-up journal about establishing trade agreements
-		#if = {
-		#	limit = { NOT = { c:SWE = THIS } }
-		#	create_diplomatic_pact = {
-		#		country = c:SWE
-		#		type = trade_agreement
-		#	}
-		#}
-		#if = {
-		#	limit = { NOT = { c:DEN = THIS } }
-		#	create_diplomatic_pact = {
-		#		country = c:DEN
-		#		type = trade_agreement
-		#	}
-		#}
+		if = {
+			limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }
+			add_modifier = {
+				name = scandinavian_monetary_union_mod
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ttb_monetary_union_founder
+				NOT = { scope:ttb_monetary_union_founder = root }
+			}
+			scope:ttb_monetary_union_founder = {
+				change_relations = {
+					country = root
+					value = 20
+				}
+			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 15 name = scandinavism_progress_bar }
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.1.b
+		ai_chance = {
+			base = 15
+		}
+		if = {
+			limit = {
+				exists = scope:ttb_monetary_union_founder
+				NOT = { scope:ttb_monetary_union_founder = root }
+			}
+			scope:ttb_monetary_union_founder = {
+				change_relations = {
+					country = root
+					value = -10
+				}
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_monetary_union_spurned
+				years = 5
+				is_decaying = yes
+			}
+		}
 	}
 }
 
@@ -149,12 +185,12 @@ scandinavia_flavor.3 = {
 	desc = scandinavia_flavor.3.d
 	flavor = scandinavia_flavor.3.f
 
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:sca_agitator
+
 	duration = 3
 
-
-	event_image = {
-		video = "votp_agitator_speaking"
-	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
@@ -165,15 +201,62 @@ scandinavia_flavor.3 = {
 	}
 	
 	immediate = {
-		create_character = {
-			is_agitator = yes
-			religion = rel:protestant
-	        ideology = ideology_nordic_pan_nationalist
-			on_created = {
-				add_modifier = {
-					name = scandinavian_agitator
+		if = {
+			limit = { NOT = { has_variable = ttb_sca_agitator_spawned } }
+			set_variable = ttb_sca_agitator_spawned
+			if = {
+				limit = {
+					c:SWE ?= this
+					game_date < 1875.1.1
 				}
-				set_variable = sca_agitator_var
+				create_character = {
+					template = ttb_swe_sturzen_becker_template
+					is_agitator = yes
+					on_created = {
+						add_modifier = { name = scandinavian_agitator }
+						set_variable = sca_agitator_var
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					c:DEN ?= this
+					game_date < 1875.1.1
+				}
+				create_character = {
+					template = ttb_den_carl_ploug_template
+					is_agitator = yes
+					on_created = {
+						add_modifier = { name = scandinavian_agitator }
+						set_variable = sca_agitator_var
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					c:NOR ?= this
+					game_date < 1870.1.1
+				}
+				create_character = {
+					template = ttb_nor_johan_welhaven_template
+					is_agitator = yes
+					on_created = {
+						add_modifier = { name = scandinavian_agitator }
+						set_variable = sca_agitator_var
+					}
+				}
+			}
+			else = {
+				create_character = {
+					is_agitator = yes
+					religion = rel:protestant
+					interest_group = ig_intelligentsia
+					ideology = ideology_nordic_pan_nationalist
+					on_created = {
+						add_modifier = { name = scandinavian_agitator }
+						set_variable = sca_agitator_var
+					}
+				}
 			}
 		}
 		random_scope_character = {
@@ -185,7 +268,7 @@ scandinavia_flavor.3 = {
 		if = {
 			limit = {
 				NOT = {
-			    	any_political_movement = {
+					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 					}
 				}
@@ -197,11 +280,12 @@ scandinavia_flavor.3 = {
 	option = {
 		name = scandinavia_flavor.3.a 
 		default_option = yes
+		ai_chance = { base = 7 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			add_modifier = {
 				name = scandinavism_enthusiasm
 				days = normal_modifier_time
 			}
@@ -216,6 +300,7 @@ scandinavia_flavor.3 = {
 
 	option = {
 		name = scandinavia_flavor.3.b
+		ai_chance = { base = 3 }
 		custom_tooltip = {
 			text = sca_advance_10
 			je:scandinavian_pan_nationalism ?= {
@@ -232,7 +317,7 @@ scandinavia_flavor.4 = {
 	flavor = scandinavia_flavor.4.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "unspecific_politicians_arguing"
 	}
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -319,7 +404,7 @@ scandinavia_flavor.5 = {
 	}
 }
 
-# Scandinavian Pan-Nationalism random events
+# Scandinavian Pan-Nationalism milestone events
 scandinavia_flavor.6 = {
 	type = country_event
 
@@ -328,10 +413,10 @@ scandinavia_flavor.6 = {
 	flavor = scandinavia_flavor.6.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "europenorthamerica_art_gallery"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
 	duration = 3
 
@@ -343,29 +428,62 @@ scandinavia_flavor.6 = {
 
 	option = {
 		name = scandinavia_flavor.6.a
+		default_option = yes
+		ai_chance = { base = 7 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = attack_scandinavism }
+				remove_modifier = attack_scandinavism
+			}
+			add_modifier = {
 				name = promote_scandinavism
 				years = 2
 				is_decaying = yes
 			}
 		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 5 name = scandinavism_progress_bar }
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.03
+			pop_type = aristocrats
+		}
 	}
 
 	option = {
 		name = scandinavia_flavor.6.b
-		default_option = yes
+		ai_chance = { base = 3 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = promote_scandinavism }
+				remove_modifier = promote_scandinavism
+			}
+			add_modifier = {
 				name = attack_scandinavism
 				years = 2
+				is_decaying = yes
 			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -5 name = scandinavism_progress_bar }
+		}
+		add_modifier = {
+			name = ttb_scandinavism_censorship_authority
+			years = 3
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = academics
 		}
 	}
 }
@@ -378,10 +496,10 @@ scandinavia_flavor.7 = {
 	flavor = scandinavia_flavor.7.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "votp_agitator_speaking"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
 	duration = 3
 
@@ -393,31 +511,83 @@ scandinavia_flavor.7 = {
 
 	option = {
 		name = scandinavia_flavor.7.a
+		default_option = yes
+		ai_chance = { base = 7 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = attack_scandinavism }
+				remove_modifier = attack_scandinavism
+			}
+			add_modifier = {
 				name = promote_scandinavism
 				years = 2
 				is_decaying = yes
 			}
 		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 10 name = scandinavism_progress_bar }
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+			}
+			change_relations = {
+				country = root
+				value = 15
+			}
+		}
+		add_radicals = {
+			value = 0.03
+			pop_type = aristocrats
+		}
 	}
 
 	option = {
 		name = scandinavia_flavor.7.b
-		default_option = yes
+		ai_chance = { base = 3 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
+			}
+			if = {
+				limit = { has_modifier = promote_scandinavism }
+				remove_modifier = promote_scandinavism
 			}
 			add_modifier = {
 				name = attack_scandinavism
 				years = 2
+				is_decaying = yes
 			}
 		}
-
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -10 name = scandinavism_progress_bar }
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+			}
+			change_relations = {
+				country = root
+				value = -10
+			}
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = academics
+		}
 	}
 }
 
@@ -429,10 +599,10 @@ scandinavia_flavor.8 = {
 	flavor = scandinavia_flavor.8.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "unspecific_military_parade"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
 
 	duration = 3
 
@@ -444,29 +614,94 @@ scandinavia_flavor.8 = {
 
 	option = {
 		name = scandinavia_flavor.8.a
+		default_option = yes
+		ai_chance = { base = 6 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = attack_scandinavism }
+				remove_modifier = attack_scandinavism
+			}
+			add_modifier = {
 				name = promote_scandinavism
-				years = 2
+				years = 3
 				is_decaying = yes
 			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 10 name = scandinavism_progress_bar }
+		}
+		add_modifier = {
+			name = ttb_scandinavism_nordic_solidarity
+			years = 5
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+				is_at_war = no
+			}
+			change_relations = {
+				country = root
+				value = 15
+			}
+		}
+		c:PRU ?= {
+			change_relations = { country = root value = -20 }
+		}
+		c:NGF ?= {
+			change_relations = { country = root value = -20 }
+		}
+		c:GER ?= {
+			change_relations = { country = root value = -20 }
+		}
+		c:RUS ?= {
+			change_relations = { country = root value = -15 }
 		}
 	}
 
 	option = {
 		name = scandinavia_flavor.8.b
-		default_option = yes
+		ai_chance = { base = 4 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = promote_scandinavism }
+				remove_modifier = promote_scandinavism
+			}
+			add_modifier = {
 				name = attack_scandinavism
-				years = 2
+				years = 3
+				is_decaying = yes
 			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -10 name = scandinavism_progress_bar }
+		}
+		add_modifier = {
+			name = ttb_scandinavism_broken_pledge
+			years = 5
+		}
+		c:PRU ?= {
+			change_relations = { country = root value = 10 }
+		}
+		c:NGF ?= {
+			change_relations = { country = root value = 10 }
+		}
+		c:GER ?= {
+			change_relations = { country = root value = 10 }
+		}
+		c:RUS ?= {
+			change_relations = { country = root value = 10 }
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = academics
 		}
 	}
 }
@@ -479,7 +714,7 @@ scandinavia_flavor.9 = {
 	flavor = scandinavia_flavor.9.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "ep1_clandestine_meeting"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -494,24 +729,45 @@ scandinavia_flavor.9 = {
 
 	option = {
 		name = scandinavia_flavor.9.a
+		default_option = yes
+		ai_chance = { base = 6 }
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = attack_scandinavism }
+				remove_modifier = attack_scandinavism
+			}
+			add_modifier = {
 				name = scandinavism_royal_intrig
-				years = 2
+				years = 3
+				is_decaying = yes
 			}
 		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 10 name = scandinavism_progress_bar }
+		}
 		add_radicals = {
-			value = 0.20
+			value = 0.10
 			pop_type = aristocrats
 		}
 	}
 
 	option = {
 		name = scandinavia_flavor.9.b
-		default_option = yes
+		ai_chance = { base = 4 }
+		add_modifier = {
+			name = ttb_dynastic_restraint
+			years = 5
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -5 name = scandinavism_progress_bar }
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = academics
+		}
 	}
 }
 
@@ -523,7 +779,7 @@ scandinavia_flavor.10 = {
 	flavor = scandinavia_flavor.10.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "unspecific_politicians_arguing"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -576,7 +832,7 @@ scandinavia_flavor.11 = {
 	flavor = scandinavia_flavor.11.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+		video = "unspecific_signed_contract"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
@@ -594,4 +850,459 @@ scandinavia_flavor.11 = {
 
 	}
 
+}
+
+# Founder Notification: Monetary Union / Unified Krona
+scandinavia_flavor.12 = {
+	type = country_event
+
+	title = scandinavia_flavor.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = scandinavia_flavor.12.d_sca
+				trigger = { c:SCA ?= this }
+			}
+			triggered_desc = {
+				desc = scandinavia_flavor.12.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = scandinavia_flavor.12.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	icon = "gfx/interface/icons/invention_icons/international_exchange_standards.dds"
+
+	duration = 3
+
+	option = {
+		name = scandinavia_flavor.12.a
+		default_option = yes
+		if = {
+			limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }
+			add_modifier = {
+				name = scandinavian_monetary_union_mod
+			}
+		}
+	}
+}
+
+# Target Brother: The Nordic Defense Pledge
+scandinavia_flavor.13 = {
+	type = country_event
+
+	title = scandinavia_flavor.13.t
+	desc = scandinavia_flavor.13.d
+	flavor = scandinavia_flavor.13.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = scandinavia_flavor.13.a
+		default_option = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = {
+					scope:ttb_defense_proposer ?= {
+						relations:root >= relations_threshold:amicable
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_defense_proposer ?= {
+						has_diplomatic_pact = { who = root type = rivalry }
+					}
+				}
+				add = -100
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ttb_defense_proposer
+				NOT = {
+					any_scope_treaty = {
+						binds = scope:ttb_defense_proposer
+						any_scope_article = {
+							OR = {
+								has_type = defensive_pact
+								has_type = alliance
+							}
+						}
+					}
+				}
+			}
+			create_treaty = {
+				name = ttb_treaty_nordic_defense
+				first_country = scope:ttb_defense_proposer
+				second_country = root
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+			scope:ttb_defense_proposer = {
+				change_relations = {
+					country = root
+					value = 25
+				}
+				if = {
+					limit = { NOT = { has_modifier = ttb_nordic_defense_pledge_mod } }
+					add_modifier = {
+						name = ttb_nordic_defense_pledge_mod
+						years = 5
+					}
+				}
+			}
+			hidden_effect = {
+				set_mutual_secret_goal = {
+					country = scope:ttb_defense_proposer
+					secret_goal = befriend
+				}
+			}
+			if = {
+				limit = { NOT = { has_modifier = ttb_nordic_defense_pledge_mod } }
+				add_modifier = {
+					name = ttb_nordic_defense_pledge_mod
+					years = 5
+				}
+			}
+			c:PRU ?= {
+				change_relations = { country = root value = -15 }
+				change_relations = { country = scope:ttb_defense_proposer value = -15 }
+			}
+			c:NGF ?= {
+				change_relations = { country = root value = -15 }
+				change_relations = { country = scope:ttb_defense_proposer value = -15 }
+			}
+			c:GER ?= {
+				change_relations = { country = root value = -15 }
+				change_relations = { country = scope:ttb_defense_proposer value = -15 }
+			}
+			c:RUS ?= {
+				change_relations = { country = root value = -15 }
+				change_relations = { country = scope:ttb_defense_proposer value = -15 }
+			}
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.13.b
+		ai_chance = {
+			base = 25
+		}
+		scope:ttb_defense_proposer ?= {
+			change_relations = {
+				country = root
+				value = -10
+			}
+		}
+	}
+}
+
+# Target Brother: The Treaty of Union Summit
+scandinavia_flavor.14 = {
+	type = country_event
+
+	title = scandinavia_flavor.14.t
+	desc = scandinavia_flavor.14.d
+	flavor = scandinavia_flavor.14.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
+
+	duration = 3
+
+	immediate = {
+		save_scope_as = ttb_union_partner
+	}
+
+	option = {
+		name = scandinavia_flavor.14.a
+		default_option = yes
+		ai_chance = {
+			base = 70
+			modifier = {
+				trigger = {
+					exists = scope:ttb_union_leader
+					prestige > scope:ttb_union_leader.prestige
+				}
+				add = -50
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_union_leader ?= {
+						relations:root >= 80
+					}
+				}
+				add = 25
+			}
+		}
+		custom_tooltip = ttb_accept_treaty_of_union_tt
+		set_variable = {
+			name = ttb_agreed_to_nordic_union
+			days = 90
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:ttb_union_leader ?= {
+						NOT = { has_variable = ttb_union_summit_aborted }
+					}
+					NOT = {
+						any_country = {
+							NOT = { this = scope:ttb_union_leader }
+							OR = {
+								c:SWE ?= this
+								c:DEN ?= this
+								c:NOR ?= this
+							}
+							is_subject = no
+							NOT = { has_variable = ttb_agreed_to_nordic_union }
+						}
+					}
+				}
+				scope:ttb_union_leader ?= {
+					trigger_event = { id = scandinavia_flavor.15 popup = yes }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.14.b
+		ai_chance = {
+			base = 30
+		}
+		scope:ttb_union_leader ?= {
+			change_relations = {
+				country = root
+				value = -15
+			}
+			if = {
+				limit = { NOT = { has_variable = ttb_union_summit_aborted } }
+				set_variable = {
+					name = ttb_union_summit_aborted
+					days = 90
+				}
+				trigger_event = { id = scandinavia_flavor.16 popup = yes }
+			}
+		}
+		hidden_effect = {
+			every_country = {
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+		}
+	}
+}
+
+# Unifier: The Northern Compact Signed!
+scandinavia_flavor.15 = {
+	type = country_event
+
+	title = scandinavia_flavor.15.t
+	desc = scandinavia_flavor.15.d
+	flavor = scandinavia_flavor.15.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = scandinavia_flavor.15.a
+		default_option = yes
+		if = {
+			limit = {
+				NOT = { c:SCA ?= this }
+				is_subject = no
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				any_country = {
+					NOT = { this = root }
+					OR = {
+						c:SWE ?= this
+						c:DEN ?= this
+						c:NOR ?= this
+					}
+					is_subject = no
+					has_variable = ttb_agreed_to_nordic_union
+				}
+				any_country = {
+					filter = {
+						NOT = { this = root }
+						OR = {
+							c:SWE ?= this
+							c:DEN ?= this
+							c:NOR ?= this
+						}
+						is_subject = no
+					}
+					has_variable = ttb_agreed_to_nordic_union
+					is_at_war = no
+					is_diplomatic_play_committed_participant = no
+					relations:root >= relations_threshold:friendly
+					OR = {
+						AND = {
+							country_has_monarchy_law = yes
+							root = { country_has_monarchy_law = yes }
+						}
+						AND = {
+							country_has_monarchy_law = no
+							root = { country_has_monarchy_law = no }
+						}
+					}
+					OR = {
+						is_in_same_power_bloc = root
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
+					}
+					count = all
+				}
+				trigger_if = {
+					limit = {
+						any_subject_or_below = {
+							ttb_is_scandinavian_core_country = yes
+						}
+					}
+					any_subject_or_below = {
+						filter = {
+							ttb_is_scandinavian_core_country = yes
+						}
+						liberty_desire < 25
+						count = all
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { country_has_primary_culture = cu:swedish } }
+				add_primary_culture = cu:swedish
+			}
+			if = {
+				limit = { NOT = { country_has_primary_culture = cu:danish } }
+				add_primary_culture = cu:danish
+			}
+			if = {
+				limit = { NOT = { country_has_primary_culture = cu:norwegian } }
+				add_primary_culture = cu:norwegian
+			}
+			if = {
+				limit = { NOT = { country_has_primary_culture = cu:icelandic } }
+				add_primary_culture = cu:icelandic
+			}
+			change_tag = SCA
+			set_global_variable = has_formed_sca
+			every_country = {
+				limit = {
+					NOT = { this = root }
+					OR = {
+						c:SWE ?= this
+						c:DEN ?= this
+						c:NOR ?= this
+					}
+					is_subject = no
+					has_variable = ttb_agreed_to_nordic_union
+				}
+				if = {
+					limit = { is_player = yes }
+					play_as = root
+				}
+				root = {
+					annex_with_incorporation = prev
+				}
+			}
+			every_subject_or_below = {
+				limit = {
+					ttb_is_scandinavian_core_country = yes
+				}
+				if = {
+					limit = { is_player = yes }
+					play_as = root
+				}
+				root = {
+					annex_with_incorporation = prev
+				}
+			}
+			add_modifier = {
+				name = unification_prestige
+				days = very_long_modifier_time
+			}
+			unification_claims_effect = yes
+			add_modifier = {
+				name = ttb_union_transition_expenses
+				years = 5
+				multiplier = {
+					value = gdp
+					divide = 12000
+					min = 500
+					max = 5000
+				}
+			}
+			add_modifier = {
+				name = ttb_negotiated_union_concessions
+				years = 5
+			}
+			add_radicals = {
+				value = 0.05
+				pop_type = aristocrats
+			}
+		}
+		hidden_effect = {
+			every_country = {
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+		}
+	}
+}
+
+# Unifier: Union Summit Breaks Down
+scandinavia_flavor.16 = {
+	type = country_event
+
+	title = scandinavia_flavor.16.t
+	desc = scandinavia_flavor.16.d
+	flavor = scandinavia_flavor.16.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = scandinavia_flavor.16.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_union_summit_rebuffed
+			years = 3
+		}
+	}
 }

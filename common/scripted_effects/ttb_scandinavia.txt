@@ -1,0 +1,22 @@
+﻿ttb_launch_scandinavian_monetary_union = {
+	set_global_variable = scandinvia_monetary_union_var
+	save_scope_as = ttb_monetary_union_founder
+	show_as_tooltip = {
+		add_modifier = {
+			name = scandinavian_monetary_union_mod
+		}
+	}
+	trigger_event = { id = scandinavia_flavor.12 popup = yes }
+	every_country = {
+		limit = {
+			NOT = { this = root }
+			ttb_is_scandinavian_core_country = yes
+			is_at_war = no
+			OR = {
+				is_subject_of = root
+				relations:root >= relations_threshold:cordial
+			}
+		}
+		trigger_event = { id = scandinavia_flavor.1 popup = yes days = 7 }
+	}
+}

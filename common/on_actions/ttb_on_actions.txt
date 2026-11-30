@@ -1,9 +1,4 @@
-﻿ttb_scripted_lists = { 
-	effect = {
-		ttb_scandinavian_countries_list = yes
-	}
-}
-on_monthly_pulse_country = {
+﻿on_monthly_pulse_country = {
     on_actions = {
 	    sweden_monthly_pulse
 	}

@@ -1,0 +1,387 @@
+﻿namespace = ttb_debug
+
+# Start Pan-Scandinavism Campaign (JE + Historical Agitator + Progress Bar)
+ttb_debug.1 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = nationalism } }
+			add_technology_researched = nationalism
+		}
+		if = {
+			limit = {
+				NOT = { has_journal_entry = scandinavian_pan_nationalism }
+				NOT = {
+					any_scope_building = {
+						is_building_type = building_university
+						level >= 1
+					}
+				}
+			}
+			add_journal_entry = { type = scandinavian_pan_nationalism }
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+			}
+			change_relations = {
+				country = root
+				value = 80
+			}
+		}
+	}
+}
+
+# Advance Pan-Scandinavism Progress Bar (+50)
+ttb_debug.2 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = {
+				value = 50
+				name = scandinavism_progress_bar
+			}
+		}
+	}
+}
+
+# Unlock je_form_scandinavia Diplomatic Buttons (Postal & Defense Pledge)
+ttb_debug.3 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = nationalism } }
+			add_technology_researched = nationalism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		set_variable = pan_scandinavism_suceeds
+		if = {
+			limit = { has_variable = ttb_defense_pledge_cooldown }
+			remove_variable = ttb_defense_pledge_cooldown
+		}
+		if = {
+			limit = { has_variable = ttb_treaty_of_union_cooldown }
+			remove_variable = ttb_treaty_of_union_cooldown
+		}
+		if = {
+			limit = { has_modifier = ttb_nordic_postal_convention }
+			remove_modifier = ttb_nordic_postal_convention
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+			}
+			change_relations = {
+				country = root
+				value = 100
+			}
+		}
+	}
+}
+
+# Ready Treaty of Union Button (2-Kingdom Case, e.g. SWE + DEN with loyal NOR subject)
+ttb_debug.4 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = nationalism } }
+			add_technology_researched = nationalism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		set_variable = pan_scandinavism_suceeds
+		if = {
+			limit = { has_variable = ttb_treaty_of_union_cooldown }
+			remove_variable = ttb_treaty_of_union_cooldown
+		}
+		if = {
+			limit = { has_variable = ttb_union_summit_aborted }
+			remove_variable = ttb_union_summit_aborted
+		}
+		every_country = {
+			if = {
+				limit = { has_variable = ttb_agreed_to_nordic_union }
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				OR = {
+					c:SWE ?= this
+					c:DEN ?= this
+					c:NOR ?= this
+				}
+				is_subject = no
+			}
+			change_relations = {
+				country = root
+				value = 150
+			}
+			if = {
+				limit = {
+					root = { country_has_monarchy_law = yes }
+					country_has_monarchy_law = no
+				}
+				activate_law = law_type:law_monarchy
+			}
+			else_if = {
+				limit = {
+					root = { country_has_monarchy_law = no }
+					country_has_monarchy_law = yes
+				}
+				activate_law = law_type:law_parliamentary_republic
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					name = ttb_treaty_nordic_defense
+					first_country = root
+					second_country = this
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{ article = defensive_pact }
+					}
+				}
+			}
+		}
+		every_subject_or_below = {
+			limit = { ttb_is_scandinavian_core_country = yes }
+			add_liberty_desire = -100
+		}
+	}
+}
+
+# Ready Treaty of Union Button (3-Brother Case: Independent SWE + DEN + NOR)
+ttb_debug.5 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		c:NOR ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = nationalism } }
+			add_technology_researched = nationalism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		set_variable = pan_scandinavism_suceeds
+		if = {
+			limit = { has_variable = ttb_treaty_of_union_cooldown }
+			remove_variable = ttb_treaty_of_union_cooldown
+		}
+		if = {
+			limit = { has_variable = ttb_union_summit_aborted }
+			remove_variable = ttb_union_summit_aborted
+		}
+		every_country = {
+			if = {
+				limit = { has_variable = ttb_agreed_to_nordic_union }
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				OR = {
+					c:SWE ?= this
+					c:DEN ?= this
+					c:NOR ?= this
+				}
+				is_subject = no
+			}
+			change_relations = {
+				country = root
+				value = 150
+			}
+			if = {
+				limit = {
+					root = { country_has_monarchy_law = yes }
+					country_has_monarchy_law = no
+				}
+				activate_law = law_type:law_monarchy
+			}
+			else_if = {
+				limit = {
+					root = { country_has_monarchy_law = no }
+					country_has_monarchy_law = yes
+				}
+				activate_law = law_type:law_parliamentary_republic
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
+					}
+				}
+				create_treaty = {
+					name = ttb_treaty_nordic_defense
+					first_country = root
+					second_country = this
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{ article = defensive_pact }
+					}
+				}
+			}
+		}
+		every_subject_or_below = {
+			limit = { ttb_is_scandinavian_core_country = yes }
+			add_liberty_desire = -100
+		}
+	}
+}
+
+# Ready Scandinavian Monetary Union JE (Pre-SCA or Post-SCA)
+ttb_debug.6 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = international_exchange_standards } }
+			add_technology_researched = international_exchange_standards
+		}
+		if = {
+			limit = { has_law = law_type:law_isolationism }
+			activate_law = law_type:law_free_trade
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+			}
+			change_relations = {
+				country = root
+				value = 150
+			}
+		}
+	}
+}
+
+# Test Treaty of Union Signing-Time Guard (Must Refuse Annexation/Formation)
+ttb_debug.7 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		every_country = {
+			if = {
+				limit = { has_variable = ttb_agreed_to_nordic_union }
+				remove_variable = ttb_agreed_to_nordic_union
+			}
+		}
+		trigger_event = { id = scandinavia_flavor.15 popup = yes }
+	}
+}
+
+# Preview Treaty of Union Summit Popup (scandinavia_flavor.14) on Player
+ttb_debug.8 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		random_country = {
+			limit = {
+				NOT = { this = root }
+				OR = {
+					c:SWE ?= this
+					c:DEN ?= this
+					c:NOR ?= this
+				}
+				is_subject = no
+			}
+			save_scope_as = ttb_union_leader
+		}
+		if = {
+			limit = { NOT = { exists = scope:ttb_union_leader } }
+			save_scope_as = ttb_union_leader
+		}
+		trigger_event = { id = scandinavia_flavor.14 popup = yes }
+	}
+}
+
+# Preview Defense Pledge (scandinavia_flavor.13) & Monetary Union Invite (scandinavia_flavor.1) on Player
+ttb_debug.9 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		random_country = {
+			limit = {
+				NOT = { this = root }
+				ttb_is_scandinavian_core_country = yes
+				is_subject = no
+			}
+			save_scope_as = ttb_defense_proposer
+			save_scope_as = ttb_monetary_union_founder
+		}
+		if = {
+			limit = { NOT = { exists = scope:ttb_defense_proposer } }
+			save_scope_as = ttb_defense_proposer
+			save_scope_as = ttb_monetary_union_founder
+		}
+		trigger_event = { id = scandinavia_flavor.13 popup = yes }
+		trigger_event = { id = scandinavia_flavor.1 popup = yes }
+	}
+}
