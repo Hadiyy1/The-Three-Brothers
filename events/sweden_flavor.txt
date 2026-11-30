@@ -1004,14 +1004,8 @@ sweden_flavor.22 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		has_technology_researched = fractional_distillation
 		NOT = {
@@ -1026,20 +1020,31 @@ sweden_flavor.22 = {
 	option = {
 		name = sweden_flavor.22.a
 		default_option = yes
+		ai_chance = { base = 6 }
 		add_modifier = {
 			name = sweden_temperance_revival
-			years = 3
+			years = 5
 		}
-			add_radicals = {
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = shopkeepers
 			value = 0.03
 		}
 	}
 	option = {
 		name = sweden_flavor.22.b
-		add_radicals = {
-			value = 0.05
+		ai_chance = { base = 4 }
+		add_modifier = {
+			name = ttb_temperance_liberties
+			years = 5
 		}
-
+		add_radicals = {
+			pop_type = farmers
+			value = 0.03
+		}
 	}
 }
 
@@ -1213,14 +1218,8 @@ sweden_flavor.26 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		has_law = law_type:law_public_schools
 		NOT = {
@@ -1235,100 +1234,153 @@ sweden_flavor.26 = {
 	option = {
 		name = sweden_flavor.26.a
 		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_parish_school_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 200
+				max = 1500
+			}
+		}
+		add_modifier = {
+			name = ttb_parish_school_ordinance
+			years = 5
+		}
+	}
+
+	option = {
+		name = sweden_flavor.26.b
+		ai_chance = { base = 3 }
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = ttb_parish_school_autonomy
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.03
+		}
 	}
 }
 
-# sweden_flavor.27 = {
-# 	type = country_event
+# The Guild Edict
+sweden_flavor.27 = {
+	type = country_event
 
-# 	title = sweden_flavor.27.t
-# 	desc = sweden_flavor.27.d
-# 	flavor = sweden_flavor.27.f
+	title = sweden_flavor.27.t
+	desc = sweden_flavor.27.d
+	flavor = sweden_flavor.27.f
 
-# 	event_image = {
-# 		video = "europenorthamerica_capitalists_meeting"
-# 	}
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
 
-# 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
-# 	duration = 3
+	duration = 3
 
-# 	trigger = {
-# 		trigger_if = {
-# 			limit = {
-# 				exists = c:SWE
-# 			}
-# 			c:SWE = this
-# 		}
-# 		trigger_if = {
-# 			limit = {
-# 				exists = c:SCA
-# 			}
-# 			c:SCA = this
-# 		}
-# 		OR = {
-# 			has_law = law_type:law_free_trade
-# 			has_law = law_type:law_protectionism
-# 		}
-		
-# 		NOT = {
-# 			has_variable = ttb_swe_var_event_9
-# 		}
-# 	}
+	trigger = {
+		OR = {
+			c:SWE ?= this
+			c:SCA ?= this
+		}
+		country_has_primary_culture = cu:swedish
+		NOT = {
+			has_law = law_type:law_guild_system
+		}
+		NOT = {
+			has_variable = ttb_swe_var_event_9
+		}
+	}
 
-# 	immediate = {
-# 		set_variable = ttb_swe_var_event_9
-# 	}
+	immediate = {
+		set_variable = ttb_swe_var_event_9
+	}
 
-# 	option = {
-# 		name = sweden_flavor.27.a
-# 		default_option = yes
-# 	}
-# }
+	option = {
+		name = sweden_flavor.27.a
+		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_guild_edict_reform
+			years = 5
+		}
+		add_radicals = {
+			pop_type = shopkeepers
+			value = 0.05
+		}
+	}
 
-# sweden_flavor.29 = {
-# 	type = country_event
+	option = {
+		name = sweden_flavor.27.b
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = ttb_guild_edict_transition
+			years = 5
+		}
+	}
+}
 
-# 	title = sweden_flavor.29.t
-# 	desc = sweden_flavor.29.d
-# 	flavor = sweden_flavor.29.f
+# The Freedom of Trade and Industry Act
+sweden_flavor.29 = {
+	type = country_event
 
-# 	event_image = {
-# 		video = "europenorthamerica_capitalists_meeting"
-# 	}
+	title = sweden_flavor.29.t
+	desc = sweden_flavor.29.d
+	flavor = sweden_flavor.29.f
 
-# 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
 
-# 	duration = 3
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
-# 	trigger = {
-# 		trigger_if = {
-# 			limit = {
-# 				exists = c:SWE
-# 			}
-# 			c:SWE = this
-# 		}
-# 		trigger_if = {
-# 			limit = {
-# 				exists = c:SCA
-# 			}
-# 			c:SCA = this
-# 		}
-# 		has_law = law_type:law_laissez_faire
-# 		NOT = {
-# 			has_variable = ttb_swe_var_event_11
-# 		}
-# 	}
+	duration = 3
 
-# 	immediate = {
-# 		set_variable = ttb_swe_var_event_11
-# 	}
+	trigger = {
+		OR = {
+			c:SWE ?= this
+			c:SCA ?= this
+		}
+		country_has_primary_culture = cu:swedish
+		has_law = law_type:law_laissez_faire
+		NOT = {
+			has_variable = ttb_swe_var_event_11
+		}
+	}
 
-# 	option = {
-# 		name = sweden_flavor.29.a
-# 		default_option = yes
-# 	}
-# }
+	immediate = {
+		set_variable = ttb_swe_var_event_11
+	}
+
+	option = {
+		name = sweden_flavor.29.a
+		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_freedom_of_trade_act
+			years = 5
+		}
+		add_radicals = {
+			pop_type = shopkeepers
+			value = 0.03
+		}
+	}
+
+	option = {
+		name = sweden_flavor.29.b
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = ttb_freedom_of_trade_gradual
+			years = 5
+		}
+	}
+}
 
 # The Municipal Reform
 sweden_flavor.30 = {
@@ -1444,16 +1496,10 @@ sweden_flavor.31 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
-		has_law = law_type:law_regulatory_bodies
+		has_law = law_type:law_right_to_associate
 		NOT = {
 			has_variable = ttb_swe_var_event_13
 		}
@@ -1466,6 +1512,28 @@ sweden_flavor.31 = {
 	option = {
 		name = sweden_flavor.31.a
 		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_unions_recognized
+			years = 5
+		}
+		add_loyalists = {
+			pop_type = laborers
+			value = 0.05
+		}
+	}
+
+	option = {
+		name = sweden_flavor.31.b
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = ttb_unions_monitored
+			years = 5
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.03
+		}
 	}
 }
 
@@ -1487,16 +1555,15 @@ sweden_flavor.34 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		has_law = law_type:law_worker_protections
+		OR = {
+			has_law = law_type:law_right_to_associate
+			has_law = law_type:law_corporatized_unions
+			has_law = law_type:law_factory_councils
+		}
 		NOT = {
 			has_variable = ttb_swe_var_event_17
 		}
@@ -1509,6 +1576,28 @@ sweden_flavor.34 = {
 	option = {
 		name = sweden_flavor.34.a
 		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_strike_lockout_compact
+			years = 5
+		}
+		add_loyalists = {
+			pop_type = machinists
+			value = 0.05
+		}
+	}
+
+	option = {
+		name = sweden_flavor.34.b
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = ttb_employer_lockout_prerogative
+			years = 5
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.04
+		}
 	}
 }
 
@@ -1530,14 +1619,8 @@ sweden_flavor.35 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		has_law = law_type:law_compulsory_primary_school
 		has_law = law_type:law_public_schools
@@ -1553,6 +1636,20 @@ sweden_flavor.35 = {
 	option = {
 		name = sweden_flavor.35.a
 		default_option = yes
+		ai_chance = { base = 7 }
+		add_modifier = {
+			name = ttb_folkskola_modernized
+			years = 5
+		}
+	}
+
+	option = {
+		name = sweden_flavor.35.b
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = ttb_folkskola_catechism
+			years = 5
+		}
 	}
 }
 
@@ -1574,14 +1671,8 @@ sweden_flavor.36 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		country_has_primary_culture = cu:swedish
 		year >= 1888
@@ -1605,6 +1696,7 @@ sweden_flavor.36 = {
 				root = {
 					set_variable = ttb_swe_var_event_36
 				}
+				add_devastation = 25
 			}
 		}
 	}
@@ -1614,6 +1706,17 @@ sweden_flavor.36 = {
 	option = {
 		name = sweden_flavor.36.a
 		default_option = yes
+		ai_chance = { base = 8 }
+		add_modifier = {
+			name = ttb_sundsvall_rebuild_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 12000
+				min = 300
+				max = 2500
+			}
+		}
 		if = {
 			limit = {
 				exists = scope:norrland_state
@@ -1623,17 +1726,45 @@ sweden_flavor.36 = {
 					limit = {
 						owner = root
 					}
-					remove_modifier = sweden_sundsvall_timber
 					if = {
 						limit = {
-							NOT = {has_modifier = sweden_sundsvall_fire_modi}
+							has_modifier = sweden_sundsvall_timber
 						}
-						add_modifier = sweden_sundsvall_fire_modi
+						remove_modifier = sweden_sundsvall_timber
+					}
+					add_modifier = {
+						name = ttb_sundsvall_ashes
+						years = 2
 					}
 				}
 			}
 		}
-	
+		custom_tooltip = ttb_sundsvall_stenstan_tt
+		trigger_event = { id = sweden_flavor.41 days = 730 popup = yes }
+	}
+
+	option = {
+		name = sweden_flavor.36.b
+		ai_chance = { base = 2 }
+		if = {
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = ttb_sundsvall_ashes
+						years = 2
+					}
+					add_radicals_in_state = {
+						value = 0.05
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -1757,5 +1888,112 @@ sweden_flavor.40 = {
 			pop_type = clerks
 			value = 0.05
 		}
+	}
+}
+
+# Stenstan Rises
+sweden_flavor.41 = {
+	type = country_event
+
+	title = sweden_flavor.41.t
+	desc = sweden_flavor.41.d
+	flavor = sweden_flavor.41.f
+
+	event_image = {
+		texture = "gfx/event_pictures/ttb_sundsvall_harbour.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
+	}
+
+	immediate = {
+		s:STATE_NORRLAND = {
+			random_scope_state = {
+				limit = {
+					owner = root
+				}
+				save_scope_as = norrland_state
+			}
+		}
+	}
+
+	placement = scope:norrland_state
+
+	option = {
+		name = sweden_flavor.41.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					if = {
+						limit = {
+							has_modifier = ttb_sundsvall_ashes
+						}
+						remove_modifier = ttb_sundsvall_ashes
+					}
+					if = {
+						limit = {
+							NOT = { has_modifier = sweden_sundsvall_fire_modi }
+						}
+						add_modifier = sweden_sundsvall_fire_modi
+					}
+					add_loyalists_in_state = {
+						value = 0.10
+					}
+				}
+			}
+		}
+	}
+}
+
+# Skogsvårdslagen: The Forestry Act
+sweden_flavor.42 = {
+	type = country_event
+
+	title = sweden_flavor.42.t
+	desc = sweden_flavor.42.d
+	flavor = sweden_flavor.42.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.42.a
+		default_option = yes
+		ai_chance = { base = 6 }
+		add_modifier = ttb_forestry_national_parks
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_forestry_industry_friction
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.42.b
+		ai_chance = { base = 4 }
+		add_modifier = sweden_forestry_act
 	}
 }

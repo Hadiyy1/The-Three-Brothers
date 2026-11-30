@@ -327,7 +327,15 @@ swedish_motala_verkstad = {
 	}
 
 	possible = {
-
+		s:STATE_SVEALAND = {
+			any_scope_state = {
+				owner = root
+				any_scope_building = {
+					is_building_type = building_tooling_workshop
+					level >= 2
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -368,7 +376,18 @@ swedish_glasriket = {
 	}
 
 	possible = {
-
+		OR = {
+			has_technology_researched = crystal_glass
+			s:STATE_GOTALAND = {
+				any_scope_state = {
+					owner = root
+					any_scope_building = {
+						is_building_type = building_glassworks
+						level >= 1
+					}
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -407,6 +426,18 @@ swedish_sundsvall_timber = {
 	is_shown_when_inactive = {
 		country_has_primary_culture = cu:swedish
 		owns_entire_state_region = STATE_NORRLAND
+	}
+
+	possible = {
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+				any_scope_building = {
+					is_building_type = building_logging_camp
+					level >= 4
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -735,6 +766,8 @@ swedish_retake_finland = {
 	group = je_group_foreign_affairs
 	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
 
+	scripted_button = ttb_retake_finland_renounce_button
+
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -753,6 +786,17 @@ swedish_retake_finland = {
 			add_journal_entry = {
 				type = swedish_reklam_the_eastern_land
 			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_retake_finland_renounced_desc
+		trigger = {
+			has_variable = ttb_retake_finland_renounced
+		}
+		effect = {
+			remove_variable = ttb_retake_finland_renounced
 		}
 	}
 
@@ -860,7 +904,7 @@ swedish_the_forestry_act = {
 			}
 		}
 		effect = {
-			add_modifier = sweden_forestry_act
+			trigger_event = { id = sweden_flavor.42 }
 		}
 	}
 	

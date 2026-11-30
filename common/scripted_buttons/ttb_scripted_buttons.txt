@@ -217,3 +217,44 @@ ttb_nor_union_storting_call_button = {
 		trigger_event = { id = norway_flavor.7 popup = yes }
 	}
 }
+
+ttb_retake_finland_renounce_button = {
+	name = "ttb_retake_finland_renounce_button"
+	desc = "ttb_retake_finland_renounce_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		is_at_war = no
+		NOT = { has_variable = ttb_retake_finland_renounced }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ttb_retake_finland_renounce_tt
+			set_variable = ttb_retake_finland_renounced
+		}
+		if = {
+			limit = { exists = c:RUS }
+			c:RUS = {
+				change_relations = {
+					country = root
+					value = 15
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:FIN }
+			c:FIN = {
+				change_relations = {
+					country = root
+					value = 20
+				}
+			}
+		}
+	}
+}

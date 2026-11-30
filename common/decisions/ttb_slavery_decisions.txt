@@ -1,14 +1,9 @@
 ﻿formally_end_slavery_in_nordic_country = {
 	is_shown = {
 		OR = {
-			AND = {
-				exists = c:DEN
-				c:DEN = THIS
-			}
-			AND = {
-				exists = c:SWE
-				c:SWE = THIS
-			}
+			c:DEN ?= this
+			c:SWE ?= this
+			c:SCA ?= this
 		}
 		OR = {
 			has_law = law_type:law_debt_slavery
@@ -24,21 +19,39 @@
 			is_enacting_law = law_type:law_debt_slavery
 			is_enacting_law = law_type:law_slave_trade
 			is_enacting_law = law_type:law_legacy_slavery
+			is_enacting_law = law_type:law_colonial_slavery
 		}
 		in_default = no
-		ig:ig_intelligentsia = {
-			OR = {
-				is_in_government = yes
-			}
+		ig:ig_intelligentsia ?= {
+			is_in_government = yes
 		}
 	}
 	
 	when_taken = {
 		set_variable = nordic_banning_of_slavery
 		activate_law = law_type:law_slavery_banned
-		add_modifier = {
-			name = nordic_ban_of_slavery
-			days = short_modifier_time
+		if = {
+			limit = { c:DEN ?= this }
+			add_modifier = {
+				name = nordic_ban_of_slavery
+				days = short_modifier_time
+			}
+		}
+		else = {
+			add_modifier = {
+				name = ttb_st_barthelemy_buyout_expenses
+				days = short_modifier_time
+				multiplier = {
+					value = gdp
+					divide = 10000
+					min = 250
+					max = 2000
+				}
+			}
+			add_modifier = {
+				name = ttb_st_barthelemy_emancipation
+				days = short_modifier_time
+			}
 		}
 	}
 
@@ -63,23 +76,10 @@
 		}
 		if = {
 			limit = {
-				OR = {
-					AND = {
-						c:DEN = THIS
-						any_diplomatic_play = {
-							is_war = no
-							is_diplomatic_play_type = dp_ban_slavery
-							target_is = c:DEN
-						}
-					}
-					AND = {
-						c:SWE = THIS
-						any_diplomatic_play = {
-							is_war = no
-							is_diplomatic_play_type = dp_ban_slavery
-							target_is = c:SWE
-						}
-					}
+				any_diplomatic_play = {
+					is_war = no
+					is_diplomatic_play_type = dp_ban_slavery
+					target_is = root
 				}
 			}
 			add = 100

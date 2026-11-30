@@ -135,8 +135,9 @@ sweden_nobel_dynamite = {
 
 sweden_folkhemmet = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_assimilation_mult = 0.1
-	state_conversion_mult = 0.1
+	state_lower_strata_standard_of_living_add = 0.5
+	country_loyalists_from_legitimacy_mult = 0.15
+	state_radicals_from_political_movements_mult = -0.10
 }
 
 sweden_stockholm_exhibition = {
@@ -192,8 +193,11 @@ sweden_motala_strike = {
 }
 
 sweden_temperance_revival = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	building_food_industry_throughput_add = -0.05
+	interest_group_ig_devout_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+	state_radicals_from_political_movements_mult = -0.05
 }
 
 sweden_lasare_movement = {
@@ -232,6 +236,7 @@ sweden_snilleindustri = {
 sweden_forestry_act = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_pollution_reduction_health_mult = -0.05
+	building_group_bg_logging_throughput_add = 0.05
 }
 
 sweden_royal_support = {
@@ -503,6 +508,127 @@ ttb_modernized_swedish_army = {
 	country_prestige_mult = 0.05
 	unit_experience_gain_mult = 0.10
 	interest_group_ig_armed_forces_approval_add = 2
+}
+
+ttb_sundsvall_rebuild_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_sundsvall_ashes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_group_bg_logging_throughput_add = -0.10
+	building_furniture_manufactory_throughput_add = -0.10
+}
+
+ttb_st_barthelemy_buyout_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_st_barthelemy_emancipation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_mult = -0.05
+	interest_group_ig_intelligentsia_approval_add = 3
+	interest_group_ig_landowners_approval_add = -2
+}
+
+ttb_parish_school_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_parish_school_ordinance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.10
+	state_pop_qualifications_mult = 0.05
+}
+
+ttb_parish_school_autonomy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_guild_edict_reform = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_pop_qualifications_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+ttb_guild_edict_transition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_petty_bourgeoisie_approval_add = 2
+	country_bureaucracy_add = -25
+}
+
+ttb_freedom_of_trade_act = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.10
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -2
+}
+
+ttb_freedom_of_trade_gradual = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 25
+	interest_group_ig_petty_bourgeoisie_approval_add = 2
+}
+
+ttb_unions_recognized = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_ig_trade_unions_approval_add = 3
+	interest_group_ig_industrialists_approval_add = -2
+	interest_group_ig_trade_unions_pol_str_mult = 0.10
+}
+
+ttb_unions_monitored = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = -2
+}
+
+ttb_strike_lockout_compact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_radicals_from_political_movements_mult = -0.10
+	interest_group_ig_trade_unions_approval_add = 2
+}
+
+ttb_employer_lockout_prerogative = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	interest_group_ig_industrialists_approval_add = 3
+	interest_group_ig_trade_unions_approval_add = -3
+}
+
+ttb_folkskola_modernized = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_society_tech_spread_mult = 0.05
+	state_education_access_add = 0.05
+	interest_group_ig_devout_approval_add = -2
+}
+
+ttb_folkskola_catechism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_devout_approval_add = 2
+	state_conversion_mult = 0.05
+}
+
+ttb_temperance_liberties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_food_industry_throughput_add = 0.05
+	interest_group_ig_petty_bourgeoisie_approval_add = 2
+	interest_group_ig_devout_approval_add = -2
+}
+
+ttb_forestry_national_parks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pollution_reduction_health_mult = -0.10
+	country_prestige_mult = 0.05
+}
+
+ttb_forestry_industry_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
 }
 
 # Norway
