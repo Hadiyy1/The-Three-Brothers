@@ -1,65 +1,76 @@
-﻿integrate_finland_into_scandinavia = {
+﻿promote_finnish_as_primary_language_in_official_affairs = {
 	is_shown = {
-		OR = {
-			country_has_primary_culture = cu:swedish
-			country_has_primary_culture = cu:danish
-			country_has_primary_culture = cu:norwegian
-			country_has_primary_culture = cu:icelandic
-		}
-		exists = c:SCA
-		c:SCA = THIS
-		NOT = {
-			country_has_primary_culture = cu:finnish
-		}
+		exists = c:FIN
+		c:FIN ?= this
+		has_modifier = finland_our_language_outside_courts
 	}
 
 	possible = {
 		is_at_war = no
 		is_subject = no
-		bureaucracy >= 50
-		has_technology_researched = pan-nationalism
-		OR = {
-			AND = {
-				exists = c:FIN
-				c:FIN = { is_subject_of = ROOT }
-			}
-			calc_true_if = {
-			    amount >= 3
-				owns_entire_state_region = STATE_OSTROBOTHNIA
-				owns_entire_state_region = STATE_OULU
-				owns_entire_state_region = STATE_UUSIMAA
-				owns_entire_state_region = STATE_KUOPIO
-                owns_entire_state_region = STATE_WEST_KARELIA
-			}
-		}
+		has_technology_researched = dialectics
 	}
-	
+
 	when_taken = {
-		add_modifier = {
-			name = nordic_finland_integration
-			months = long_modifier_time
-		}
-		add_primary_culture = cu:finnish
-		if = {
-			limit = {
-				exists = c:FIN
-				c:FIN = {
-					is_subject_of = ROOT
-				}
-			}
-			annex = c:FIN
-		}
+		remove_modifier = finland_our_language_outside_courts
 	}
 
 	ai_chance = {
 		value = 100
 		if = {
 			limit = { is_diplomatic_play_committed_participant = yes }
-			add = -100
+			add = -1000
+		}
+	}
+}
+
+promote_finnish_as_primary_language_in_official_affairs_in_finland = {
+	is_shown = {
+		exists = c:FIN
+		exists = c:RUS
+		c:RUS ?= this
+		c:FIN ?= {
+			is_subject_of = c:RUS
+			has_modifier = finland_our_language_outside_courts
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		c:FIN ?= {
+			is_subject_of = c:RUS
+			has_technology_researched = dialectics
+			relations:root >= relations_threshold:cordial
+		}
+	}
+
+	when_taken = {
+		c:FIN ?= {
+			show_as_tooltip = { remove_modifier = finland_our_language_outside_courts }
+			trigger_event = {
+				id = finland_flavor.6
+				days = 0
+				popup = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				ig:ig_intelligentsia ?= {
+					OR = {
+						is_powerful = yes
+						is_in_government = yes
+					}
+				}
+			}
+			add = 100
 		}
 		if = {
-			limit = { has_law = law_type:law_ethnostate }
-			add = -100
+			limit = { is_diplomatic_play_committed_participant = yes }
+			add = -1000
 		}
 	}
 }

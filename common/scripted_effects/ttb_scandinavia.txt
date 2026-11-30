@@ -20,3 +20,105 @@
 		trigger_event = { id = scandinavia_flavor.1 popup = yes days = 7 }
 	}
 }
+
+ttb_apply_kalmar_constitution_amendment = {
+	if = {
+		limit = { has_modifier = scandinavia_low_local_autonomy }
+		remove_modifier = scandinavia_low_local_autonomy
+	}
+	if = {
+		limit = { has_modifier = scandinavia_medium_local_autonomy }
+		remove_modifier = scandinavia_medium_local_autonomy
+	}
+	if = {
+		limit = { has_modifier = scandinavia_high_local_autonomy }
+		remove_modifier = scandinavia_high_local_autonomy
+	}
+	if = {
+		limit = {
+			NOT = {
+				active_law:lawgroup_governance_principles ?= {
+					OR = {
+						has_amendment = amendment_type:ttb_amendment_kalmar_unitary
+						has_amendment = amendment_type:ttb_amendment_kalmar_federal
+						has_amendment = amendment_type:ttb_amendment_kalmar_confederal
+					}
+				}
+			}
+		}
+		if = {
+			limit = { var:ttb_kalmar_structure ?= 1 }
+			if = {
+				limit = { exists = ig:ig_petty_bourgeoisie }
+				ig:ig_petty_bourgeoisie = { save_scope_as = ttb_kalmar_sponsor }
+			}
+			else = {
+				ordered_interest_group = {
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = ttb_kalmar_sponsor
+				}
+			}
+			if = {
+				limit = { exists = scope:ttb_kalmar_sponsor }
+				active_law:lawgroup_governance_principles ?= {
+					add_amendment = {
+						type = ttb_amendment_kalmar_unitary
+						sponsor = scope:ttb_kalmar_sponsor
+						cooldown = 120
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:ttb_kalmar_structure ?= 3 }
+			if = {
+				limit = { exists = ig:ig_rural_folk }
+				ig:ig_rural_folk = { save_scope_as = ttb_kalmar_sponsor }
+			}
+			else = {
+				ordered_interest_group = {
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = ttb_kalmar_sponsor
+				}
+			}
+			if = {
+				limit = { exists = scope:ttb_kalmar_sponsor }
+				active_law:lawgroup_governance_principles ?= {
+					add_amendment = {
+						type = ttb_amendment_kalmar_confederal
+						sponsor = scope:ttb_kalmar_sponsor
+						cooldown = 120
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { exists = ig:ig_intelligentsia }
+				ig:ig_intelligentsia = { save_scope_as = ttb_kalmar_sponsor }
+			}
+			else = {
+				ordered_interest_group = {
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = ttb_kalmar_sponsor
+				}
+			}
+			if = {
+				limit = { exists = scope:ttb_kalmar_sponsor }
+				active_law:lawgroup_governance_principles ?= {
+					add_amendment = {
+						type = ttb_amendment_kalmar_federal
+						sponsor = scope:ttb_kalmar_sponsor
+						cooldown = 120
+					}
+				}
+			}
+		}
+	}
+}

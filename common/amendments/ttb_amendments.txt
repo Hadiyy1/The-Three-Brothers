@@ -121,3 +121,129 @@ ttb_amendment_municipal_ordinances = {
 
 	amendment_activism_multiplier = 0.5
 }
+
+# The Kalmar Constitution (Unitary Riksdag): single central chamber and crown-appointed administration.
+ttb_amendment_kalmar_unitary = {
+
+	parent = law_appointed_bureaucrats
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+		law_presidential_republic
+		law_parliamentary_republic
+		law_theocracy
+		law_council_republic
+		law_corporate_state
+	}
+
+	modifier = {
+		country_bureaucracy_mult = 0.10
+		country_authority_mult = 0.10
+		state_tax_capacity_mult = 0.05
+		country_bureaucrats_pol_str_mult = 0.15
+		state_radicals_from_political_movements_mult = 0.05
+		interest_group_ig_rural_folk_approval_add = -1
+	}
+
+	possible = {
+		c:SCA ?= this
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# The Kalmar Constitution (Federal Rigsdag): bicameral compromise balancing central cabinet and brother kingdoms.
+ttb_amendment_kalmar_federal = {
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+		law_presidential_republic
+		law_parliamentary_republic
+		law_theocracy
+		law_council_republic
+		law_corporate_state
+	}
+
+	modifier = {
+		country_legitimacy_base_add = 5
+		country_legitimacy_ideological_incoherence_mult = -0.15
+		country_bureaucracy_mult = 0.05
+		country_authority_mult = -0.05
+	}
+
+	possible = {
+		c:SCA ?= this
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.25
+}
+
+# The Kalmar Constitution (Confederal Commonwealth): broad provincial autonomy and devolved Nordic diets.
+ttb_amendment_kalmar_confederal = {
+
+	parent = law_elected_bureaucrats
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+		law_presidential_republic
+		law_parliamentary_republic
+		law_theocracy
+		law_council_republic
+		law_corporate_state
+	}
+
+	modifier = {
+		country_bureaucracy_mult = -0.05
+		country_bureaucracy_investment_cost_factor_mult = -0.10
+		country_loyalism_increases_full_acceptance_mult = 0.10
+		country_loyalism_increases_second_rate_citizen_mult = 0.10
+		country_farmers_pol_str_mult = 0.10
+		country_shopkeepers_pol_str_mult = 0.10
+		interest_group_ig_rural_folk_approval_add = 2
+	}
+
+	possible = {
+		c:SCA ?= this
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.25
+}

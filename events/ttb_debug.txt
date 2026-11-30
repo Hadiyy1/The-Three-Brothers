@@ -428,3 +428,115 @@ ttb_debug.12 = {
 		ttb_crown_gain_control = { AMOUNT = 40 }
 	}
 }
+
+# Form Scandinavia Immediately for Kalmar & Post-Formation Tests
+ttb_debug.13 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:swedish } }
+			add_primary_culture = cu:swedish
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:danish } }
+			add_primary_culture = cu:danish
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:norwegian } }
+			add_primary_culture = cu:norwegian
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:icelandic } }
+			add_primary_culture = cu:icelandic
+		}
+		change_tag = SCA
+		set_global_variable = has_formed_sca
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				OR = {
+					c:SWE ?= this
+					c:DEN ?= this
+					c:NOR ?= this
+				}
+			}
+			if = {
+				limit = { is_player = yes }
+				play_as = root
+			}
+			root = {
+				annex_with_incorporation = prev
+			}
+		}
+	}
+}
+
+# Advance Kalmar Constitution Progress Bar (+30 per firing: 30 -> 60 -> 90 -> 120)
+ttb_debug.14 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:scandinavia_kalmar_constitution ?= {
+			add_progress = {
+				name = kalmar_constitution_progress_bar
+				value = 30
+			}
+		}
+	}
+}
+
+# Preview All 3 Kalmar Convention Milestone Popups on Player
+ttb_debug.15 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		trigger_event = { id = scandinavia_flavor.17 popup = yes }
+		trigger_event = { id = scandinavia_flavor.10 popup = yes }
+		trigger_event = { id = scandinavia_flavor.18 popup = yes }
+	}
+}
+
+# Ready Integrate Finland Into Scandinavia Decision (Fourth Crown of the North)
+ttb_debug.16 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		if = {
+			limit = { has_variable = ttb_finland_integration_settled }
+			remove_variable = ttb_finland_integration_settled
+		}
+		if = {
+			limit = { has_law = law_type:law_ethnostate }
+			activate_law = law_type:law_cultural_exclusion
+		}
+		s:STATE_UUSIMAA = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_ALAND = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_OSTROBOTHNIA = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_OULU = {
+			every_scope_state = { set_state_owner = root }
+		}
+	}
+}

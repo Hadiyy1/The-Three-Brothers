@@ -782,7 +782,7 @@ scandinavia_flavor.10 = {
 		video = "unspecific_politicians_arguing"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	duration = 3
 
@@ -794,32 +794,97 @@ scandinavia_flavor.10 = {
 
 	option = {
 		name = scandinavia_flavor.10.a
+		set_variable = {
+			name = ttb_kalmar_structure
+			value = 1
+		}
+		custom_tooltip = ttb_kalmar_will_enact_unitary_tt
 		add_modifier = {
 			name = scandinavia_low_local_autonomy
-			years = 20
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_kalmar_centralization_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_kalmar_centralization_backlash
+				years = 5
+				is_decaying = yes
+			}
 		}
 		add_radicals = {
-			value = 0.10
+			value = 0.08
+			pop_type = farmers
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = aristocrats
 		}
 	}
 
 	option = {
 		name = scandinavia_flavor.10.b
-		add_modifier = {
-			name =  scandinavia_medium_local_autonomy
-			years = 20
-		}
 		default_option = yes
+		set_variable = {
+			name = ttb_kalmar_structure
+			value = 2
+		}
+		custom_tooltip = ttb_kalmar_will_enact_federal_tt
+		add_modifier = {
+			name = scandinavia_medium_local_autonomy
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = academics
+		}
+		add_radicals = {
+			value = 0.04
+			pop_type = aristocrats
+		}
 	}
 
 	option = {
 		name = scandinavia_flavor.10.c
-		add_modifier = { 
-			name = scandinavia_high_local_autonomy 
-			years = 20
+		set_variable = {
+			name = ttb_kalmar_structure
+			value = 3
+		}
+		custom_tooltip = ttb_kalmar_will_enact_confederal_tt
+		add_modifier = {
+			name = scandinavia_high_local_autonomy
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_kalmar_autonomy_applauded
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_kalmar_devolution_resented
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_kalmar_devolution_resented
+				years = 5
+				is_decaying = yes
+			}
 		}
 		add_loyalists = {
 			value = 0.05
+			pop_type = farmers
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = bureaucrats
 		}
 	}
 }
@@ -828,14 +893,35 @@ scandinavia_flavor.11 = {
 	type = country_event
 
 	title = scandinavia_flavor.11.t
-	desc = scandinavia_flavor.11.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = scandinavia_flavor.11.d_unitary
+				trigger = {
+					var:ttb_kalmar_structure ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = scandinavia_flavor.11.d_confederal
+				trigger = {
+					var:ttb_kalmar_structure ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = scandinavia_flavor.11.d
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
 	flavor = scandinavia_flavor.11.f
 
 	event_image = {
 		video = "unspecific_signed_contract"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	duration = 3
 
@@ -847,9 +933,35 @@ scandinavia_flavor.11 = {
 
 	option = {
 		name = scandinavia_flavor.11.a
-
+		default_option = yes
+		ttb_apply_kalmar_constitution_amendment = yes
+		add_modifier = {
+			name = ttb_kalmar_constitution_ratified
+			years = 5
+			is_decaying = yes
+		}
+		add_loyalists = {
+			value = 0.05
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_variable = ttb_kalmar_capital_fired }
+				remove_variable = ttb_kalmar_capital_fired
+			}
+			if = {
+				limit = { has_variable = scandinavia_flavor_10_var }
+				remove_variable = scandinavia_flavor_10_var
+			}
+			if = {
+				limit = { has_variable = ttb_kalmar_orthography_fired }
+				remove_variable = ttb_kalmar_orthography_fired
+			}
+			if = {
+				limit = { has_variable = ttb_kalmar_structure }
+				remove_variable = ttb_kalmar_structure
+			}
+		}
 	}
-
 }
 
 # Founder Notification: Monetary Union / Unified Krona
@@ -1303,6 +1415,501 @@ scandinavia_flavor.16 = {
 		add_modifier = {
 			name = ttb_union_summit_rebuffed
 			years = 3
+		}
+	}
+}
+
+# Kalmar Constitution Milestone 1: The Seat of the Union
+scandinavia_flavor.17 = {
+	type = country_event
+
+	title = scandinavia_flavor.17.t
+	desc = scandinavia_flavor.17.d
+	flavor = scandinavia_flavor.17.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = scandinavia_flavor.17.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_kalmar_legacy_capital
+			years = 5
+			is_decaying = yes
+		}
+		if = {
+			limit = { capital = { state_region = s:STATE_SVEALAND } }
+			add_radicals = {
+				value = 0.08
+				culture = cu:danish
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:danish
+				strata = middle
+			}
+			add_radicals = {
+				value = 0.08
+				culture = cu:norwegian
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:norwegian
+				strata = middle
+			}
+			add_loyalists = {
+				value = 0.05
+				culture = cu:swedish
+				strata = upper
+			}
+		}
+		else_if = {
+			limit = { capital = { state_region = s:STATE_ZEALAND } }
+			add_radicals = {
+				value = 0.08
+				culture = cu:swedish
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:swedish
+				strata = middle
+			}
+			add_radicals = {
+				value = 0.08
+				culture = cu:norwegian
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:norwegian
+				strata = middle
+			}
+			add_loyalists = {
+				value = 0.05
+				culture = cu:danish
+				strata = upper
+			}
+		}
+		else_if = {
+			limit = { capital = { state_region = s:STATE_EASTERN_NORWAY } }
+			add_radicals = {
+				value = 0.08
+				culture = cu:swedish
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:swedish
+				strata = middle
+			}
+			add_radicals = {
+				value = 0.08
+				culture = cu:danish
+				strata = upper
+			}
+			add_radicals = {
+				value = 0.04
+				culture = cu:danish
+				strata = middle
+			}
+			add_loyalists = {
+				value = 0.05
+				culture = cu:norwegian
+				strata = upper
+			}
+		}
+		else = {
+			add_radicals = {
+				value = 0.05
+				pop_type = aristocrats
+			}
+			add_loyalists = {
+				value = 0.02
+				strata = upper
+			}
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.17.b
+		trigger = {
+			owns_entire_state_region = STATE_GOTALAND
+			any_scope_state = {
+				state_region = s:STATE_GOTALAND
+				is_incorporated = yes
+			}
+			NOT = { capital = { state_region = s:STATE_GOTALAND } }
+		}
+		set_capital = STATE_GOTALAND
+		add_modifier = {
+			name = ttb_kalmar_capital_relocation_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 12000
+				min = 500
+				max = 5000
+			}
+		}
+		add_modifier = {
+			name = ttb_kalmar_gothenburg_compromise
+			years = 5
+			is_decaying = yes
+		}
+		add_loyalists = {
+			value = 0.04
+			strata = middle
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = aristocrats
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.17.c
+		trigger = {
+			owns_entire_state_region = STATE_ZEALAND
+			any_scope_state = {
+				state_region = s:STATE_ZEALAND
+				is_incorporated = yes
+			}
+			NOT = { capital = { state_region = s:STATE_ZEALAND } }
+		}
+		set_capital = STATE_ZEALAND
+		add_modifier = {
+			name = ttb_kalmar_capital_relocation_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 400
+				max = 4000
+			}
+		}
+		add_modifier = {
+			name = ttb_kalmar_sound_capital
+			years = 5
+			is_decaying = yes
+		}
+		add_loyalists = {
+			value = 0.06
+			culture = cu:danish
+		}
+		add_radicals = {
+			value = 0.08
+			culture = cu:swedish
+			strata = upper
+		}
+		add_radicals = {
+			value = 0.05
+			culture = cu:norwegian
+			strata = upper
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.17.d_opt
+		trigger = {
+			owns_entire_state_region = STATE_SVEALAND
+			any_scope_state = {
+				state_region = s:STATE_SVEALAND
+				is_incorporated = yes
+			}
+			NOT = { capital = { state_region = s:STATE_SVEALAND } }
+		}
+		set_capital = STATE_SVEALAND
+		add_modifier = {
+			name = ttb_kalmar_capital_relocation_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 400
+				max = 4000
+			}
+		}
+		add_modifier = {
+			name = ttb_kalmar_baltic_capital
+			years = 5
+			is_decaying = yes
+		}
+		add_loyalists = {
+			value = 0.06
+			culture = cu:swedish
+		}
+		add_radicals = {
+			value = 0.08
+			culture = cu:danish
+			strata = upper
+		}
+		add_radicals = {
+			value = 0.05
+			culture = cu:norwegian
+			strata = upper
+		}
+	}
+}
+
+# Kalmar Constitution Milestone 3: The Nordic Orthography Congress
+scandinavia_flavor.18 = {
+	type = country_event
+
+	title = scandinavia_flavor.18.t
+	desc = scandinavia_flavor.18.d
+	flavor = scandinavia_flavor.18.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = scandinavia_flavor.18.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_kalmar_stockholm_orthography
+			years = 10
+		}
+		add_modifier = {
+			name = ttb_kalmar_orthography_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3500
+			}
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = academics
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_kalmar_orthography_praised
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.18.b
+		add_modifier = {
+			name = ttb_kalmar_chancellery_standard
+			years = 10
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = academics
+		}
+		if = {
+			limit = { capital = { state_region = s:STATE_ZEALAND } }
+			add_radicals = {
+				value = 0.06
+				culture = cu:swedish
+			}
+			add_radicals = {
+				value = 0.06
+				culture = cu:norwegian
+			}
+		}
+		else_if = {
+			limit = { capital = { state_region = s:STATE_EASTERN_NORWAY } }
+			add_radicals = {
+				value = 0.06
+				culture = cu:swedish
+			}
+			add_radicals = {
+				value = 0.06
+				culture = cu:danish
+			}
+		}
+		else = {
+			add_radicals = {
+				value = 0.06
+				culture = cu:danish
+			}
+			add_radicals = {
+				value = 0.06
+				culture = cu:norwegian
+			}
+		}
+		if = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:finnish
+				}
+			}
+			add_radicals = {
+				value = 0.08
+				culture = cu:finnish
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_kalmar_orthography_resented
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# The Fourth Crown of the North (Finland Integration Decision Settlement)
+scandinavia_flavor.19 = {
+	type = country_event
+
+	title = scandinavia_flavor.19.t
+	desc = scandinavia_flavor.19.d
+	flavor = scandinavia_flavor.19.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_sca_flag.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = scandinavia_flavor.19.a
+		default_option = yes
+		ai_chance = {
+			base = 70
+			modifier = {
+				trigger = { has_law = law_type:law_national_supremacy }
+				add = -50
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+				}
+			}
+			if = {
+				limit = { c:FIN ?= { is_player = yes } }
+				c:FIN ?= { play_as = root }
+			}
+			annex_with_incorporation = c:FIN
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:finnish } }
+			add_primary_culture = cu:finnish
+		}
+		if = {
+			limit = { has_modifier = finland_our_language_outside_courts }
+			remove_modifier = finland_our_language_outside_courts
+		}
+		add_modifier = {
+			name = nordic_finland_integration
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = ttb_finnish_bilingual_admin_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 12000
+				min = 500
+				max = 5000
+			}
+		}
+		add_loyalists = {
+			culture = cu:finnish
+			value = 0.15
+		}
+		add_radicals = {
+			pop_type = aristocrats
+			value = 0.06
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_fourth_crown_elite_friction
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_fourth_crown_elite_friction
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = scandinavia_flavor.19.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { has_law = law_type:law_national_supremacy }
+				add = 50
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+				}
+			}
+			if = {
+				limit = { c:FIN ?= { is_player = yes } }
+				c:FIN ?= { play_as = root }
+			}
+			annex = c:FIN
+		}
+		add_modifier = {
+			name = ttb_eastern_governorate
+			days = normal_modifier_time
+		}
+		add_radicals = {
+			culture = cu:finnish
+			value = 0.20
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_eastern_governorate_backlash
+				years = 5
+				is_decaying = yes
+			}
 		}
 	}
 }

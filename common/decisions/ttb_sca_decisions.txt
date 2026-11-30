@@ -1,75 +1,52 @@
-﻿promote_finnish_as_primary_language_in_official_affairs = {
+﻿integrate_finland_into_scandinavia = {
 	is_shown = {
-		exists = c:FIN
-		c:FIN = THIS
-		has_modifier = finland_our_language_outside_courts
+		c:SCA ?= this
+		NOT = {
+			country_has_primary_culture = cu:finnish
+		}
+		NOT = {
+			has_variable = ttb_finland_integration_settled
+		}
 	}
 
 	possible = {
 		is_at_war = no
 		is_subject = no
-		has_technology_researched = dialectics
+		bureaucracy >= 50
+		has_technology_researched = pan-nationalism
+		NOT = { has_law = law_type:law_ethnostate }
+		OR = {
+			AND = {
+				exists = c:FIN
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+					liberty_desire < 50
+				}
+			}
+			calc_true_if = {
+				amount >= 4
+				owns_entire_state_region = STATE_UUSIMAA
+				owns_entire_state_region = STATE_ALAND
+				owns_entire_state_region = STATE_OSTROBOTHNIA
+				owns_entire_state_region = STATE_OULU
+				owns_entire_state_region = STATE_KUOPIO
+				owns_entire_state_region = STATE_WEST_KARELIA
+			}
+		}
 	}
 
 	when_taken = {
-		remove_modifier = finland_our_language_outside_courts
+		set_variable = ttb_finland_integration_settled
+		custom_tooltip = ttb_integrate_finland_event_tt
+		trigger_event = { id = scandinavia_flavor.19 popup = yes }
 	}
 
 	ai_chance = {
 		value = 100
 		if = {
 			limit = { is_diplomatic_play_committed_participant = yes }
-			add = -1000
-		}
-	}
-}
-promote_finnish_as_primary_language_in_official_affairs_in_finland = {
-	is_shown = {
-		exists = c:FIN
-		exists = c:RUS
-		c:RUS = THIS
-		c:FIN = {
-			is_subject_of = c:RUS
-			has_modifier = finland_our_language_outside_courts
-		}
-	}
-
-	possible = {
-		is_at_war = no
-		c:FIN = {
-			is_subject_of = c:RUS
-			has_technology_researched = dialectics
-			relations:root >= relations_threshold:cordial
-		}
-	}
-
-	when_taken = {
-		c:FIN = {
-			show_as_tooltip = { remove_modifier = finland_our_language_outside_courts }
-			trigger_event = {
-				id = finland_flavor.6
-				days = 0
-				popup = yes
-			}
-		}
-	}
-
-	ai_chance = {
-		value = 0
-		if = {
-			limit = {
-				ig:ig_intelligentsia = {
-					OR = {
-						is_powerful = yes
-						is_in_government = yes
-					}
-				}
-			}
-			add = 100
-		}
-		if = {
-			limit = { is_diplomatic_play_committed_participant = yes }
-			add = -1000
+			add = -100
 		}
 	}
 }

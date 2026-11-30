@@ -300,6 +300,9 @@ scandinavia_kalmar_constitution = {
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_activation_scandinavia_kalmar_constitution }
 
+	weight = 150
+	can_revolution_inherit = no
+
 	scripted_progress_bar = kalmar_constitution_progress_bar
 
 	is_shown_when_inactive = {
@@ -308,6 +311,41 @@ scandinavia_kalmar_constitution = {
 
 	possible = {
 		c:SCA ?= this
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_kalmar_status_final_reading
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 90
+					}
+				}
+			}
+			triggered_desc = {
+				desc = ttb_kalmar_status_draft
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 60
+					}
+				}
+			}
+			triggered_desc = {
+				desc = ttb_kalmar_status_capital
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 30
+					}
+				}
+			}
+			triggered_desc = {
+				desc = ttb_kalmar_status_opening
+				trigger = {
+					always = yes
+				}
+			}
+		}
 	}
 
 	immediate = {
@@ -320,16 +358,35 @@ scandinavia_kalmar_constitution = {
 	on_monthly_pulse = {
 		effect = {
 			if = {
-				limit = { 
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 30
+					}
+					NOT = { has_variable = ttb_kalmar_capital_fired }
+				}
+				set_variable = ttb_kalmar_capital_fired
+				trigger_event = { id = scandinavia_flavor.17 popup = yes }
+			}
+			if = {
+				limit = {
 					scope:journal_entry = {
 						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 60
 					}
-					NOT = { has_variable = scandinavia_flavor_10_var } 
+					NOT = { has_variable = scandinavia_flavor_10_var }
 				}
-				trigger_event = { id = scandinavia_flavor.10 popup = yes }
 				set_variable = scandinavia_flavor_10_var
+				trigger_event = { id = scandinavia_flavor.10 popup = yes }
 			}
-	
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(kalmar_constitution_progress_bar)" >= 90
+					}
+					NOT = { has_variable = ttb_kalmar_orthography_fired }
+				}
+				set_variable = ttb_kalmar_orthography_fired
+				trigger_event = { id = scandinavia_flavor.18 popup = yes }
+			}
 		}
 	}
 
@@ -348,6 +405,28 @@ scandinavia_kalmar_constitution = {
 		}
 		effect = {
 			trigger_event = { id = scandinavia_flavor.11 popup = yes }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_failure_conclusion
+		trigger = {
+			NOT = { c:SCA ?= this }
+		}
+		effect = {
+			if = {
+				limit = { has_modifier = scandinavia_low_local_autonomy }
+				remove_modifier = scandinavia_low_local_autonomy
+			}
+			if = {
+				limit = { has_modifier = scandinavia_medium_local_autonomy }
+				remove_modifier = scandinavia_medium_local_autonomy
+			}
+			if = {
+				limit = { has_modifier = scandinavia_high_local_autonomy }
+				remove_modifier = scandinavia_high_local_autonomy
+			}
 		}
 	}
 

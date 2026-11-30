@@ -867,22 +867,21 @@ scandinavia_low_local_autonomy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_bureaucracy_mult = 0.05
 	country_authority_mult = 0.05
-	state_assimilation_mult = 0.05
-	state_conversion_mult = 0.05
-	country_bureaucrats_pol_str_mult = 0.05
-	country_academics_pol_str_mult = 0.05
+	country_bureaucrats_pol_str_mult = 0.10
+	state_radicals_from_political_movements_mult = 0.05
 }
 
 scandinavia_medium_local_autonomy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_legitimacy_ideological_incoherence_mult = -0.10
 	country_bureaucracy_mult = 0.05
-	country_authority_mult = 0.05
 }
 
 scandinavia_high_local_autonomy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_bureaucracy_mult = -0.05
-	country_aristocrats_pol_str_mult = 0.05
+	country_shopkeepers_pol_str_mult = 0.05
 	country_farmers_pol_str_mult = 0.05
 	country_loyalism_increases_full_acceptance_mult = 0.05
 }
@@ -952,4 +951,109 @@ ttb_union_summit_rebuffed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.05
 	country_influence_mult = -0.05
+}
+
+# Batch 3: Kalmar Constitution & Fourth Crown
+ttb_kalmar_legacy_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 20
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ttb_kalmar_capital_relocation_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_kalmar_gothenburg_compromise = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	state_trade_advantage_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_intelligentsia_approval_add = 2
+}
+
+ttb_kalmar_sound_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_trade_advantage_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+ttb_kalmar_baltic_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 25
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+ttb_kalmar_centralization_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_kalmar_autonomy_applauded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_kalmar_devolution_resented = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_kalmar_stockholm_orthography = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.05
+	state_pop_qualifications_mult = 0.10
+	country_society_tech_spread_mult = 0.05
+}
+
+ttb_kalmar_orthography_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_kalmar_orthography_praised = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_kalmar_chancellery_standard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_mult = 0.05
+	country_bureaucracy_mult = 0.05
+	state_assimilation_mult = 0.15
+}
+
+ttb_kalmar_orthography_resented = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_kalmar_constitution_ratified = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+}
+
+ttb_finnish_bilingual_admin_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_fourth_crown_elite_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_eastern_governorate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_add = -50
+	country_authority_add = 25
+	state_assimilation_mult = 0.10
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ttb_eastern_governorate_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
 }

@@ -61,8 +61,10 @@
  scandinavia_flavor.10.b: "Establish a balanced federation respecting the brother realms."
  scandinavia_flavor.10.c: "Guarantee broad local autonomy to the former kingdoms."
 
- scandinavia_flavor.11.t: "The Kalmar Constitution Passes!"
- scandinavia_flavor.11.d: "After weeks of grueling committee sittings, the newly convened legislature of #yellow Scandinavia#! has ratified the #yellow Kalmar Constitution#!. Cannon salutes echo from the castle bastions out across Kalmar Sound as the compact enters into force as the supreme law of the united North."
+ scandinavia_flavor.11.t: "The Kalmar Constitution Ratified!"
+ scandinavia_flavor.11.d: "After months of committee sittings, the three-kingdom convention has ratified the #yellow Kalmar Constitution#!, anchoring #yellow Scandinavia#! in a balanced federal compact between cabinet authority and brother-realm representation. Cannon salutes thunder from the castle bastions across Kalmar Sound as the Great Seal is set to the parchment."
+ scandinavia_flavor.11.d_unitary: "After months of heated debate, the convention has passed the #yellow Kalmar Constitution#! as a centralized unitary charter. Crown ministries and one sovereign parliament now supersede the old separate estates across #yellow Scandinavia#!."
+ scandinavia_flavor.11.d_confederal: "After months of patient bargaining, the delegates at Kalmar Castle have ratified a decentralized #yellow Kalmar Constitution#!, enshrining broad provincial self-government alongside the shared northern crown."
  scandinavia_flavor.11.f: "\"Three crowns weighed on separate scales have found their common beam at last,\" the Speaker declared as the parchment received the Great Seal."
  scandinavia_flavor.11.a: "Our united realm stands upon firm law!"
 
@@ -93,6 +95,26 @@
  scandinavia_flavor.16.d: "After days of tense parleys behind closed doors, our sister realm's plenipotentiaries have packed their dispatches and returned home, refusing to merge their crown into #yellow Scandinavia#! by treaty. Our chancellery suffers a stinging diplomatic rebuff."
  scandinavia_flavor.16.f: "\"Words of brotherhood come cheap in banquets; sovereignty is another coin altogether.\""
  scandinavia_flavor.16.a: "Diplomacy has failed us this time."
+
+ scandinavia_flavor.17.t: "The Seat of the Union"
+ scandinavia_flavor.17.d: "No sooner have the Kalmar Convention's committees settled into their benches than the question of #yellow Scandinavia's#! permanent capital splits the hall along ancient lines. Envoys from Svealand invoke Stockholm's Baltic arsenals, Zealanders cite Copenhagen's Sound commerce and universities, while coastal merchants propose #yellow Gothenburg#!—halfway along the Kattegat sea-lanes—as neutral ground."
+ scandinavia_flavor.17.f: "\"A king on Lake Mälaren hears Danish complaints three days late; a minister in Christiansborg forgets the mines of Bergslagen. Put the capital at the mouth of the Göta älv, where every steamer calls.\""
+ scandinavia_flavor.17.a: "Keep the existing royal seat of government."
+ scandinavia_flavor.17.b: "Establish a neutral union capital in Gothenburg."
+ scandinavia_flavor.17.c: "Proclaim Copenhagen the maritime capital of the North."
+ scandinavia_flavor.17.d_opt: "Anchor the northern ministries in Stockholm."
+
+ scandinavia_flavor.18.t: "The Nordic Orthography Congress"
+ scandinavia_flavor.18.d: "With the broad frame of government taking shape, scholars, schoolmasters, and newspaper editors from Lund, Copenhagen, Christiania, and Uppsala have submitted competing memorials on written language. Shall #yellow Scandinavia#! convene a joint linguistic congress to harmonize spelling and dictionaries across the Nordic tongues, or impose a single chancellery standard for courts and schools?"
+ scandinavia_flavor.18.f: "\"Let the clerk in Trondheim read the gazette of Malmö without stumbling over strange letters—yet beware tearing a mother tongue from the mouths of her own parish.\" — Delegate at the 1869 Stockholm Orthography Congress"
+ scandinavia_flavor.18.a: "Ratify the Stockholm Orthography Compromise and fund shared schools."
+ scandinavia_flavor.18.b: "Enforce a uniform Chancellery Standard across all ministries."
+
+ scandinavia_flavor.19.t: "The Fourth Crown of the North"
+ scandinavia_flavor.19.d: "With #yellow Finland's#! ancient counties beneath the protection of #yellow Scandinavia#!, the Diet of #yellow Helsingfors#! awaits a solemn constitutional settlement. Finnish-speaking burghers and Fennoman scholars demand co-equal recognition alongside the Swedish tongue; conservative noblemen warn of fracturing the ministries and doubling every docket between Turku and Vyborg."
+ scandinavia_flavor.19.f: "\"For six centuries Finnish steel stood beside Swedish banners from Narva to Lützen. Will you summon them today as an equal fourth crown—or merely trade one imperial governor for another?\""
+ scandinavia_flavor.19.a: "Proclaim a Co-Equal Bilingual Crown and integrate Finland as a partner realm."
+ scandinavia_flavor.19.b: "Govern Finland as an Eastern Governorate under central Crown administration."
  
  
 
