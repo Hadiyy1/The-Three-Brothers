@@ -78,3 +78,46 @@ ttb_amendment_kungsed = {
 
 	amendment_activism_multiplier = 1.0
 }
+
+# The 1862 Municipal Ordinances (Kommunalförordningarna): secular municipalities (kommuner)
+# and county councils (landsting) operating alongside Sweden's central civil service.
+ttb_amendment_municipal_ordinances = {
+
+	parent = law_elected_bureaucrats
+
+	allowed_laws = {
+		law_appointed_bureaucrats
+		law_elected_bureaucrats
+	}
+
+	modifier = {
+		country_bureaucracy_investment_cost_factor_mult = -0.10
+		state_tax_capacity_mult = 0.10
+		country_clerks_pol_str_mult = 0.15
+		country_farmers_pol_str_mult = 0.10
+		country_shopkeepers_pol_str_mult = 0.10
+	}
+
+	possible = {
+		country_has_primary_culture = cu:swedish
+		has_technology_researched = central_archives
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_rural_folk
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}

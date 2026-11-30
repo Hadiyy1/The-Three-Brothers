@@ -38,6 +38,7 @@ sweden_flavor.1 = {
 				OR = {
 					is_in_government = yes
 					has_ideology = ideology:ideology_particularist
+					has_ideology = ideology:ideology_nordic_particularist
 					leader = { has_ideology = ideology:ideology_jingoist_leader }
 				}
 			}
@@ -57,6 +58,7 @@ sweden_flavor.1 = {
 			limit = {
 				is_marginal = no
 				NOT = { has_ideology = ideology:ideology_particularist }
+				NOT = { has_ideology = ideology:ideology_nordic_particularist }
 				NOT = { has_ideology = ideology:ideology_jingoist }
 				leader = { NOT = { has_ideology = ideology:ideology_jingoist_leader } }
 			}
@@ -262,11 +264,15 @@ sweden_flavor.7 = {
 
 
 	trigger = {
-		
+		s:STATE_SVEALAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-        S:STATE_SVEALAND = {
+		s:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
 					owner = root
@@ -282,10 +288,20 @@ sweden_flavor.7 = {
 	option = {
 		name = sweden_flavor.7.a
 		default_option = yes
-		scope:svea_state = {
-		    add_modifier = {
-				name = sweden_mortala_verkstad
-				years = 20
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = sweden_mortala_verkstad
+						years = 20
+					}
+				}
 			}
 		}
 	}
@@ -460,11 +476,20 @@ sweden_flavor.11 = {
 	duration = 3
 
 	trigger = {
-		
+		s:STATE_SVEALAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+			}
+		}
 	}
 
 	immediate = {
-		S:STATE_SVEALAND = {
+		s:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
 					owner = root
@@ -487,20 +512,40 @@ sweden_flavor.11 = {
 	option = {
 		name = sweden_flavor.11.a
 		default_option = yes
-		scope:svea_state = {
-		    add_modifier = {
-				name = sweden_iron_production
-				years = 10
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = sweden_iron_production
+						years = 10
+					}
+				}
 			}
 		}
-		scope:norrland_state = {
-		    add_modifier = {
-				name = sweden_iron_production
-				years = 5
+		if = {
+			limit = {
+				exists = scope:norrland_state
 			}
-			add_modifier = {
-				name = sweden_railway_development
-				years = 3
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = sweden_iron_production
+						years = 5
+					}
+					add_modifier = {
+						name = sweden_railway_development
+						years = 3
+					}
+				}
 			}
 		}
 		if = {
@@ -784,12 +829,12 @@ sweden_flavor.19 = {
 		}
 		has_technology_researched = dynamite
 		NOT = {
-			has_variable = var_event_1
+			has_variable = ttb_swe_var_event_1
 		}
 	}
 
 	immediate = {
-		set_variable = var_event_1
+		set_variable = ttb_swe_var_event_1
 	}
 
 	option = {
@@ -839,7 +884,7 @@ sweden_flavor.20 = {
 	}
 
 	immediate = {
-        S:STATE_SVEALAND = {
+		s:STATE_SVEALAND = {
 			random_scope_state = {
 				limit = {
 					owner = root
@@ -1303,16 +1348,22 @@ sweden_flavor.30 = {
 
 	trigger = {
 		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
+			c:SWE ?= this
+			c:SCA ?= this
+		}
+		country_has_primary_culture = cu:swedish
+		has_technology_researched = central_archives
+		OR = {
+			has_law = law_type:law_appointed_bureaucrats
+			has_law = law_type:law_elected_bureaucrats
+		}
+		NOT = {
+			active_law:lawgroup_bureaucracy ?= {
+				any_scope_amendment = {
+					amendment_type:ttb_amendment_municipal_ordinances ?= this.type
+				}
 			}
 		}
-		has_law = law_type:law_elected_bureaucrats
 		NOT = {
 			has_variable = ttb_swe_var_event_12
 		}
@@ -1325,6 +1376,53 @@ sweden_flavor.30 = {
 	option = {
 		name = sweden_flavor.30.a
 		default_option = yes
+		ai_chance = { base = 8 }
+		if = {
+			limit = {
+				exists = ig:ig_rural_folk
+				OR = {
+					has_law = law_type:law_appointed_bureaucrats
+					has_law = law_type:law_elected_bureaucrats
+				}
+				NOT = {
+					active_law:lawgroup_bureaucracy ?= {
+						any_scope_amendment = {
+							amendment_type:ttb_amendment_municipal_ordinances ?= this.type
+						}
+					}
+				}
+			}
+			active_law:lawgroup_bureaucracy ?= {
+				add_amendment = {
+					type = ttb_amendment_municipal_ordinances
+					sponsor = ROOT.ig:ig_rural_folk
+					cooldown = 60
+				}
+			}
+		}
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = ttb_municipal_parish_loss
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.30.b
+		ai_chance = { base = 2 }
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = ttb_municipal_parish_preserved
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.03
+		}
 	}
 }
 
@@ -1602,6 +1700,62 @@ sweden_flavor.38 = {
 		add_modifier = {
 			name = sweden_snilleindustri
 			years = 15
+		}
+	}
+}
+
+# A Modern Swedish Army
+sweden_flavor.39 = {
+	type = country_event
+
+	title = sweden_flavor.39.t
+	desc = sweden_flavor.39.d
+	flavor = sweden_flavor.39.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.39.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_modernized_swedish_army
+			years = 5
+		}
+	}
+}
+
+# Twilight of the Agrarian Chamber
+sweden_flavor.40 = {
+	type = country_event
+
+	title = sweden_flavor.40.t
+	desc = sweden_flavor.40.d
+	flavor = sweden_flavor.40.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.40.a
+		default_option = yes
+		add_radicals = {
+			pop_type = farmers
+			value = 0.03
+		}
+		add_loyalists = {
+			pop_type = clerks
+			value = 0.05
 		}
 	}
 }

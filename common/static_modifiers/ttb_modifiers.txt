@@ -69,8 +69,8 @@ sweden_rise_of_awareness = {
 }
 sweden_lantmannapartiet = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_opposition_ig_approval_add = -1
-	interest_group_pop_attraction_mult = 0.1
+	interest_group_pop_attraction_mult = 0.15
+	interest_group_pol_str_mult = 0.10
 }
 
 sweden_spirit_of_free_trade = {
@@ -137,11 +137,6 @@ sweden_folkhemmet = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_assimilation_mult = 0.1
 	state_conversion_mult = 0.1
-}
-
-sweden_abolish_estates = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	country_bureaucracy_mult = 0.05
 }
 
 sweden_stockholm_exhibition = {
@@ -491,6 +486,23 @@ ttb_crown_clemency_scandal = {
 	interest_group_ig_intelligentsia_approval_add = -3
 	interest_group_ig_armed_forces_approval_add = 2
 	state_radicals_from_political_movements_mult = 0.10
+}
+
+ttb_municipal_parish_loss = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_municipal_parish_preserved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_modernized_swedish_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	unit_experience_gain_mult = 0.10
+	interest_group_ig_armed_forces_approval_add = 2
 }
 
 # Norway

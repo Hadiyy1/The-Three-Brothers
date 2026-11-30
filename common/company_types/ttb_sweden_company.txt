@@ -80,7 +80,7 @@ ttb_company_volvo_auto = {
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
 	
 	flavored_company = yes
-	preferred_headquarters = { STATE_SVEALAND }
+	preferred_headquarters = { STATE_GOTALAND }
 	
 
 	
@@ -106,7 +106,7 @@ ttb_company_volvo_auto = {
 	attainable = {
 		hidden_trigger = { # Hide attainable if it's always fulfilled by possible
 			any_scope_state = {
-				state_region = s:STATE_SVEALAND
+				state_region = s:STATE_GOTALAND
 			}
 		}
 	}
@@ -114,7 +114,7 @@ ttb_company_volvo_auto = {
 	possible = {
 		has_technology_researched = combustion_engine
 		any_scope_state = {
-			state_region = s:STATE_SVEALAND
+			state_region = s:STATE_GOTALAND
 			is_incorporated = yes
 			any_scope_building = {
 				is_building_type = building_motor_industry
@@ -132,7 +132,7 @@ ttb_company_volvo_auto = {
 
 	ai_will_do = {
 		any_scope_state = {
-			state_region = s:STATE_SVEALAND
+			state_region = s:STATE_GOTALAND
 			is_incorporated = yes
 		}
 	}
@@ -141,7 +141,7 @@ ttb_company_volvo_auto = {
 		building_motor_industry = {
 			level = 3
 			state_trigger = {
-				state_region = s:STATE_SVEALAND
+				state_region = s:STATE_GOTALAND
 			}
 		}
 	}
@@ -226,6 +226,7 @@ ttb_company_mo_och_domsjo_ab = {
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_farm_corn.dds"
 
 	flavored_company = yes
+	preferred_headquarters = { STATE_NORRLAND }
 
 	building_types = {
 		building_logging_camp

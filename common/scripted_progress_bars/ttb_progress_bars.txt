@@ -494,79 +494,73 @@ ttb_reforming_swedish_army_progress_bar = {
 	default = yes
 
 	monthly_progress = {
-		add = {
-			desc = "ttb_armed_forces_in_government"
-			owner = {
-				every_interest_group = {
-					limit = {
-						is_in_government = yes
-						is_interest_group_type = ig_armed_forces
-					}
-					add = 0.5
+		progress_condition = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					is_in_government = yes
 				}
+			}
+			add = {
+				desc = "ttb_armed_forces_in_government"
+				value = 0.5
 			}
 		}
 
-		add = {
-			desc = "ttb_technology_general_staff_researched"
-			owner = {
-				if = {
-					limit = {
-						has_technology_researched = general_staff
-					}
-					add = 0.5
-				}
+		progress_condition = {
+			limit = {
+				has_technology_researched = general_staff
+			}
+			add = {
+				desc = "ttb_technology_general_staff_researched"
+				value = 0.5
 			}
 		}
 
-		add = {
-			desc = "ttb_technology_electric_telegraph_researched"
-			owner = {
-				if = {
-					limit = {
-						has_technology_researched = electric_telegraph
-					}
-					add = 0.5
-				}
+		progress_condition = {
+			limit = {
+				has_technology_researched = electric_telegraph
+			}
+			add = {
+				desc = "ttb_technology_electric_telegraph_researched"
+				value = 0.5
 			}
 		}
 
-		add = {
-			desc = "ttb_technology_enlistment_offices_researched"
-			owner = {
-				if = {
-					limit = {
-						has_technology_researched = enlistment_offices
-					}
-					add = 0.5
-				}
+		progress_condition = {
+			limit = {
+				has_technology_researched = enlistment_offices
+			}
+			add = {
+				desc = "ttb_technology_enlistment_offices_researched"
+				value = 0.5
 			}
 		}
 
-		add = {
-			desc = "ttb_army_power_projection"
-			owner = {
+		progress_condition = {
+			limit = {
+				army_power_projection > 0
+			}
+			add = {
+				desc = "ttb_army_power_projection"
 				value = this.army_power_projection
 				divide = 2000
 			}
 		}
 
-		add = {
-			desc = "ttb_army_investments"
-			owner = {
-				if = {
-					limit = {
-						has_modifier = sweden_army_investment
-					}
-					add = 1
-				}
-
+		progress_condition = {
+			limit = {
+				has_modifier = sweden_army_investment
+			}
+			add = {
+				desc = "ttb_army_investments"
+				value = 1.0
 			}
 		}
 	}
+
 	start_value = 0
 	min_value = 0
-	max_value = 400
+	max_value = 150
 }
 
 ttb_swedish_finnish_antagonism_progress_bar = {

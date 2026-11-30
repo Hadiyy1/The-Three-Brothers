@@ -5,7 +5,7 @@ swe_louis_gerard_de_geer_template = {
 	historical = yes
 	culture = cu:swedish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_liberal_leader
 	interest_group = ig_intelligentsia
 	birth_date = 1818.7.18
@@ -39,7 +39,7 @@ swe_axel_adlercreutz_template = {
 	historical = yes
 	culture = cu:swedish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_traditionalist
 	interest_group = ig_armed_forces
 	birth_date = 1821.3.2
@@ -63,13 +63,13 @@ swe_axel_adlercreutz_template = {
 		chance = 50
 	}
 }
-swe_andré_oscar_wallenberg_template = {
+swe_andre_oscar_wallenberg_template = {
 	first_name = Andre_Oscar
 	last_name = Wallenberg
 	historical = yes
 	culture = cu:swedish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_market_liberal
 	interest_group = ig_industrialists
 	birth_date = 1816.11.19
@@ -107,7 +107,7 @@ swe_hjalmar_branting_template = {
 	historical = yes
 	culture = cu:swedish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_state_socialist
 	interest_group = ig_trade_unions
 	birth_date = 1860.11.23
@@ -239,7 +239,7 @@ swe_daniel_fraser_template = { # Daniel Fraser, Motala Verkstad
             is_company_type = company_type:ttb_company_motala_verkstad
         }
         earliest_usage_date = 1836.1.1
-        latest_usage_date = 1943.1.1
+        latest_usage_date = 1843.1.1
         chance = 100
     }
 }

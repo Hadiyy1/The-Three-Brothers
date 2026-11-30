@@ -22,7 +22,13 @@ ttb_jernkontoret = {
 	scripted_button = ttb_jk_fund
 	scripted_button = ttb_jk_close
 
-	current_value = { value = root.var:ttb_jk_months }
+	current_value = {
+		value = 0
+		if = {
+			limit = { root = { has_variable = ttb_jk_months } }
+			add = root.var:ttb_jk_months
+		}
+	}
 	goal_add_value = { value = 6 }
 
 	status_desc = {

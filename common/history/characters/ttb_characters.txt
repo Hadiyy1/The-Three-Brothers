@@ -6,7 +6,7 @@
 			historical = yes
 			culture = cu:swedish
 			female = no
-			religion = protestant
+			religion = rel:protestant
 			ideology = ideology_abolitionist
 			interest_group = ig_intelligentsia
 			birth_date = 1783.1.12
