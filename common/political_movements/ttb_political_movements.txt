@@ -4,14 +4,15 @@
 	ideology = ideology_nordic_pan_nationalist
 	character_ideologies = {
 		ideology_nordic_pan_nationalist
-		ideology_ethno_nationalist
+		ideology_liberal_leader
+		ideology_radical
+		ideology_reformer
 		ideology_jingoist_leader
 	}
 	
 	creation_trigger = {
-		any_primary_culture = {
-			has_discrimination_trait = language_scandinavian
-		}
+		ttb_is_scandinavian_core_country = yes
+		NOT = { exists = c:SCA }
 		has_journal_entry = scandinavian_pan_nationalism
 	}	
 	creation_weight = {
@@ -21,35 +22,48 @@
 		add_movement_enthusiasm_modifier = yes
 	}
 
+	disband_trigger = {
+		c:SCA ?= this
+	}
+
 	character_support_trigger = {
 		OR = {
 			has_ideology = ideology:ideology_nordic_pan_nationalist
-			has_ideology = ideology:ideology_ethno_nationalist
-			has_ideology = ideology:ideology_fascist
+			has_ideology = ideology:ideology_liberal_leader
+			has_ideology = ideology:ideology_radical
+			has_ideology = ideology:ideology_reformer
 			has_ideology = ideology:ideology_jingoist_leader
 		}
 		culture = { has_discrimination_trait = language_scandinavian }
 	}
 	character_support_weight = {
-		value = 200
+		value = 150
 		if = {
 			limit = {
 				has_ideology = ideology:ideology_nordic_pan_nationalist
 			}
 			multiply = {
-				value = 5
+				value = 6
 			}
 		}
 		else_if = {
 			limit = {
 				OR = {
-					has_ideology = ideology:ideology_ethno_nationalist
-					has_ideology = ideology:ideology_fascist
-					has_ideology = ideology:ideology_jingoist_leader
+					has_ideology = ideology:ideology_liberal_leader
+					has_ideology = ideology:ideology_radical
+					has_ideology = ideology:ideology_reformer
 				}
 			}
 			multiply = {
 				value = 2
+			}
+		}
+		else_if = {
+			limit = {
+				has_ideology = ideology:ideology_jingoist_leader
+			}
+			multiply = {
+				value = 1.5
 			}
 		}
 	}
@@ -63,7 +77,7 @@
 	pop_support_factors = {
 		movement_support_high_urbanization
 		movement_support_high_literacy
-		movement_support_scandanavian
+		movement_support_scandinavian
 		movement_support_academics
 		movement_support_bureaucrats
 		movement_support_clerks
@@ -73,6 +87,43 @@
 	}
 
 	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		if = {
 			limit = {
 				culture = {
@@ -238,97 +289,32 @@
 		}
 	}
 
-	secession = {
-		possible = {
-			political_movement_support >= 0.05
-			scope:clout <= 0
-		}
-		
-		weight = {
-			value = 1000
-		}
-		
-		state_weight = {
-			value = 0
-
-			if = {
-				limit = {
-					is_capital = no
-					is_homeland_of_country_cultures = owner
-					primary_cultures_percent_state = {
-						target_country = owner
-						value >= 0.05
-					}
-				}
-				add = 10
-
-				if = {
-					limit = {
-						primary_cultures_percent_state = {
-							target_country = owner
-							value >= 0.75
-						}
-					}
-					add = 1000
-				}
-				else_if = {
-					limit = {
-						primary_cultures_percent_state = {
-							target_country = owner
-							value >= 0.5
-						}
-					}
-					add = 500
-				}
-				else_if = {
-					limit = {
-						primary_cultures_percent_state = {
-							target_country = owner
-							value >= 0.25
-						}
-					}
-					add = 100
-				}
-				else_if = {
-					limit = {
-						primary_cultures_percent_state = {
-							target_country = owner
-							value >= 0.1
-						}
-					}
-					add = 50
-				}
-			}
-		}
-	}
-	
 	additional_radicalism_factors = {
 		if = {
 			limit = {
 				owner.ruler ?= {
 					NOT = { culture = { is_primary_culture_of = root.owner } }
 				}
-			}		
-			
+			}
+
 			add = {
 				value = 0.1
 				desc = "RULER_NOT_PRIMARY_CULTURE"
-			}			
-		}
-        owner = {
-			if = {
-				limit = {
-					owner.number_of_claims > 0
-				}
-				
-				add = {
-					value = 5 # Add a base value for having claims at all
-					add = owner.number_of_claims
-					multiply = 0.025
-					max = 0.3
-					desc = "NUMBER_OF_CLAIMS"
-				}				
 			}
-		}		
+		}
+		if = {
+			limit = {
+				owner ?= { number_of_claims > 0 }
+			}
+
+			add = {
+				value = 5 # Add a base value for having claims at all
+				add = owner.number_of_claims
+				multiply = 0.025
+				max = 0.3
+				desc = "NUMBER_OF_CLAIMS"
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }

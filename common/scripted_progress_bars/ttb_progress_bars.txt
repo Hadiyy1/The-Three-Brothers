@@ -5,40 +5,100 @@
 	default = yes
 
 	monthly_progress = { # To advance progress bar
-	if = {
-		limit = {
-			any_political_movement = {
-				is_political_movement_type = movement_scandinavia_pan_national
-			}
-		}
-		add = {
-			desc = "scandinavism_from_movement_support_tt"
-			every_political_movement = {
+		owner = {
+			progress_condition = {
 				limit = {
-					is_political_movement_type = movement_scandinavia_pan_national
+					any_political_movement = {
+						is_political_movement_type = movement_scandinavia_pan_national
+					}
 				}
-				add = this.political_movement_support
-				multiply = 8
+				add = {
+					desc = "scandinavism_from_movement_support_tt"
+					every_political_movement = {
+						limit = {
+							is_political_movement_type = movement_scandinavia_pan_national
+						}
+						add = this.political_movement_support
+						multiply = 8
+					}
+				}
 			}
-		}
-	}
-	if = {
-		limit = {
-			any_political_movement = {
-				is_political_movement_type = movement_scandinavia_pan_national
-			}
-		}
-		add = {
-			desc = "scandinavism_from_movement_activism_tt"
-			every_political_movement = {
+			progress_condition = {
 				limit = {
-					is_political_movement_type = movement_scandinavia_pan_national
+					any_political_movement = {
+						is_political_movement_type = movement_scandinavia_pan_national
+						political_movement_radicalism > 0
+					}
 				}
-				add = this.political_movement_radicalism
-				multiply = 5
+				add = {
+					desc = "scandinavism_from_movement_activism_tt"
+					every_political_movement = {
+						limit = {
+							is_political_movement_type = movement_scandinavia_pan_national
+						}
+						add = this.political_movement_radicalism
+						multiply = 4
+					}
+				}
+			}
+			progress_condition = {
+				limit = {
+					any_interest_group = {
+						is_in_government = yes
+						leader ?= {
+							has_ideology = ideology:ideology_nordic_pan_nationalist
+						}
+					}
+				}
+				add = {
+					desc = "ttb_scandinavism_pan_nationalist_gov_tt"
+					value = 0.5
+				}
+			}
+			progress_condition = {
+				limit = {
+					any_country = {
+						NOT = { this = prev }
+						ttb_is_scandinavian_core_country = yes
+						is_subject = no
+						relations:prev >= relations_threshold:amicable
+					}
+				}
+				add = {
+					desc = "ttb_scandinavism_friendly_nordics_tt"
+					value = 0.35
+				}
+			}
+			progress_condition = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_university
+						level >= 3
+						occupancy >= 0.5
+					}
+				}
+				add = {
+					desc = "ttb_scandinavism_universities_tt"
+					value = 0.25
+				}
+			}
+			progress_condition = {
+				limit = {
+					any_country = {
+						NOT = { this = prev }
+						ttb_is_scandinavian_core_country = yes
+						OR = {
+							has_war_with = prev
+							has_diplomatic_pact = { who = prev type = rivalry }
+						}
+					}
+				}
+				add = {
+					desc = "ttb_scandinavism_nordic_rivalry_tt"
+					value = -1.0
+				}
 			}
 		}
-	}
 	}
 	
 	start_value = 0

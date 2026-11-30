@@ -9,11 +9,26 @@
 }
 
 ttb_can_cede_aland_to_sweden = {
-	exists = c:SWE
+	OR = {
+		exists = c:SWE
+		exists = c:SCA
+	}
 	exists = scope:aland_scope
 	scope:aland_scope ?= { owner = root }
 }
 
 ttb_uprising_over = {
 	NOT = { any_diplomatic_play = { is_diplomatic_play_type = dp_ttb_joint_uprising } }
+}
+
+ttb_is_scandinavian_core_country = {
+	any_primary_culture = {
+		has_discrimination_trait = language_scandinavian
+	}
+	NOR = {
+		c:SCH ?= this
+		c:SHL ?= this
+		c:GRN ?= this
+		c:FIN ?= this
+	}
 }

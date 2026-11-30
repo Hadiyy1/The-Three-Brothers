@@ -776,7 +776,7 @@ scandinavism_enthusiasm = {
 }
 
 failed_scandinavianism = {
-    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
 	political_movement_pop_attraction_mult = -0.75
 }
 
@@ -792,25 +792,22 @@ scandinavian_agitator = {
 
 military_scandinavism = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
-	country_authority_mult = 0.1
-	state_assimilation_mult = 0.1
-	country_officers_pol_str_mult = 0.15
-	country_military_tech_research_speed_mult = 0.15
-	country_infamy_generation_mult = -0.25
+	country_authority_mult = 0.10
+	country_officers_pol_str_mult = 0.10
+	country_military_tech_research_speed_mult = 0.10
+	country_infamy_generation_mult = -0.10
 	battle_defense_owned_province_mult = 0.05
-	unit_morale_loss_mult = -0.1
-	unit_morale_recovery_mult = 0.1
+	unit_morale_loss_mult = -0.10
 }
 
 societal_scandinavism = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_prestige_mult = 0.25
-	state_assimilation_mult = 0.15
-	country_academics_pol_str_mult = 0.15
-	country_influence_mult = 0.1
-	country_loyalism_increases_full_acceptance_mult = 0.15
-	country_society_tech_research_speed_mult = 0.1
-	country_weekly_innovation_mult = 0.05
+	country_prestige_mult = 0.15
+	state_assimilation_mult = 0.10
+	country_academics_pol_str_mult = 0.10
+	country_influence_mult = 0.10
+	country_loyalism_increases_full_acceptance_mult = 0.10
+	country_society_tech_research_speed_mult = 0.10
 }
 
 scandinavism_fails = {
@@ -823,46 +820,37 @@ scandinavism_fails = {
 }
 
 focus_on_integration = {
-    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-    country_prestige_mult = 0.2
-	state_assimilation_mult = 0.25
-	state_conversion_mult = 0.25
-	state_education_access_add = 0.15
-	state_pop_qualifications_mult = 0.1
-	country_loyalism_increases_cultural_erasure_mult = 0.15
-	country_loyalism_increases_open_prejudice_mult = 0.15
-	country_loyalism_increases_violent_hostility_mult = 0.15
-	country_loyalism_increases_second_rate_citizen_mult = 0.15
-	country_loyalism_increases_full_acceptance_mult = 0.15
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.10
+	state_assimilation_mult = 0.15
+	state_education_access_add = 0.10
+	state_pop_qualifications_mult = 0.10
+	country_loyalism_increases_cultural_erasure_mult = 0.10
+	country_loyalism_increases_open_prejudice_mult = 0.10
+	country_loyalism_increases_violent_hostility_mult = 0.10
+	country_loyalism_increases_second_rate_citizen_mult = 0.10
+	country_loyalism_increases_full_acceptance_mult = 0.10
 }
 
 focus_on_power = {
-    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-    country_prestige_mult = 0.2
-	country_diplomatic_play_maneuvers_add = 25
-	country_military_tech_research_speed_mult = 0.25
-	country_infamy_generation_mult = -0.25
-	unit_supply_consumption_mult = -0.25
-	country_military_goods_cost_mult = -0.25
-	building_group_bg_military_throughput_add = 0.25
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.10
+	country_diplomatic_play_maneuvers_add = 15
+	country_military_tech_research_speed_mult = 0.10
+	country_infamy_generation_mult = -0.10
+	unit_supply_consumption_mult = -0.10
+	country_military_goods_cost_mult = -0.10
+	building_group_bg_military_throughput_add = 0.10
 }
 
 focus_on_economy = {
-    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-    country_prestige_mult = 0.2
-	building_throughput_add = 0.1
-	country_minting_mult = 0.1
-	country_loan_interest_rate_mult = -0.25
-	state_trade_advantage_mult = 0.20
-}
-
-oppose_stance_on_nordic_pan_nationalism_mod = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	interest_group_approval_add = -5
-}
-support_stance_on_nordic_pan_nationalism_mod = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
-	interest_group_approval_add = 5
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_mult = 0.10
+	state_infrastructure_mult = 0.10
+	state_construction_mult = 0.05
+	country_minting_mult = 0.05
+	country_loan_interest_rate_mult = -0.15
+	state_trade_advantage_mult = 0.15
 }
 
 nordic_ban_of_slavery = {

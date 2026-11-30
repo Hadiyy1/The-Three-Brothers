@@ -4,11 +4,11 @@
 	character_ideology = yes
 	
 	lawgroup_citizenship = {
-		law_ethnostate = neutral
-		law_national_supremacy = strongly_approve
+		law_ethnostate = disapprove
+		law_national_supremacy = approve
 		law_racial_segregation = approve
-		law_cultural_exclusion = approve
-		law_multicultural = strongly_disapprove
+		law_cultural_exclusion = strongly_approve
+		law_multicultural = neutral
 	}
 	
 	lawgroup_migration = {
@@ -23,9 +23,8 @@
 		law_total_separation = neutral
 	}
 	country_trigger = {
-		any_primary_culture = { 
-			has_discrimination_trait = language_scandinavian
-		}
+		ttb_is_scandinavian_core_country = yes
+		NOT = { exists = c:SCA }
 	}
 	
 	interest_group_leader_trigger = {
@@ -55,7 +54,7 @@
 		value = 100
 		if = { 
 			limit = {
-				owner = {
+				owner ?= {
 					NOR = {
 						has_law = law_type:law_cultural_exclusion
 						has_law = law_type:law_freedom_of_conscience
@@ -65,9 +64,9 @@
 			}
 			add = -50
 		}
-		if = {	# Starts popping up more past once this is researched
+		if = {	# Starts popping up more once nationalism is researched
 			limit = {
-				owner = { NOT = { has_technology_researched = nationalism } }
+				owner ?= { NOT = { has_technology_researched = nationalism } }
 			}
 			add = -50
 		}
@@ -91,7 +90,7 @@
 		# More likely when SoL is high
 		if = {
 			limit = {
-				owner = {
+				owner ?= {
 					average_sol_for_primary_cultures >= 15
 				}
 			}
@@ -99,17 +98,13 @@
 		}
 		if = {
 			limit = {
-				owner = { ruler ?= { has_trait = romantic } }
+				owner ?= { ruler ?= { has_trait = romantic } }
 			}
 			add = 25
 		}
-		if = {
-			limit = { leader ?= { has_trait = romantic } }
-			add = 50
-		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Promoted Scandinavism increases leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = promote_scandinavism
@@ -118,9 +113,9 @@
 			}
 			add = 25
 		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Suppressed Scandinavism decreases leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = attack_scandinavism
@@ -129,9 +124,9 @@
 			}
 			add = -25
 		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Failed Scandinavism suppresses leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = failed_scandinavianism
@@ -142,7 +137,7 @@
 		}
 		if = {
 			limit = {
-				owner = {
+				owner ?= {
 					has_modifier = scandinavian_monetary_union_mod
 				}
 			}
@@ -150,7 +145,7 @@
 		}
 		if = {
 			limit = {
-			    owner = {
+			    owner ?= {
 				    has_journal_entry = scandinavian_pan_nationalism
 				}
 			}
@@ -175,7 +170,7 @@
 	    value = 100
 		if = { 
 			limit = {
-				owner = {
+				owner ?= {
 					NOR = {
 						has_law = law_type:law_cultural_exclusion
 						has_law = law_type:law_freedom_of_conscience
@@ -185,9 +180,9 @@
 			}
 			add = -50
 		}
-		if = {	# Starts popping up more past once this is researched
+		if = {	# Starts popping up more once nationalism is researched
 			limit = {
-				owner = { NOT = { has_technology_researched = nationalism } }
+				owner ?= { NOT = { has_technology_researched = nationalism } }
 			}
 			add = -50
 		}
@@ -215,7 +210,7 @@
 		# More likely when SoL is high
 		if = {
 			limit = {
-				owner = {
+				owner ?= {
 					average_sol_for_primary_cultures >= 15
 				}
 			}
@@ -223,7 +218,7 @@
 		}
 		if = {
 			limit = {
-				owner = { ruler ?= { has_trait = romantic } }
+				owner ?= { ruler ?= { has_trait = romantic } }
 			}
 			add = 25
 		}
@@ -231,9 +226,9 @@
 			limit = { has_trait = romantic }
 			add = 50
 		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Promoted Scandinavism increases leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = promote_scandinavism
@@ -242,9 +237,9 @@
 			}
 			add = 25
 		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Suppressed Scandinavism decreases leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = attack_scandinavism
@@ -253,9 +248,9 @@
 			}
 			add = -25
 		}
-		if = {	# If approved of will increase chance of having it for leaders
+		if = {	# Failed Scandinavism suppresses leader likelihood
 			limit = {
-				owner = {
+				owner ?= {
 					any_political_movement = {
 						is_political_movement_type = movement_scandinavia_pan_national
 						has_modifier = failed_scandinavianism
@@ -266,7 +261,7 @@
 		}
 		if = {
 			limit = {
-				owner = {
+				owner ?= {
 					has_modifier = scandinavian_monetary_union_mod
 				}
 			}
@@ -274,7 +269,7 @@
 		}
 		if = {
 			limit = {
-			    owner = {
+			    owner ?= {
 				    has_journal_entry = scandinavian_pan_nationalism
 				}
 			}

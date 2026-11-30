@@ -5,7 +5,41 @@
 	visible = { always = yes }
 	
 	ai_chance = {
-		value = 10
+		value = 2
+		if = {
+			limit = {
+				any_interest_group = {
+					is_in_government = yes
+					leader ?= { has_ideology = ideology:ideology_nordic_pan_nationalist }
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				ruler ?= {
+					OR = {
+						has_trait = romantic
+						has_ideology = ideology:ideology_reformer
+						has_ideology = ideology:ideology_liberal_leader
+					}
+				}
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					OR = {
+						has_war_with = root
+						has_diplomatic_pact = { who = root type = rivalry }
+					}
+				}
+			}
+			add = -10
+		}
 	}
 
 	possible = {
@@ -22,15 +56,19 @@
 	effect = {
 		custom_tooltip = {
 			text = sca_advance_15
-			je:scandinavian_pan_nationalism = {
+			scope:journal_entry = {
 				add_progress = { value = 15 name = scandinavism_progress_bar }
 			}
 		}
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = attack_scandinavism }
+				remove_modifier = attack_scandinavism
+			}
+			add_modifier = {
 				name = promote_scandinavism
 				years = 2.5
 				is_decaying = yes
@@ -54,7 +92,35 @@ scandinavian_pan_nationalism_supress_button = {
 	visible = { always = yes }
 	
 	ai_chance = {
-		value = 5
+		value = 0
+		if = {
+			limit = {
+				ig:ig_landowners ?= {
+					is_in_government = yes
+					is_powerful = yes
+				}
+				NOT = {
+					any_interest_group = {
+						is_in_government = yes
+						leader ?= { has_ideology = ideology:ideology_nordic_pan_nationalist }
+					}
+				}
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					ttb_is_scandinavian_core_country = yes
+					OR = {
+						has_war_with = root
+						has_diplomatic_pact = { who = root type = rivalry }
+					}
+				}
+			}
+			add = 15
+		}
 	}
 
 	possible = {
@@ -71,17 +137,22 @@ scandinavian_pan_nationalism_supress_button = {
 	effect = {
 		custom_tooltip = {
 			text = sca_retreat_15
-			je:scandinavian_pan_nationalism = {
+			scope:journal_entry = {
 				add_progress = { value = -15 name = scandinavism_progress_bar }
 			}
 		}
 		every_political_movement = {
-		    limit = {
-			    is_political_movement_type = movement_scandinavia_pan_national
+			limit = {
+				is_political_movement_type = movement_scandinavia_pan_national
 			}
-            add_modifier = {
+			if = {
+				limit = { has_modifier = promote_scandinavism }
+				remove_modifier = promote_scandinavism
+			}
+			add_modifier = {
 				name = attack_scandinavism
 				years = 2.5
+				is_decaying = yes
 			}
 		}
 		add_radicals = {

@@ -111,6 +111,7 @@
 								is_homeland = cu:swedish
 								is_homeland = cu:norwegian
 								is_homeland = cu:danish
+								is_homeland = cu:icelandic
 							}		
 						}
 					}
@@ -129,6 +130,7 @@
 								is_homeland = cu:swedish
 								is_homeland = cu:norwegian
 								is_homeland = cu:danish
+								is_homeland = cu:icelandic
 							}
 						}	
 					}
@@ -207,14 +209,6 @@
 		if = {
 			limit = { NOT = { is_country_type = unrecognized } }
 			add = 100
-		}
-		if = {
-			limit = { country_rank = rank_value:unrecognized_regional_power }
-			add = 25
-		}
-		if = {
-			limit = { country_rank = rank_value:unrecognized_major_power }
-			add = 50
 		}
 		if = {
 		    limit = { has_journal_entry = je_form_scandinavia }

@@ -73,6 +73,7 @@ scandinavia_flavor.2 = {
 		}
 		if = {
 			limit = {
+				has_variable = sca_progress_var
 				var:sca_progress_var >= 300
 			}	
 			add_modifier = {
@@ -83,6 +84,7 @@ scandinavia_flavor.2 = {
 		}
 		else_if = {
 			limit = {
+				has_variable = sca_progress_var
 				var:sca_progress_var >= 250
 			}	
 			add_modifier = {
@@ -104,7 +106,12 @@ scandinavia_flavor.2 = {
 	option = {
 		name = scandinavia_flavor.2.b
 		if = {
+			limit = { can_research = pan-nationalism }
+			add_technology_progress = { progress = 500 technology = pan-nationalism }
+		}
+		if = {
 			limit = {
+				has_variable = sca_progress_var
 				var:sca_progress_var >= 300
 			}	
 			add_modifier = {
@@ -115,6 +122,7 @@ scandinavia_flavor.2 = {
 		}
 		else_if = {
 			limit = {
+				has_variable = sca_progress_var
 				var:sca_progress_var >= 250
 			}	
 			add_modifier = {
@@ -130,6 +138,7 @@ scandinavia_flavor.2 = {
 				multiplier = 0.5
 			}
 		}
+		set_variable = pan_scandinavism_suceeds
 	}
 }
 scandinavia_flavor.3 = {
@@ -257,7 +266,7 @@ scandinavia_flavor.5 = {
 	flavor = scandinavia_flavor.5.f
 
 	event_image = {
-		video = "gfx/event_pictures/unspecific_military_parade.bk2"
+		video = "unspecific_military_parade"
 	}
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -265,6 +274,17 @@ scandinavia_flavor.5 = {
 	duration = 3
 	
 	cooldown = { days = normal_modifier_time }
+
+	immediate = {
+		if = {
+			limit = { has_modifier = military_scandinavism }
+			remove_modifier = military_scandinavism
+		}
+		if = {
+			limit = { has_modifier = societal_scandinavism }
+			remove_modifier = societal_scandinavism
+		}
+	}
 	
 	option = {
 		name = scandinavia_flavor.5.a 

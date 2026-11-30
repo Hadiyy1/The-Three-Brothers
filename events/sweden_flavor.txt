@@ -1219,7 +1219,10 @@ sweden_flavor.26 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		has_law = law_type:law_public_schools
 		NOT = {
@@ -1287,7 +1290,10 @@ sweden_flavor.27 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		country_has_primary_culture = cu:swedish
 		NOT = {
@@ -1345,7 +1351,10 @@ sweden_flavor.29 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		country_has_primary_culture = cu:swedish
 		has_law = law_type:law_laissez_faire
@@ -1401,7 +1410,10 @@ sweden_flavor.30 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		country_has_primary_culture = cu:swedish
 		has_technology_researched = central_archives
@@ -1497,7 +1509,10 @@ sweden_flavor.31 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		has_law = law_type:law_right_to_associate
 		NOT = {
@@ -1556,7 +1571,10 @@ sweden_flavor.34 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		has_law = law_type:law_worker_protections
 		OR = {
@@ -1620,7 +1638,10 @@ sweden_flavor.35 = {
 	trigger = {
 		OR = {
 			c:SWE ?= this
-			c:SCA ?= this
+			AND = {
+				c:SCA ?= this
+				was_formed_from = SWE
+			}
 		}
 		has_law = law_type:law_compulsory_primary_school
 		has_law = law_type:law_public_schools

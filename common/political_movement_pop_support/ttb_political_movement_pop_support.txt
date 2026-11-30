@@ -1,5 +1,5 @@
 ﻿# root = political_movement
 
-movement_support_scandanavian = {
+movement_support_scandinavian = {
 	name = language_scandinavian
 }

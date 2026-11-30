@@ -11,7 +11,10 @@ on_monthly_pulse_country = {
 
 sweden_monthly_pulse = {
 	trigger = {
-		country_has_primary_culture = cu:swedish
+		OR = {
+			c:SWE ?= this
+			c:SCA ?= this
+		}
 	}
 	effect = {
 		ttb_ensure_bernadotte_line = yes

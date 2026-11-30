@@ -75,10 +75,9 @@ scandinavian_pan_nationalism = {
 	}
 	
 	is_shown_when_inactive = {
-		any_primary_culture = {
-			has_discrimination_trait = language_scandinavian
-		}
+		ttb_is_scandinavian_core_country = yes
 		NOT = { has_variable = scandinavism_starts }
+		NOT = { exists = c:SCA }
 	}
 	
 	possible = {
@@ -88,11 +87,9 @@ scandinavian_pan_nationalism = {
 		}
 		has_technology_researched = nationalism
 		OR = {
-			is_subject = no	
-			top_overlord = {
-				any_primary_culture = {
-					has_discrimination_trait = language_scandinavian
-				}
+			is_subject = no
+			top_overlord ?= {
+				ttb_is_scandinavian_core_country = yes
 			}
 		}
 	}
@@ -110,14 +107,10 @@ scandinavian_pan_nationalism = {
 						"scripted_bar_progress(scandinavism_progress_bar)" >= 350
 					}
 				}
-				AND = {
-					exists = c:SCA
-					custom_tooltip = {
-						text = has_formed_sca
-						this = c:SCA
-					}
+				custom_tooltip = {
+					text = has_formed_sca
+					c:SCA ?= this
 				}
-
 			}
 		}
 		effect = {
@@ -135,11 +128,12 @@ scandinavian_pan_nationalism = {
 		flags = { timeout }
 		effect = {
 			set_variable = { name = sca_progress_var value = "scope:journal_entry.scripted_bar_progress(scandinavism_progress_bar)" days = 120 }
-			set_variable = scandinavian_pan_nationalism_fails
 
 			if = {
 				limit = {
-					var:sca_progress_var >= 200
+					scope:journal_entry = {
+						"scripted_bar_progress(scandinavism_progress_bar)" >= 200
+					}
 				}
 				custom_tooltip = {
 					text = succesful_sca_movement
@@ -147,13 +141,17 @@ scandinavian_pan_nationalism = {
 				}
 				if = {
 					limit = {
-						var:sca_progress_var >= 300
+						scope:journal_entry = {
+							"scripted_bar_progress(scandinavism_progress_bar)" >= 300
+						}
 					}
 					custom_tooltip = sca_effects_most
 				}
 				else_if = {
 					limit = {
-						var:sca_progress_var >= 250
+						scope:journal_entry = {
+							"scripted_bar_progress(scandinavism_progress_bar)" >= 250
+						}
 					}
 					custom_tooltip = sca_effects_avg
 				}
@@ -162,6 +160,7 @@ scandinavian_pan_nationalism = {
 				}
 			}
 			else = {
+				set_variable = scandinavian_pan_nationalism_fails
 				custom_tooltip = {
 					text = failure_pan_scan_tt
 					trigger_event = { id = scandinavia_flavor.4 popup = yes }
@@ -178,14 +177,14 @@ je_form_scandinavia = {
 	activation_description = { custom_tooltip = ttb_je_activation_je_form_scandinavia }
 	
 	is_shown_when_inactive = {
-		any_primary_culture = {
-			has_discrimination_trait = language_scandinavian
-		}
+		ttb_is_scandinavian_core_country = yes
+		NOT = { exists = c:SCA }
 	}
 	
 	possible = {
-	    custom_tooltip = {
-		    text = pan_scandinavism_suceeds_tt
+		is_subject = no
+		custom_tooltip = {
+			text = pan_scandinavism_suceeds_tt
 			has_variable = pan_scandinavism_suceeds
 		}
 	}
@@ -196,10 +195,9 @@ je_form_scandinavia = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-		    exists = c:SCA
 			custom_tooltip = {
-			    text = has_formed_sca
-			    this = c:SCA
+				text = has_formed_sca
+				c:SCA ?= this
 			}
 		}
 		effect = {
@@ -218,20 +216,16 @@ scandinavia_monetary_union = {
 	activation_description = { custom_tooltip = ttb_je_activation_scandinavia_monetary_union }
 	
 	is_shown_when_inactive = {
-		any_primary_culture = {
-			has_discrimination_trait = language_scandinavian
-		}
+		ttb_is_scandinavian_core_country = yes
 		NOT = { has_global_variable = scandinvia_monetary_union_var }
 	}
 	
 	possible = {
 		has_technology_researched = pan-nationalism
 		OR = {
-			is_subject = no	
-			top_overlord = {
-				any_primary_culture = {
-					has_discrimination_trait = language_scandinavian
-				}
+			is_subject = no
+			top_overlord ?= {
+				ttb_is_scandinavian_core_country = yes
 			}
 		}
 	}
@@ -271,9 +265,7 @@ scandinavia_monetary_union = {
 			}
 			every_country = {
 				limit = {
-					any_primary_culture = {
-				        has_discrimination_trait = language_scandinavian
-			        }
+					ttb_is_scandinavian_core_country = yes
 					# is_target_in_global_variable_list = { name = scandinavian_countries_list target = THIS }
 					# OR = {
 					# 	is_subject = no
@@ -324,13 +316,18 @@ scandinavia_kalmar_constitution = {
 	scripted_progress_bar = kalmar_constitution_progress_bar
 
 	is_shown_when_inactive = {
-		exists = c:SCA
-		c:SCA = this
+		c:SCA ?= this
 	}
 
 	possible = {
-		exists = c:SCA
-		c:SCA = this
+		c:SCA ?= this
+	}
+
+	immediate = {
+		if = {
+			limit = { has_modifier = ttb_karlstad_equal_union }
+			remove_modifier = ttb_karlstad_equal_union
+		}
 	}
 
 	on_monthly_pulse = {

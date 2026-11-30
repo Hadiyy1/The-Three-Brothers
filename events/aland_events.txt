@@ -24,12 +24,20 @@ aland_question.1 = {
 
 	immediate = {
 		set_variable = aland_voices_rise
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
 		name = aland_question.1.b
 		default_option = yes
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			trigger_event = { id = aland_question.2 popup = yes days = 30 }
 		}
 		custom_tooltip = {
@@ -44,7 +52,7 @@ aland_question.1 = {
 	}
 	option = {
 		name = aland_question.1.a
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			trigger_event = { id = aland_question.2 popup = yes days = 30 }
 		}
 	}
@@ -81,18 +89,18 @@ aland_question.2 = {
 		add_loyalists = {
 			value = 0.03
 		}
-		c:FIN = {
+		c:FIN ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = -20
 			}
 		}
 	}
 	option = {
 		name = aland_question.2.b
-		c:FIN = {
+		c:FIN ?= {
 			change_relations = {
-				country = c:SWE
+				country = root
 				value = 20
 			}
 		}
@@ -301,14 +309,22 @@ aland_question.6 = {
 
 	immediate = {
 		set_variable = impasse_in_aland_negotiations
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
 		name = aland_question.6.a
 		default_option = yes
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			change_relations = {
-				country = c:FIN
+				country = root
 				value = 10
 			}
 		}
@@ -324,9 +340,9 @@ aland_question.6 = {
 			}
 		}
 		}
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			change_relations = {
-				country = c:FIN
+				country = root
 				value = -10
 			}
 		}
@@ -361,14 +377,22 @@ aland_question.7 = {
 				save_scope_as = aland_scope
 			}
 		}
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
 		name = aland_question.7.a
 		default_option = yes
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			change_relations = {
-				country = c:FIN
+				country = root
 				value = -50
 			}
 			trigger_event = { id = aland_question.9 popup = yes }
@@ -381,7 +405,7 @@ aland_question.7 = {
 			name = finland_aland_autonomy
 			years = 5
 		}
-		c:SWE = {
+		scope:ttb_aland_nordic_crown ?= {
 			trigger_event = { id = aland_question.10 popup = yes }
 		}
 	}
@@ -389,13 +413,16 @@ aland_question.7 = {
 		name = aland_question.7.c
 		trigger = { ttb_can_cede_aland_to_sweden = yes }
 		if = {
-			limit = { ttb_can_cede_aland_to_sweden = yes }
-			scope:aland_scope = {
-				set_state_owner = c:SWE
+			limit = {
+				ttb_can_cede_aland_to_sweden = yes
+				exists = scope:ttb_aland_nordic_crown
 			}
-			c:SWE = {
+			scope:aland_scope = {
+				set_state_owner = scope:ttb_aland_nordic_crown
+			}
+			scope:ttb_aland_nordic_crown = {
 				change_relations = {
-					country = c:FIN
+					country = root
 					value = 50
 				}
 				trigger_event = { id = aland_question.11 popup = yes }
