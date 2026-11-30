@@ -13,6 +13,10 @@ sweden_monthly_pulse = {
 	trigger = {
 		country_has_primary_culture = cu:swedish
 	}
+	effect = {
+		ttb_ensure_bernadotte_line = yes
+		ttb_crown_strip_monarchy_modifiers = yes
+	}
 	events = {
 		sweden_flavor.19
         sweden_flavor.20

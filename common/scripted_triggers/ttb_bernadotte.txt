@@ -1,0 +1,103 @@
+﻿# Country-scope triggers for the House of Bernadotte journal entry (swedish_nordic_monarchy).
+
+ttb_has_bernadotte_je = {
+	has_journal_entry = swedish_nordic_monarchy
+}
+
+ttb_crown_zone_sovereign = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" >= 750
+	}
+}
+
+ttb_crown_zone_balanced = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" > 250
+		"scripted_bar_progress(crowns_control_progress_bar)" < 750
+	}
+}
+
+ttb_crown_zone_parliament = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" <= 250
+	}
+}
+
+ttb_crown_can_settle_sovereign = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" >= 750
+		"scripted_bar_progress(ttb_constitutional_tension_bar)" < 50
+	}
+}
+
+ttb_crown_can_settle_peoples_king = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" > 250
+		"scripted_bar_progress(crowns_control_progress_bar)" < 750
+		"scripted_bar_progress(ttb_constitutional_tension_bar)" < 40
+	}
+	country_has_voting_franchise = yes
+}
+
+ttb_crown_can_settle_parliament = {
+	je:swedish_nordic_monarchy ?= {
+		"scripted_bar_progress(crowns_control_progress_bar)" <= 250
+		"scripted_bar_progress(ttb_constitutional_tension_bar)" < 50
+	}
+}
+
+ttb_crown_can_convene_settlement = {
+	custom_tooltip = {
+		text = ttb_settlement_era_req_tt
+		OR = {
+			game_date >= 1885.1.1
+			has_technology_researched = political_agitation
+		}
+	}
+	OR = {
+		custom_tooltip = {
+			text = ttb_can_settle_sovereign_tt
+			ttb_crown_can_settle_sovereign = yes
+		}
+		custom_tooltip = {
+			text = ttb_can_settle_peoples_king_tt
+			ttb_crown_can_settle_peoples_king = yes
+		}
+		custom_tooltip = {
+			text = ttb_can_settle_parliament_tt
+			ttb_crown_can_settle_parliament = yes
+		}
+	}
+}
+
+ttb_enacting_monarchy_abolition = {
+	country_has_monarchy_law = yes
+	OR = {
+		is_enacting_law = law_type:law_presidential_republic
+		is_enacting_law = law_type:law_parliamentary_republic
+		is_enacting_law = law_type:law_council_republic
+		is_enacting_law = law_type:law_theocracy
+		is_enacting_law = law_type:law_corporate_state
+	}
+}
+
+ttb_can_trigger_royal_coup_plot = {
+	country_has_monarchy_law = yes
+	has_gov_regency = no
+	ig:ig_armed_forces ?= {
+		ig_counts_as_marginal = no
+	}
+}
+
+# The Riksdag of the Estates is an amendment on Oligarchy (ttb_amendment_riksdag_of_the_estates).
+ttb_has_estates_riksdag = {
+	active_law:lawgroup_distribution_of_power ?= {
+		has_amendment = amendment_type:ttb_amendment_riksdag_of_the_estates
+	}
+}
+
+ttb_has_kungsed = {
+	active_law:lawgroup_governance_principles ?= {
+		has_amendment = amendment_type:ttb_amendment_kungsed
+	}
+}

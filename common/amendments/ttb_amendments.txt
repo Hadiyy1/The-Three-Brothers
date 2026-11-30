@@ -1,0 +1,80 @@
+﻿# The Riksdag of the Estates: Sweden's four-chamber Riksdag (Nobility, Clergy, Burghers, Peasants),
+# modelled like vanilla's Chamber of Procurators as a chartered chamber attached to Oligarchy.
+# Grants clout to the Clergy, Burgher, and Peasant Estates alongside the noble/officer oligarchy.
+# The amendment drops automatically if the distribution of power law changes.
+ttb_amendment_riksdag_of_the_estates = {
+
+	parent = law_oligarchy
+
+	allowed_laws = {
+		law_oligarchy
+	}
+
+	modifier = {
+		country_clergymen_pol_str_mult = 0.25
+		country_shopkeepers_pol_str_mult = 0.25
+		country_farmers_pol_str_mult = 0.25
+		country_authority_add = -25
+	}
+
+	possible = {
+		country_has_primary_culture = cu:swedish
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_devout
+		}
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# The Kungsed: the officer corps' personal oath to the King above Riksdag and constitution.
+# Only ever added by a successful royal coup (sweden_crown.28.a); never sponsored in negotiations.
+# Removed if the Crown sends the army back to the barracks (sweden_crown.29.b), and lost with the monarchy itself.
+ttb_amendment_kungsed = {
+
+	parent = law_autocracy
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+
+	modifier = {
+		country_officers_pol_str_mult = 0.20
+		country_legitimacy_headofstate_add = 5
+		country_authority_add = 50
+		interest_group_ig_armed_forces_approval_add = 2
+		interest_group_ig_intelligentsia_approval_add = -2
+		state_radicals_from_political_movements_mult = 0.05
+	}
+
+	possible = {
+		country_has_primary_culture = cu:swedish
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		country_has_voting_franchise = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 1.0
+}
