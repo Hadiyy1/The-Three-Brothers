@@ -67,6 +67,7 @@ ttb_crown_cleanup = {
 	ttb_crown_clear_prerogative = yes
 	ttb_crown_clear_deference = yes
 	if = { limit = { has_variable = ttb_crown_redline_cooldown } remove_variable = ttb_crown_redline_cooldown }
+	if = { limit = { has_variable = ttb_crown_flavor_cooldown } remove_variable = ttb_crown_flavor_cooldown }
 	if = { limit = { has_variable = ttb_bernadotte_sovereign_settled } remove_variable = ttb_bernadotte_sovereign_settled }
 	if = { limit = { has_variable = ttb_bernadotte_peoples_king_settled } remove_variable = ttb_bernadotte_peoples_king_settled }
 	if = { limit = { has_variable = ttb_bernadotte_parliament_settled } remove_variable = ttb_bernadotte_parliament_settled }

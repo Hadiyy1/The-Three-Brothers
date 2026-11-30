@@ -5,13 +5,20 @@
 
 	visible = { always = yes }
 
-	cooldown = { days = normal_modifier_time }
+	cooldown = { days = 365 }
 
 	possible = {
 		country_has_monarchy_law = yes
+		has_gov_regency = no
 		is_at_war = no
 		in_default = no
 		bureaucracy >= 0
+		custom_tooltip = {
+			text = ttb_eriksgata_once_per_monarch_tt
+			ruler ?= {
+				NOT = { has_variable = ttb_ruler_eriksgata_done }
+			}
+		}
 	}
 
 	ai_chance = {
@@ -23,6 +30,9 @@
 	}
 
 	effect = {
+		ruler ?= {
+			set_variable = ttb_ruler_eriksgata_done
+		}
 		add_modifier = {
 			name = ttb_eriksgata_progress
 			years = 1

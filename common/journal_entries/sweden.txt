@@ -34,7 +34,11 @@ swedish_the_rise_of_lantmanna_partiet = {
 	}
 	
 	current_value = {
-		value = var:lantmanna_partiet_organisation_var
+		value = 0
+		if = {
+			limit = { has_variable = lantmanna_partiet_organisation_var }
+			add = var:lantmanna_partiet_organisation_var
+		}
 	}
 	
 	goal_add_value = {
@@ -1030,7 +1034,7 @@ swedish_nordic_monarchy = {
 
 	on_yearly_pulse = {
 		random_events = {
-			chance_to_happen = 65
+			chance_to_happen = 35
 
 			1 = sweden_crown.1
 			1 = sweden_crown.3

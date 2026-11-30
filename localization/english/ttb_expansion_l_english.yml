@@ -165,6 +165,7 @@
  ttb_tension_calm_populace: "Domestic Tranquility"
  ttb_bernadotte_eriksgata_button: "Proclaim an Eriksgata"
  ttb_bernadotte_eriksgata_button_desc: "Revive the ancient royal progress across the provinces. Let the people see the House of Bernadotte in the flesh—though in troubled times, a royal carriage also makes a tempting target."
+ ttb_eriksgata_once_per_monarch_tt: "The current monarch has not yet completed their Eriksgata"
  ttb_bernadotte_dictamen_button: "Invoke Dictamen ad Protocollum"
  ttb_bernadotte_dictamen_button_desc: "Assert the King's personal prerogative in the Council of State, driving royal policy forward while daring the liberal press and Riksdag to defy the throne."
  ttb_bernadotte_defer_council_button: "Defer to the Council of State"
