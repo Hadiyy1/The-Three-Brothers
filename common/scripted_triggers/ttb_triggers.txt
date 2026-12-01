@@ -32,3 +32,37 @@ ttb_is_scandinavian_core_country = {
 		c:FIN ?= this
 	}
 }
+
+ttb_is_mainland_finnish_state = {
+	OR = {
+		state_region = s:STATE_UUSIMAA
+		state_region = s:STATE_OSTROBOTHNIA
+		state_region = s:STATE_OULU
+		state_region = s:STATE_KUOPIO
+		state_region = s:STATE_WEST_KARELIA
+	}
+}
+
+ttb_owns_mainland_finland = {
+	calc_true_if = {
+		amount >= 3
+		owns_entire_state_region = STATE_UUSIMAA
+		owns_entire_state_region = STATE_OSTROBOTHNIA
+		owns_entire_state_region = STATE_OULU
+		owns_entire_state_region = STATE_KUOPIO
+		owns_entire_state_region = STATE_WEST_KARELIA
+	}
+}
+
+ttb_controls_finland_mainland = {
+	OR = {
+		ttb_owns_mainland_finland = yes
+		AND = {
+			exists = c:FIN
+			c:FIN ?= {
+				is_subject_of = root
+			}
+		}
+	}
+}
+

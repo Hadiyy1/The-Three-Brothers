@@ -36,3 +36,63 @@ sweden_monthly_pulse = {
         sweden_flavor.36
 	}
 }
+
+on_country_formed = {
+	on_actions = {
+		ttb_on_country_formed
+	}
+}
+
+ttb_on_country_formed = {
+	trigger = {
+		c:SCA ?= this
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = ttb_osterland_bilingual_settled
+					AND = {
+						has_global_variable = ttb_osterland_bilingual_settled_global
+						ttb_controls_finland_mainland = yes
+					}
+				}
+			}
+			set_variable = ttb_osterland_bilingual_settled
+			set_variable = ttb_finland_integration_settled
+			if = {
+				limit = { NOT = { country_has_primary_culture = cu:finnish } }
+				add_primary_culture = cu:finnish
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = ttb_osterland_grand_duchy_settled
+					AND = {
+						has_global_variable = ttb_osterland_grand_duchy_settled_global
+						ttb_controls_finland_mainland = yes
+					}
+				}
+			}
+			set_variable = ttb_osterland_grand_duchy_settled
+			set_variable = ttb_finland_integration_settled
+			if = {
+				limit = {
+					NOT = { exists = c:FIN }
+					ttb_owns_mainland_finland = yes
+				}
+				ttb_osterland_establish_grand_duchy = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = ttb_finland_integration_settled }
+				has_global_variable = ttb_finland_integration_settled_global
+				ttb_controls_finland_mainland = yes
+			}
+			set_variable = ttb_finland_integration_settled
+		}
+	}
+}
+

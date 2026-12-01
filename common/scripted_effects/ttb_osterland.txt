@@ -1,0 +1,287 @@
+﻿ttb_osterland_cleanup = {
+	if = {
+		limit = { has_modifier = ttb_osterland_language_commission }
+		remove_modifier = ttb_osterland_language_commission
+	}
+	if = {
+		limit = { has_modifier = ttb_osterland_commission_expenses }
+		remove_modifier = ttb_osterland_commission_expenses
+	}
+	if = {
+		limit = { has_modifier = ttb_osterland_governor_general }
+		remove_modifier = ttb_osterland_governor_general
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_kalevala_fired }
+		remove_variable = ttb_osterland_kalevala_fired
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_courts_fired }
+		remove_variable = ttb_osterland_courts_fired
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_coastal_fired }
+		remove_variable = ttb_osterland_coastal_fired
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_saima_fired }
+		remove_variable = ttb_osterland_saima_fired
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_crisis_cooldown }
+		remove_variable = ttb_osterland_crisis_cooldown
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_stance_cooldown }
+		remove_variable = ttb_osterland_stance_cooldown
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_initial_policy_bonus }
+		remove_variable = ttb_osterland_initial_policy_bonus
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_bilingual_rescript }
+		remove_variable = ttb_osterland_bilingual_rescript
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_swedification_decree }
+		remove_variable = ttb_osterland_swedification_decree
+	}
+	if = {
+		limit = { has_variable = ttb_osterland_agitation_manageable }
+		remove_variable = ttb_osterland_agitation_manageable
+	}
+}
+
+ttb_osterland_establish_grand_duchy = {
+	if = {
+		limit = {
+			exists = c:FIN
+			c:FIN ?= {
+				is_subject_of = root
+			}
+		}
+		s:STATE_ALAND = {
+			every_scope_state = {
+				limit = {
+					owner = c:FIN
+					is_capital = no
+				}
+				set_state_owner = root
+				set_state_type = incorporated
+			}
+		}
+		every_scope_state = {
+			limit = {
+				ttb_is_mainland_finnish_state = yes
+				is_capital = no
+			}
+			set_state_owner = c:FIN
+			set_state_type = incorporated
+		}
+		if = {
+			limit = {
+				country_has_monarchy_law = yes
+				NOT = { has_law = law_type:law_bakufu }
+			}
+			c:FIN = {
+				if = {
+					limit = {
+						NOT = { country_has_monarchy_law = yes }
+					}
+					activate_law = law_type:law_monarchy
+				}
+				if = {
+					limit = {
+						NOT = { is_subject_type = subject_type_personal_union }
+						root = {
+							can_have_as_subject = {
+								who = c:FIN
+								type = subject_type_personal_union
+							}
+						}
+					}
+					change_subject_type = subject_type_personal_union
+				}
+			}
+		}
+		else = {
+			c:FIN = {
+				if = {
+					limit = {
+						is_subject_type = subject_type_puppet
+						root = {
+							can_have_as_subject = {
+								who = c:FIN
+								type = subject_type_protectorate
+							}
+						}
+					}
+					change_subject_type = subject_type_protectorate
+				}
+			}
+		}
+		c:FIN = {
+			if = {
+				limit = { has_modifier = finland_our_language_outside_courts }
+				remove_modifier = finland_our_language_outside_courts
+			}
+			add_modifier = {
+				name = ttb_finnish_grand_duchy_charter
+				years = 20
+			}
+			add_liberty_desire = -25
+			change_relations = {
+				country = root
+				value = 40
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = c:FIN }
+			OR = {
+				AND = {
+					country_has_monarchy_law = yes
+					NOT = { has_law = law_type:law_bakufu }
+				}
+				country_rank >= rank_value:major_power
+			}
+			any_scope_state = {
+				ttb_is_mainland_finnish_state = yes
+				is_capital = no
+			}
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					state_region = s:STATE_UUSIMAA
+					is_capital = no
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_UUSIMAA
+					is_capital = no
+				}
+				save_scope_as = ttb_finland_capital_state
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					ttb_is_mainland_finnish_state = yes
+					is_capital = no
+				}
+				save_scope_as = ttb_finland_capital_state
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ttb_finland_capital_state
+			}
+			create_country = {
+				tag = FIN
+				origin = root
+				state = scope:ttb_finland_capital_state
+				on_created = {
+					if = {
+						limit = {
+							root = {
+								country_has_monarchy_law = yes
+								NOT = { has_law = law_type:law_bakufu }
+							}
+						}
+						activate_law = law_type:law_monarchy
+					}
+					if = {
+						limit = { has_modifier = finland_our_language_outside_courts }
+						remove_modifier = finland_our_language_outside_courts
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_has_monarchy_law = yes
+					NOT = { has_law = law_type:law_bakufu }
+				}
+				if = {
+					limit = {
+						exists = c:FIN
+					}
+					create_diplomatic_pact = {
+						country = c:FIN
+						type = personal_union
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						exists = c:FIN
+						can_have_as_subject = {
+							who = c:FIN
+							type = subject_type_protectorate
+						}
+					}
+					create_diplomatic_pact = {
+						country = c:FIN
+						type = protectorate
+					}
+				}
+				else_if = {
+					limit = {
+						exists = c:FIN
+						can_have_as_subject = {
+							who = c:FIN
+							type = subject_type_puppet
+						}
+					}
+					create_diplomatic_pact = {
+						country = c:FIN
+						type = puppet
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = c:FIN
+					c:FIN ?= { is_subject_of = root }
+				}
+				every_scope_state = {
+					limit = {
+						ttb_is_mainland_finnish_state = yes
+						is_capital = no
+					}
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+				c:FIN = {
+					add_modifier = {
+						name = ttb_finnish_grand_duchy_charter
+						years = 20
+					}
+					add_liberty_desire = -25
+					change_relations = {
+						country = root
+						value = 40
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { exists = c:FIN }
+					annex_with_incorporation = c:FIN
+				}
+				if = {
+					limit = { has_variable = ttb_osterland_grand_duchy_settled }
+					remove_variable = ttb_osterland_grand_duchy_settled
+				}
+				if = {
+					limit = { has_global_variable = ttb_osterland_grand_duchy_settled_global }
+					remove_global_variable = ttb_osterland_grand_duchy_settled_global
+				}
+			}
+		}
+	}
+}

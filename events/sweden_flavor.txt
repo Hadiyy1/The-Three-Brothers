@@ -454,7 +454,8 @@ sweden_flavor.10 = {
 			years = 10
 		}
 		add_loyalists = {
-			value = 0.2
+			culture = cu:swedish
+			value = 0.15
 		}
 	}
 }

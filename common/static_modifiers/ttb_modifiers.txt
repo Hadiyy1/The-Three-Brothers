@@ -1042,7 +1042,7 @@ ttb_finnish_bilingual_admin_expenses = {
 
 ttb_fourth_crown_elite_friction = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	interest_group_approval_add = -2
+	interest_group_approval_add = -3
 }
 
 ttb_eastern_governorate = {
@@ -1055,5 +1055,130 @@ ttb_eastern_governorate = {
 
 ttb_eastern_governorate_backlash = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+# Österland / Fennoman Nationalism
+ttb_osterland_language_commission = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_add = -35
+	state_education_access_add = 0.02
+}
+
+ttb_osterland_commission_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_osterland_governor_general = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_authority_add = -50
+	state_turmoil_effects_mult = -0.15
+	country_secession_progress_mult = -0.15
+}
+
+ttb_osterland_swecoman_resentment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_osterland_swecoman_applause = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_osterland_crackdown_condemned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_osterland_press_tolerated = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_osterland_royal_restoration = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 25
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ttb_osterland_finnish_chairs_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_osterland_kalevala_patronage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_education_access_add = 0.03
+	country_society_tech_spread_mult = 0.05
+}
+
+ttb_osterland_swedish_academy_preserved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 15
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ttb_osterland_bilingual_courts_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_add = -50
+}
+
+ttb_osterland_court_translation_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_osterland_chancellery_decree = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = 25
+	state_assimilation_mult = 0.05
+}
+
+ttb_osterland_municipal_charter_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_osterland_saima_censored = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_add = 20
+	state_radicals_from_political_movements_mult = 0.10
+}
+
+ttb_osterland_martial_order = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_radicals_from_political_movements_mult = 0.15
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+ttb_osterland_emergency_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -25
+	country_bureaucracy_add = -50
+}
+
+ttb_fennoman_passive_resistance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.15
+	state_turmoil_effects_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+ttb_finnish_grand_duchy_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_liberty_desire_add = -0.15
+	country_bureaucracy_mult = 0.05
+}
+
+ttb_osterland_grand_duchy_suzerain = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+ttb_osterland_grand_duchy_skepticism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	interest_group_approval_add = -2
 }

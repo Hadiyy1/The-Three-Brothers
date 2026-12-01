@@ -797,3 +797,312 @@ ttb_aland_negotiations_progress_bar = {
 	min_value = 0
 	max_value = 36
 }
+
+ttb_osterland_agitation_bar = {
+	name = "ttb_osterland_agitation_bar"
+	desc = "ttb_osterland_agitation_bar_desc"
+
+	default_bad = yes
+	is_inverted = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_law_or_variant = law_type:law_ethnostate
+			}
+			add = {
+				desc = "ttb_osterland_ethnostate_tt"
+				value = 2.5
+			}
+			else = {
+				limit = {
+					OR = {
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = {
+					desc = "ttb_osterland_national_supremacy_tt"
+					value = 1.0
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_law_or_variant = law_type:law_multicultural
+			}
+			subtract = {
+				desc = "ttb_osterland_multicultural_tt"
+				value = 2.0
+			}
+			else = {
+				limit = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+				}
+				subtract = {
+					desc = "ttb_osterland_cultural_exclusion_tt"
+					value = 1.5
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_law_or_variant = law_type:law_racial_segregation
+			}
+			subtract = {
+				desc = "ttb_osterland_racial_segregation_tt"
+				value = 0.5
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				any_political_movement = {
+					is_political_movement_type = movement_cultural_minority
+					culture ?= cu:finnish
+				}
+			}
+			add = {
+				desc = "ttb_osterland_finnish_movement_tt"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					AND = {
+						ttb_owns_mainland_finland = yes
+						radical_fraction = {
+							value >= 0.25
+							culture = cu:finnish
+						}
+					}
+					AND = {
+						exists = c:FIN
+						c:FIN ?= {
+							is_subject_of = root
+							liberty_desire >= 50
+						}
+					}
+				}
+			}
+			add = {
+				desc = "ttb_osterland_high_finnish_unrest_tt"
+				value = 1.0
+			}
+			else = {
+				limit = {
+					OR = {
+						AND = {
+							ttb_owns_mainland_finland = yes
+							NOT = {
+								radical_fraction = {
+									value >= 0.10
+									culture = cu:finnish
+								}
+							}
+						}
+						AND = {
+							exists = c:FIN
+							c:FIN ?= {
+								is_subject_of = root
+								liberty_desire < 25
+							}
+						}
+					}
+				}
+				subtract = {
+					desc = "ttb_osterland_calm_finland_tt"
+					value = 0.5
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					ttb_is_mainland_finnish_state = yes
+					is_incorporated = no
+				}
+			}
+			add = {
+				desc = "ttb_osterland_unincorporated_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_modifier = ttb_osterland_language_commission
+			}
+			subtract = {
+				desc = "ttb_osterland_commission_active_tt"
+				value = 1.25
+			}
+			else = {
+				limit = {
+					has_modifier = ttb_osterland_governor_general
+				}
+				add = {
+					desc = "ttb_osterland_governor_active_tt"
+					value = 0.5
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_variable = ttb_osterland_bilingual_rescript
+			}
+			subtract = {
+				desc = "ttb_osterland_rescript_active_tt"
+				value = 0.75
+			}
+			else = {
+				limit = {
+					has_variable = ttb_osterland_swedification_decree
+				}
+				add = {
+					desc = "ttb_osterland_decree_active_tt"
+					value = 0.75
+				}
+			}
+		}
+	}
+
+	start_value = 25
+	min_value = 0
+	max_value = 100
+}
+
+ttb_osterland_settlement_bar = {
+	name = "ttb_osterland_settlement_bar"
+	desc = "ttb_osterland_settlement_bar_desc"
+
+	default = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				is_at_war = no
+			}
+			add = {
+				desc = "ttb_osterland_at_peace_tt"
+				value = 1.0
+			}
+			else = {
+				subtract = {
+					desc = "ttb_osterland_at_war_tt"
+					value = 0.5
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				je:je_ttb_osterland ?= {
+					"scripted_bar_progress(ttb_osterland_agitation_bar)" < 40
+				}
+			}
+			add = {
+				desc = "ttb_osterland_low_agitation_tt"
+				value = 1.0
+			}
+			else = {
+				limit = {
+					je:je_ttb_osterland ?= {
+						"scripted_bar_progress(ttb_osterland_agitation_bar)" < 70
+					}
+				}
+				add = {
+					desc = "ttb_osterland_moderate_agitation_tt"
+					value = 0.5
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					AND = {
+						ttb_owns_mainland_finland = yes
+						NOT = {
+							any_scope_state = {
+								ttb_is_mainland_finnish_state = yes
+								is_incorporated = no
+							}
+						}
+					}
+					AND = {
+						exists = c:FIN
+						c:FIN ?= {
+							is_subject_of = root
+							liberty_desire < 50
+						}
+					}
+				}
+			}
+			add = {
+				desc = "ttb_osterland_stable_admin_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_modifier = ttb_osterland_language_commission
+					has_modifier = ttb_osterland_governor_general
+				}
+			}
+			add = {
+				desc = "ttb_osterland_active_policy_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				NOR = {
+					any_civil_war = {
+						always = yes
+					}
+					AND = {
+						ttb_owns_mainland_finland = yes
+						radical_fraction = {
+							value >= 0.25
+							culture = cu:finnish
+						}
+					}
+					AND = {
+						exists = c:FIN
+						c:FIN ?= {
+							is_subject_of = root
+							OR = {
+								any_civil_war = { always = yes }
+								liberty_desire >= 75
+							}
+						}
+					}
+				}
+			}
+			add = {
+				desc = "ttb_osterland_orderly_realm_tt"
+				value = 0.5
+			}
+			else = {
+				subtract = {
+					desc = "ttb_osterland_disordered_realm_tt"
+					value = 0.5
+				}
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

@@ -1,0 +1,1249 @@
+﻿namespace = ttb_osterland
+
+# Opening: The Return to Österland
+ttb_osterland.1 = {
+	type = country_event
+
+	title = ttb_osterland.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.1.d_sca
+				trigger = { c:SCA ?= this }
+			}
+			triggered_desc = {
+				desc = ttb_osterland.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = ttb_osterland.1.f
+
+	event_image = {
+		texture = "gfx/event_pictures/ttb_finland_map.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.1.a
+		default_option = yes
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_ethnostate }
+				add = -50
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -5 name = ttb_osterland_agitation_bar }
+			add_progress = { value = 5 name = ttb_osterland_settlement_bar }
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_liberty_desire = -5
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.1.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 40
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 10 name = ttb_osterland_agitation_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_royal_restoration
+			years = 5
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.05
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.05
+				}
+				add_liberty_desire = 10
+			}
+		}
+	}
+}
+
+# Milestone 1 (Settlement 25): The Kalevala and the Academy of Helsingfors
+ttb_osterland.2 = {
+	type = country_event
+
+	title = ttb_osterland.2.t
+	desc = ttb_osterland.2.d
+	flavor = ttb_osterland.2.f
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.2.a
+		default_option = yes
+		ai_chance = {
+			base = 70
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_ethnostate }
+				add = -60
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -12 name = ttb_osterland_agitation_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_finnish_chairs_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 16000
+				min = 250
+				max = 2500
+			}
+		}
+		add_modifier = {
+			name = ttb_osterland_kalevala_patronage
+			years = 10
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_loyalists = {
+				culture = cu:finnish
+				pop_type = academics
+				value = 0.05
+			}
+			add_loyalists = {
+				culture = cu:finnish
+				pop_type = clergymen
+				value = 0.05
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_loyalists = {
+					culture = cu:finnish
+					pop_type = academics
+					value = 0.05
+				}
+				add_loyalists = {
+					culture = cu:finnish
+					pop_type = clergymen
+					value = 0.05
+				}
+				add_liberty_desire = -8
+			}
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.05
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.2.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 40
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 15 name = ttb_osterland_agitation_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_swedish_academy_preserved
+			years = 5
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				pop_type = academics
+				value = 0.10
+			}
+			add_radicals = {
+				culture = cu:finnish
+				pop_type = clergymen
+				value = 0.10
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					pop_type = academics
+					value = 0.10
+				}
+				add_radicals = {
+					culture = cu:finnish
+					pop_type = clergymen
+					value = 0.10
+				}
+				add_liberty_desire = 10
+			}
+		}
+		add_loyalists = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.05
+		}
+	}
+}
+
+# Milestone 2 (Settlement 50): Språkstriden: Language of the Courts and Parishes
+ttb_osterland.3 = {
+	type = country_event
+
+	title = ttb_osterland.3.t
+	desc = ttb_osterland.3.d
+	flavor = ttb_osterland.3.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.3.a
+		default_option = yes
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = -30
+			}
+		}
+		set_variable = ttb_osterland_bilingual_rescript
+		if = {
+			limit = { has_variable = ttb_osterland_swedification_decree }
+			remove_variable = ttb_osterland_swedification_decree
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -15 name = ttb_osterland_agitation_bar }
+			add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_bilingual_courts_cost
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_osterland_court_translation_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3000
+			}
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_loyalists = {
+				culture = cu:finnish
+				value = 0.08
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_loyalists = {
+					culture = cu:finnish
+					value = 0.08
+				}
+				add_liberty_desire = -10
+			}
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.06
+		}
+		add_radicals = {
+			culture = cu:swedish
+			pop_type = bureaucrats
+			value = 0.06
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.3.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 45
+			}
+		}
+		set_variable = ttb_osterland_swedification_decree
+		if = {
+			limit = { has_variable = ttb_osterland_bilingual_rescript }
+			remove_variable = ttb_osterland_bilingual_rescript
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 18 name = ttb_osterland_agitation_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_chancellery_decree
+			years = 5
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.12
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.12
+				}
+				add_liberty_desire = 12
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_osterland_crackdown_condemned
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# Milestone 3 (Settlement 75): The Coastal Patricians and Mariehamn
+ttb_osterland.4 = {
+	type = country_event
+
+	title = ttb_osterland.4.t
+	desc = ttb_osterland.4.d
+	flavor = ttb_osterland.4.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.4.a
+		default_option = yes
+		ai_chance = {
+			base = 60
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -5 name = ttb_osterland_agitation_bar }
+			add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_municipal_charter_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 200
+				max = 2000
+			}
+		}
+		add_loyalists = {
+			culture = cu:swedish
+			value = 0.04
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_loyalists = {
+				culture = cu:finnish
+				value = 0.03
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_loyalists = {
+					culture = cu:finnish
+					value = 0.03
+				}
+				add_liberty_desire = -5
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.4.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 35
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 15 name = ttb_osterland_agitation_bar }
+		}
+		add_loyalists = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.08
+		}
+		add_loyalists = {
+			culture = cu:swedish
+			strata = middle
+			value = 0.08
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.08
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.08
+				}
+				add_liberty_desire = 10
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_applause
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_applause
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.4.c
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_cultural_exclusion
+						has_law_or_variant = law_type:law_multicultural
+					}
+				}
+				add = 25
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -15 name = ttb_osterland_agitation_bar }
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_loyalists = {
+				culture = cu:finnish
+				value = 0.08
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_loyalists = {
+					culture = cu:finnish
+					value = 0.08
+				}
+				add_liberty_desire = -10
+			}
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.10
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = middle
+			value = 0.10
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# Dynamic Agitation Event (Agitation >= 50): Snellman and the Saima Press
+ttb_osterland.5 = {
+	type = country_event
+
+	title = ttb_osterland.5.t
+	desc = ttb_osterland.5.d
+	flavor = ttb_osterland.5.f
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.5.a
+		default_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_outlawed_dissent }
+				add = -45
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -10 name = ttb_osterland_agitation_bar }
+		}
+		if = {
+			limit = {
+				empty_agitator_slots >= 1
+				NOT = { has_global_variable = ttb_snellman_spawned }
+				NOT = { is_template_used = fin_johan_snellman_template }
+				NOT = { is_template_used = ttb_fin_snellman_agitator_template }
+				NOT = {
+					any_character = {
+						OR = {
+							has_template = fin_johan_snellman_template
+							has_template = ttb_fin_snellman_agitator_template
+						}
+					}
+				}
+				NOT = {
+					any_character_in_exile_pool = {
+						OR = {
+							has_template = fin_johan_snellman_template
+							has_template = ttb_fin_snellman_agitator_template
+						}
+					}
+				}
+			}
+			set_global_variable = ttb_snellman_spawned
+			create_character = {
+				template = ttb_fin_snellman_agitator_template
+				is_agitator = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_liberty_desire = -5
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_osterland_press_tolerated
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.5.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_censorship
+						has_law_or_variant = law_type:law_outlawed_dissent
+					}
+				}
+				add = 40
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 15 name = ttb_osterland_agitation_bar }
+		}
+		add_modifier = {
+			name = ttb_osterland_saima_censored
+			years = 5
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.10
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.10
+				}
+				add_liberty_desire = 12
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_osterland_crackdown_condemned
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# Agitation Crisis (Agitation >= 100): The Helsingfors Crisis
+ttb_osterland.6 = {
+	type = country_event
+
+	title = ttb_osterland.6.t
+	desc = ttb_osterland.6.d
+	flavor = ttb_osterland.6.f
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.6.a
+		default_option = yes
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 30
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -35 name = ttb_osterland_agitation_bar }
+		}
+		if = {
+			limit = { has_modifier = ttb_osterland_emergency_concessions }
+			remove_modifier = ttb_osterland_emergency_concessions
+		}
+		add_modifier = {
+			name = ttb_osterland_martial_order
+			years = 5
+		}
+		every_scope_state = {
+			limit = { ttb_is_mainland_finnish_state = yes }
+			add_modifier = {
+				name = ttb_fennoman_passive_resistance
+				years = 5
+				is_decaying = yes
+			}
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.15
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				every_scope_state = {
+					limit = { ttb_is_mainland_finnish_state = yes }
+					add_modifier = {
+						name = ttb_fennoman_passive_resistance
+						years = 5
+						is_decaying = yes
+					}
+				}
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.15
+				}
+				add_liberty_desire = 20
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_osterland_crackdown_condemned
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = ttb_osterland.6.b
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_cultural_exclusion
+						has_law_or_variant = law_type:law_multicultural
+					}
+				}
+				add = 30
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -45 name = ttb_osterland_agitation_bar }
+		}
+		set_variable = ttb_osterland_bilingual_rescript
+		if = {
+			limit = { has_variable = ttb_osterland_swedification_decree }
+			remove_variable = ttb_osterland_swedification_decree
+		}
+		if = {
+			limit = { has_modifier = ttb_osterland_martial_order }
+			remove_modifier = ttb_osterland_martial_order
+		}
+		if = {
+			limit = { has_modifier = ttb_osterland_chancellery_decree }
+			remove_modifier = ttb_osterland_chancellery_decree
+		}
+		add_modifier = {
+			name = ttb_osterland_emergency_concessions
+			years = 5
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_liberty_desire = -15
+			}
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.08
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# Finale (Settlement 100): The Settlement of Österland / The Fourth Crown of the North
+ttb_osterland.7 = {
+	type = country_event
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.7.t_sca
+				trigger = { c:SCA ?= this }
+			}
+			triggered_desc = {
+				desc = ttb_osterland.7.t
+				trigger = { always = yes }
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.7.d_sca
+				trigger = { c:SCA ?= this }
+			}
+			triggered_desc = {
+				desc = ttb_osterland.7.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = ttb_osterland.7.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = ttb_osterland.7.a
+		default_option = yes
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+			OR = {
+				has_law_or_variant = law_type:law_cultural_exclusion
+				has_law_or_variant = law_type:law_multicultural
+				custom_tooltip = {
+					text = ttb_osterland_bilingual_qualify_tt
+					has_variable = ttb_osterland_agitation_manageable
+				}
+			}
+			trigger_if = {
+				limit = {
+					exists = c:FIN
+					c:FIN ?= { is_subject_of = root }
+				}
+				c:FIN = {
+					liberty_desire < 50
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = -35
+			}
+		}
+		set_variable = ttb_osterland_bilingual_settled
+		set_global_variable = ttb_osterland_bilingual_settled_global
+		set_global_variable = ttb_finland_integration_settled_global
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+				}
+			}
+			if = {
+				limit = { c:FIN ?= { is_player = yes } }
+				c:FIN ?= { play_as = root }
+			}
+			annex_with_incorporation = c:FIN
+		}
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:finnish } }
+			add_primary_culture = cu:finnish
+		}
+		if = {
+			limit = { has_modifier = finland_our_language_outside_courts }
+			remove_modifier = finland_our_language_outside_courts
+		}
+		add_modifier = {
+			name = nordic_finland_integration
+			years = 10
+		}
+		add_modifier = {
+			name = ttb_finnish_bilingual_admin_expenses
+			years = 10
+			multiplier = {
+				value = gdp
+				divide = 10000
+				min = 500
+				max = 6000
+			}
+		}
+		add_loyalists = {
+			culture = cu:finnish
+			value = 0.15
+		}
+		add_radicals = {
+			culture = cu:swedish
+			strata = upper
+			value = 0.12
+		}
+		add_radicals = {
+			culture = cu:swedish
+			pop_type = bureaucrats
+			value = 0.10
+		}
+		add_radicals = {
+			culture = cu:swedish
+			pop_type = officers
+			value = 0.08
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_fourth_crown_elite_friction
+				years = 8
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_fourth_crown_elite_friction
+				years = 8
+				is_decaying = yes
+			}
+		}
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = ttb_fourth_crown_elite_friction
+				years = 8
+				is_decaying = yes
+			}
+		}
+		ttb_osterland_cleanup = yes
+	}
+
+	option = {
+		name = ttb_osterland.7.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_ethnostate
+						has_law_or_variant = law_type:law_national_supremacy
+						has_law_or_variant = law_type:law_subjecthood
+					}
+				}
+				add = 45
+			}
+		}
+		set_global_variable = ttb_finland_integration_settled_global
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+				}
+			}
+			if = {
+				limit = {
+					c:FIN = { liberty_desire >= 50 }
+				}
+				change_infamy = 15
+				if = {
+					limit = { c:FIN ?= { is_player = yes } }
+					c:FIN ?= { play_as = root }
+				}
+				annex = c:FIN
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.40
+				}
+			}
+			else = {
+				change_infamy = 5
+				if = {
+					limit = { c:FIN ?= { is_player = yes } }
+					c:FIN ?= { play_as = root }
+				}
+				annex = c:FIN
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.25
+				}
+			}
+		}
+		else = {
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.25
+			}
+		}
+		add_modifier = {
+			name = ttb_eastern_governorate
+			years = 15
+		}
+		every_scope_state = {
+			limit = { ttb_is_mainland_finnish_state = yes }
+			add_modifier = {
+				name = ttb_fennoman_passive_resistance
+				years = 10
+				is_decaying = yes
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_eastern_governorate_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ttb_osterland_cleanup = yes
+	}
+
+	option = {
+		name = ttb_osterland.7.c
+		trigger = {
+			NOT = { capital = { ttb_is_mainland_finnish_state = yes } }
+			OR = {
+				NOT = { exists = c:FIN }
+				c:FIN ?= {
+					is_subject_of = root
+					is_at_war = no
+				}
+			}
+			OR = {
+				AND = {
+					country_has_monarchy_law = yes
+					NOT = { has_law = law_type:law_bakufu }
+				}
+				c:FIN ?= { is_subject_of = root }
+				country_rank >= rank_value:major_power
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					exists = c:FIN
+					c:FIN ?= { is_subject_of = root }
+				}
+				add = 35
+			}
+		}
+		set_variable = ttb_osterland_grand_duchy_settled
+		set_global_variable = ttb_osterland_grand_duchy_settled_global
+		set_global_variable = ttb_finland_integration_settled_global
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			custom_tooltip = {
+				text = ttb_osterland_confirm_grand_duchy_tt
+				hidden_effect = {
+					ttb_osterland_establish_grand_duchy = yes
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = ttb_osterland_establish_grand_duchy_tt
+				hidden_effect = {
+					ttb_osterland_establish_grand_duchy = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_osterland_grand_duchy_suzerain
+			years = 10
+			is_decaying = yes
+		}
+		add_loyalists = {
+			culture = cu:swedish
+			value = 0.05
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_osterland_grand_duchy_skepticism
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ttb_osterland_cleanup = yes
+	}
+}

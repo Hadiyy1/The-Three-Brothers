@@ -646,3 +646,179 @@ ttb_nordic_treaty_of_union_button = {
 		}
 	}
 }
+
+ttb_osterland_commission_button = {
+	name = "ttb_osterland_commission_button"
+	desc = "ttb_osterland_commission_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	cooldown = { days = 730 }
+
+	possible = {
+		is_at_war = no
+		NOT = { has_law_or_variant = law_type:law_ethnostate }
+		NOT = { has_modifier = ttb_osterland_language_commission }
+		NOT = {
+			custom_tooltip = {
+				text = ttb_osterland_stance_cooldown_tt
+				has_variable = ttb_osterland_stance_cooldown
+			}
+		}
+		bureaucracy >= 35
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_racial_segregation
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = 20
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_osterland_stance_cooldown years = 2 }
+		if = {
+			limit = { has_modifier = ttb_osterland_governor_general }
+			remove_modifier = ttb_osterland_governor_general
+		}
+		add_modifier = {
+			name = ttb_osterland_language_commission
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_osterland_commission_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 250
+				max = 2500
+			}
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = -10 name = ttb_osterland_agitation_bar }
+		}
+		if = {
+			limit = { NOT = { has_variable = ttb_osterland_initial_policy_bonus } }
+			set_variable = ttb_osterland_initial_policy_bonus
+			je:je_ttb_osterland ?= {
+				add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_liberty_desire = -8
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_osterland_swecoman_resentment
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+ttb_osterland_governor_button = {
+	name = "ttb_osterland_governor_button"
+	desc = "ttb_osterland_governor_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	cooldown = { days = 730 }
+
+	possible = {
+		NOT = { has_modifier = ttb_osterland_governor_general }
+		NOT = {
+			custom_tooltip = {
+				text = ttb_osterland_stance_cooldown_tt
+				has_variable = ttb_osterland_stance_cooldown
+			}
+		}
+		authority >= 50
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+					has_law_or_variant = law_type:law_subjecthood
+				}
+			}
+			add = 20
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_osterland_stance_cooldown years = 2 }
+		if = {
+			limit = { has_modifier = ttb_osterland_language_commission }
+			remove_modifier = ttb_osterland_language_commission
+		}
+		if = {
+			limit = { has_modifier = ttb_osterland_commission_expenses }
+			remove_modifier = ttb_osterland_commission_expenses
+		}
+		add_modifier = {
+			name = ttb_osterland_governor_general
+			years = 5
+		}
+		je:je_ttb_osterland ?= {
+			add_progress = { value = 10 name = ttb_osterland_agitation_bar }
+		}
+		if = {
+			limit = { NOT = { has_variable = ttb_osterland_initial_policy_bonus } }
+			set_variable = ttb_osterland_initial_policy_bonus
+			je:je_ttb_osterland ?= {
+				add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+			}
+		}
+		if = {
+			limit = { any_scope_state = { ttb_is_mainland_finnish_state = yes } }
+			add_radicals = {
+				culture = cu:finnish
+				value = 0.08
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FIN
+				c:FIN ?= { is_subject_of = root }
+			}
+			c:FIN = {
+				add_radicals = {
+					culture = cu:finnish
+					value = 0.08
+				}
+				add_liberty_desire = 10
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_osterland_crackdown_condemned
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+}
+

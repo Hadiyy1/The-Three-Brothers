@@ -507,7 +507,7 @@ ttb_debug.15 = {
 	}
 }
 
-# Ready Integrate Finland Into Scandinavia Decision (Fourth Crown of the North)
+# Ready The Question of Österland (Direct Finnish Ownership)
 ttb_debug.16 = {
 	type = country_event
 	hidden = yes
@@ -515,28 +515,326 @@ ttb_debug.16 = {
 
 	immediate = {
 		if = {
-			limit = { NOT = { has_technology_researched = pan-nationalism } }
-			add_technology_researched = pan-nationalism
+			limit = { country_has_primary_culture = cu:finnish }
+			remove_primary_culture = cu:finnish
 		}
 		if = {
 			limit = { has_variable = ttb_finland_integration_settled }
 			remove_variable = ttb_finland_integration_settled
 		}
 		if = {
-			limit = { has_law = law_type:law_ethnostate }
-			activate_law = law_type:law_cultural_exclusion
+			limit = { has_variable = ttb_osterland_bilingual_settled }
+			remove_variable = ttb_osterland_bilingual_settled
 		}
+		if = {
+			limit = { has_variable = ttb_osterland_grand_duchy_settled }
+			remove_variable = ttb_osterland_grand_duchy_settled
+		}
+		if = {
+			limit = { has_global_variable = ttb_finland_integration_settled_global }
+			remove_global_variable = ttb_finland_integration_settled_global
+		}
+		if = {
+			limit = { has_global_variable = ttb_osterland_bilingual_settled_global }
+			remove_global_variable = ttb_osterland_bilingual_settled_global
+		}
+		if = {
+			limit = { has_global_variable = ttb_osterland_grand_duchy_settled_global }
+			remove_global_variable = ttb_osterland_grand_duchy_settled_global
+		}
+		ttb_osterland_cleanup = yes
 		s:STATE_UUSIMAA = {
-			every_scope_state = { set_state_owner = root }
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
 		}
 		s:STATE_ALAND = {
-			every_scope_state = { set_state_owner = root }
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
 		}
 		s:STATE_OSTROBOTHNIA = {
-			every_scope_state = { set_state_owner = root }
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
 		}
 		s:STATE_OULU = {
-			every_scope_state = { set_state_owner = root }
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
+		}
+		s:STATE_KUOPIO = {
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
+		}
+		s:STATE_WEST_KARELIA = {
+			every_scope_state = {
+				set_state_owner = root
+				set_state_type = incorporated
+			}
+		}
+		if = {
+			limit = { NOT = { has_journal_entry = je_ttb_osterland } }
+			add_journal_entry = { type = je_ttb_osterland }
 		}
 	}
 }
+
+# Advance Österland Constitutional Settlement Bar (+25)
+ttb_debug.17 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:je_ttb_osterland ?= {
+			add_progress = {
+				name = ttb_osterland_settlement_bar
+				value = 25
+			}
+		}
+	}
+}
+
+# Advance Österland Fennoman Agitation Bar (+50)
+ttb_debug.18 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		je:je_ttb_osterland ?= {
+			add_progress = {
+				name = ttb_osterland_agitation_bar
+				value = 50
+			}
+		}
+	}
+}
+
+# Ready The Question of Österland (Finland as Personal Union Subject)
+ttb_debug.19 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { country_has_primary_culture = cu:finnish }
+			remove_primary_culture = cu:finnish
+		}
+		if = {
+			limit = { has_variable = ttb_finland_integration_settled }
+			remove_variable = ttb_finland_integration_settled
+		}
+		if = {
+			limit = { has_variable = ttb_osterland_bilingual_settled }
+			remove_variable = ttb_osterland_bilingual_settled
+		}
+		if = {
+			limit = { has_variable = ttb_osterland_grand_duchy_settled }
+			remove_variable = ttb_osterland_grand_duchy_settled
+		}
+		if = {
+			limit = { has_global_variable = ttb_finland_integration_settled_global }
+			remove_global_variable = ttb_finland_integration_settled_global
+		}
+		if = {
+			limit = { has_global_variable = ttb_osterland_bilingual_settled_global }
+			remove_global_variable = ttb_osterland_bilingual_settled_global
+		}
+		if = {
+			limit = { has_global_variable = ttb_osterland_grand_duchy_settled_global }
+			remove_global_variable = ttb_osterland_grand_duchy_settled_global
+		}
+		ttb_osterland_cleanup = yes
+		if = {
+			limit = { exists = c:FIN }
+			c:FIN = {
+				if = {
+					limit = { is_subject = yes }
+					make_independent = yes
+				}
+			}
+			s:STATE_UUSIMAA = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			s:STATE_ALAND = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			s:STATE_OSTROBOTHNIA = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			s:STATE_OULU = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			s:STATE_KUOPIO = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			s:STATE_WEST_KARELIA = {
+				every_scope_state = {
+					set_state_owner = c:FIN
+					set_state_type = incorporated
+				}
+			}
+			if = {
+				limit = {
+					country_has_monarchy_law = yes
+					NOT = { has_law = law_type:law_bakufu }
+				}
+				c:FIN = {
+					if = {
+						limit = { NOT = { country_has_monarchy_law = yes } }
+						activate_law = law_type:law_monarchy
+					}
+				}
+				create_diplomatic_pact = {
+					country = c:FIN
+					type = personal_union
+				}
+			}
+			else_if = {
+				limit = {
+					exists = c:FIN
+					can_have_as_subject = { who = c:FIN type = subject_type_protectorate }
+				}
+				create_diplomatic_pact = {
+					country = c:FIN
+					type = protectorate
+				}
+			}
+			else_if = {
+				limit = {
+					exists = c:FIN
+					can_have_as_subject = { who = c:FIN type = subject_type_puppet }
+				}
+				create_diplomatic_pact = {
+					country = c:FIN
+					type = puppet
+				}
+			}
+		}
+		else = {
+			s:STATE_UUSIMAA = {
+				every_scope_state = {
+					set_state_owner = root
+					set_state_type = incorporated
+				}
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_UUSIMAA
+				}
+				save_scope_as = ttb_debug_fin_cap
+			}
+			if = {
+				limit = { exists = scope:ttb_debug_fin_cap }
+				create_country = {
+					tag = FIN
+					origin = root
+					state = scope:ttb_debug_fin_cap
+					on_created = {
+						if = {
+							limit = {
+								root = {
+									country_has_monarchy_law = yes
+									NOT = { has_law = law_type:law_bakufu }
+								}
+							}
+							activate_law = law_type:law_monarchy
+						}
+					}
+				}
+				if = {
+					limit = {
+						country_has_monarchy_law = yes
+						NOT = { has_law = law_type:law_bakufu }
+					}
+					if = {
+						limit = { exists = c:FIN }
+						create_diplomatic_pact = {
+							country = c:FIN
+							type = personal_union
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = c:FIN
+						can_have_as_subject = { who = c:FIN type = subject_type_protectorate }
+					}
+					create_diplomatic_pact = {
+						country = c:FIN
+						type = protectorate
+					}
+				}
+				else_if = {
+					limit = {
+						exists = c:FIN
+						can_have_as_subject = { who = c:FIN type = subject_type_puppet }
+					}
+					create_diplomatic_pact = {
+						country = c:FIN
+						type = puppet
+					}
+				}
+				s:STATE_ALAND = {
+					every_scope_state = {
+						set_state_owner = c:FIN
+						set_state_type = incorporated
+					}
+				}
+				s:STATE_OSTROBOTHNIA = {
+					every_scope_state = {
+						set_state_owner = c:FIN
+						set_state_type = incorporated
+					}
+				}
+				s:STATE_OULU = {
+					every_scope_state = {
+						set_state_owner = c:FIN
+						set_state_type = incorporated
+					}
+				}
+				s:STATE_KUOPIO = {
+					every_scope_state = {
+						set_state_owner = c:FIN
+						set_state_type = incorporated
+					}
+				}
+				s:STATE_WEST_KARELIA = {
+					every_scope_state = {
+						set_state_owner = c:FIN
+						set_state_type = incorporated
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_journal_entry = je_ttb_osterland } }
+			add_journal_entry = { type = je_ttb_osterland }
+		}
+	}
+}
+

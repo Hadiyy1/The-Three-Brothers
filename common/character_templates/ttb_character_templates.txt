@@ -804,6 +804,8 @@ fin_johan_snellman_template = {
 		country_trigger = {
 			exists = c:FIN
 			this = c:FIN
+			NOT = { has_global_variable = ttb_snellman_spawned }
+			NOT = { is_template_used = ttb_fin_snellman_agitator_template }
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -896,3 +898,22 @@ ttb_nor_johan_welhaven_template = {
 		romantic
 	}
 }
+
+ttb_fin_snellman_agitator_template = {
+	first_name = Johan_Vilhelm
+	last_name = Snellman
+	historical = yes
+	female = no
+	birth_date = 1806.5.12
+	culture = cu:finnish
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_radical
+	home_region = STATE_UUSIMAA
+	traits = {
+		literary
+		erudite
+		firebrand
+	}
+}
+

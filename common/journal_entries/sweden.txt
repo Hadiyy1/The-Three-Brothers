@@ -774,12 +774,12 @@ swedish_retake_finland = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			owns_entire_state_region = STATE_ALAND
-			owns_entire_state_region = STATE_UUSIMAA
-			owns_entire_state_region = STATE_OSTROBOTHNIA
-			owns_entire_state_region = STATE_OULU
-			owns_entire_state_region = STATE_KUOPIO
-			owns_entire_state_region = STATE_WEST_KARELIA
+			country_or_subject_owns_entire_state_region = STATE_ALAND
+			country_or_subject_owns_entire_state_region = STATE_UUSIMAA
+			country_or_subject_owns_entire_state_region = STATE_OSTROBOTHNIA
+			country_or_subject_owns_entire_state_region = STATE_OULU
+			country_or_subject_owns_entire_state_region = STATE_KUOPIO
+			country_or_subject_owns_entire_state_region = STATE_WEST_KARELIA
 		}
 		effect = {
 			trigger_event = { id = sweden_flavor.10 }

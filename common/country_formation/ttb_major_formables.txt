@@ -37,4 +37,13 @@
 		}
 		has_technology_researched = pan-nationalism
 	}
+
+	can_be_unification_target = {
+		NOR = {
+			c:SCH ?= this
+			c:SHL ?= this
+			c:GRN ?= this
+			c:FIN ?= this
+		}
+	}
 }
