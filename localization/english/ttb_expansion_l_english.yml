@@ -315,8 +315,8 @@
  ttb_nor_union_flag_button_desc: "Promoting distinct Norwegian symbols, like our own merchant flag without the union mark, strengthens national identity and signals our desire for equality."
  ttb_nor_union_storting_call_button: "Challenge the Royal Veto"
  ttb_nor_union_storting_call_button_desc: "King [ROOT.GetCountry.GetRuler.GetFirstName] refuses to sanction the Consulate Law or appoint a government that supports it. Shall the Storting force the issue, asserting its authority against the Crown? This action will precipitate a '#bold Constitutional Crisis#!', potentially escalating tensions dramatically.\n\n@warning! If they have a #bold Domineering#! attitude towards us, this defiance significantly increases the risk of a Swedish #bold military intervention#! that Norway may not be able to withstand.#!"
- ttb_has_done_nor_demands: "'Has done Demand Separate Consular Service' and 'Assert National Symbols'"
- nor_union_fail: "Norway independence has ben subdued throw diplomacy."
+ ttb_has_done_nor_demands: "Either Norway's consular demands were rejected, the pure flag was vetoed, or Norwegian Liberty Desire is at least #v 75#!"
+ nor_union_fail: "Norwegian independence has been subdued."
 
 
  finland_fennoman_movement: "The Language Strife"

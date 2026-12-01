@@ -1,0 +1,26 @@
+﻿ttb_norway_army_150_pct = {
+	value = 0
+	if = {
+		limit = { exists = c:NOR }
+		add = c:NOR.army_power_projection
+		multiply = 1.5
+	}
+}
+
+ttb_norway_army_200_pct = {
+	value = 0
+	if = {
+		limit = { exists = c:NOR }
+		add = c:NOR.army_power_projection
+		multiply = 2.0
+	}
+}
+
+ttb_sweden_army_75_pct = {
+	value = 0
+	if = {
+		limit = { exists = c:SWE }
+		add = c:SWE.army_power_projection
+		multiply = 0.75
+	}
+}

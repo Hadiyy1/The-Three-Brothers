@@ -51,6 +51,10 @@ GLOBAL = {
 		}
 		add_journal_entry = { type = swedish_champions_of_national_defence }
 		add_journal_entry = { type = swedish_nordic_monarchy }
+		if = {
+			limit = { NOT = { has_journal_entry = je_ttb_united_kingdoms } }
+			add_journal_entry = { type = je_ttb_united_kingdoms }
+		}
 		add_journal_entry = { type = swedish_retake_finland }
 		set_variable = ttb_jk_1836_commission
 	}

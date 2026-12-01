@@ -838,3 +838,162 @@ ttb_debug.19 = {
 	}
 }
 
+# Prepare Grand Union Congress (Sweden-Norway Union)
+ttb_debug.20 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_ttb_united_kingdoms }
+				exists = c:NOR
+				c:NOR ?= { is_subject_of = root }
+			}
+			add_journal_entry = { type = je_ttb_united_kingdoms }
+		}
+		je:je_ttb_united_kingdoms ?= {
+			add_progress = { name = ttb_union_cohesion_bar value = -100 }
+			add_progress = { name = ttb_union_cohesion_bar value = 90 }
+			add_progress = { name = ttb_union_strain_bar value = -100 }
+			add_progress = { name = ttb_union_strain_bar value = 15 }
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = nationalism } }
+			add_technology_researched = nationalism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = pan-nationalism } }
+			add_technology_researched = pan-nationalism
+		}
+		if = {
+			limit = { country_has_voting_franchise = no }
+			activate_law = law_type:law_census_voting
+		}
+		c:NOR ?= {
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -100
+				add_liberty_desire = 10
+			}
+			change_relations = { country = root value = 60 }
+		}
+	}
+}
+
+# Trigger Strain Showdown (sweden_crown.13)
+ttb_debug.21 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_union_showdown_cooldown }
+			remove_variable = ttb_union_showdown_cooldown
+		}
+		je:je_ttb_united_kingdoms ?= {
+			add_progress = { name = ttb_union_strain_bar value = 100 }
+		}
+		c:NOR ?= {
+			if = {
+				limit = { has_variable = ttb_union_showdown_cooldown }
+				remove_variable = ttb_union_showdown_cooldown
+			}
+		}
+		trigger_event = { id = sweden_crown.13 popup = yes }
+	}
+}
+
+# Jump straight to Military Brinkmanship Standoff (ttb_union.5)
+ttb_debug.22 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		trigger_event = { id = ttb_union.5 popup = yes }
+	}
+}
+
+# Simulate winning the Union War (sweden_crown.14)
+ttb_debug.23 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_union_war_active }
+			remove_variable = ttb_union_war_active
+		}
+		set_variable = ttb_union_war_won
+		c:NOR ?= {
+			if = {
+				limit = { has_variable = ttb_union_war_active }
+				remove_variable = ttb_union_war_active
+			}
+			if = {
+				limit = { has_modifier = ttb_norway_war_of_independence }
+				remove_modifier = ttb_norway_war_of_independence
+			}
+		}
+		trigger_event = { id = sweden_crown.14 popup = yes }
+	}
+}
+
+# Reset Sweden-Norway Union state for re-testing
+ttb_debug.24 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = { limit = { has_variable = ttb_union_settled } remove_variable = ttb_union_settled }
+		if = { limit = { has_variable = ttb_union_settled_amalgamation } remove_variable = ttb_union_settled_amalgamation }
+		if = { limit = { has_variable = ttb_union_settled_equal_union } remove_variable = ttb_union_settled_equal_union }
+		if = { limit = { has_variable = ttb_union_settled_dissolution } remove_variable = ttb_union_settled_dissolution }
+		if = { limit = { has_variable = ttb_union_lost_in_war } remove_variable = ttb_union_lost_in_war }
+		if = { limit = { has_variable = ttb_union_play_blocked } remove_variable = ttb_union_play_blocked }
+		if = { limit = { has_modifier = ttb_union_amalgamated_realm } remove_modifier = ttb_union_amalgamated_realm }
+		if = { limit = { has_modifier = ttb_union_amalgamation_expenses } remove_modifier = ttb_union_amalgamation_expenses }
+		if = { limit = { has_modifier = ttb_union_dual_monarchy_accord } remove_modifier = ttb_union_dual_monarchy_accord }
+		if = { limit = { has_modifier = ttb_karlstad_equal_union } remove_modifier = ttb_karlstad_equal_union }
+		if = { limit = { has_modifier = ttb_union_karlstad_goodwill } remove_modifier = ttb_union_karlstad_goodwill }
+		if = { limit = { has_modifier = ttb_union_shattered_humiliation } remove_modifier = ttb_union_shattered_humiliation }
+		ttb_union_cleanup = yes
+		c:NOR ?= {
+			if = { limit = { has_variable = ttb_nor_union_consular_button_var } remove_variable = ttb_nor_union_consular_button_var }
+			if = { limit = { has_variable = ttb_nor_union_flag_button_var } remove_variable = ttb_nor_union_flag_button_var }
+			if = { limit = { has_variable = ttb_union_consular_crisis_fired } remove_variable = ttb_union_consular_crisis_fired }
+			if = { limit = { has_variable = ttb_union_flag_crisis_fired } remove_variable = ttb_union_flag_crisis_fired }
+			if = { limit = { has_variable = ttb_union_flag_vetoed } remove_variable = ttb_union_flag_vetoed }
+			if = { limit = { has_variable = ttb_union_showdown_cooldown } remove_variable = ttb_union_showdown_cooldown }
+			if = { limit = { has_variable = ttb_norway_consular_demands_rejected } remove_variable = ttb_norway_consular_demands_rejected }
+			if = { limit = { has_variable = ttb_norway_the_flag_controversy } remove_variable = ttb_norway_the_flag_controversy }
+			if = { limit = { has_variable = ttb_norway_push_for_independence } remove_variable = ttb_norway_push_for_independence }
+			if = { limit = { has_variable = ttb_norway_christiania_occupied } remove_variable = ttb_norway_christiania_occupied }
+			if = { limit = { has_variable = ttb_norway_dominion } remove_variable = ttb_norway_dominion }
+			if = { limit = { has_modifier = norway_lost_the_union_crises } remove_modifier = norway_lost_the_union_crises }
+			if = { limit = { has_modifier = ttb_norway_autonomous_union } remove_modifier = ttb_norway_autonomous_union }
+			if = { limit = { has_modifier = norway_union_incident } remove_modifier = norway_union_incident }
+		}
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_ttb_united_kingdoms }
+				exists = c:NOR
+				c:NOR ?= { is_subject_of = root }
+			}
+			add_journal_entry = { type = je_ttb_united_kingdoms }
+		}
+		je:je_ttb_united_kingdoms ?= {
+			add_progress = { name = ttb_union_cohesion_bar value = -100 }
+			add_progress = { name = ttb_union_cohesion_bar value = 35 }
+			add_progress = { name = ttb_union_strain_bar value = -100 }
+			add_progress = { name = ttb_union_strain_bar value = 20 }
+		}
+	}
+}
+
+

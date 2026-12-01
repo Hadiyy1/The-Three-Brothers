@@ -1,0 +1,121 @@
+﻿# Country-scope scripted triggers for the Sweden-Norway Union (je_ttb_united_kingdoms).
+
+# Evaluated in Sweden's country scope; uses prev (never root) so it works from progress bars and c:SWE ?= { ... }.
+ttb_norway_has_gp_backer = {
+	exists = c:NOR
+	any_country = {
+		country_rank >= rank_value:great_power
+		NOT = { this = prev }
+		NOT = { is_subject_of = prev }
+		OR = {
+			any_scope_treaty = {
+				binds = c:NOR
+				any_scope_article = {
+					OR = {
+						has_type = support_independence
+						has_type = alliance
+						has_type = defensive_pact
+					}
+				}
+			}
+			AND = {
+				has_diplomatic_pact = { who = prev type = rivalry }
+				has_interest_marker_in_region = region_northern_europe
+				c:NOR = {
+					relations:prev >= relations_threshold:cordial
+				}
+			}
+		}
+	}
+}
+
+ttb_union_can_amalgamate = {
+	exists = c:NOR
+	c:NOR ?= {
+		is_subject_of = root
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+	}
+	has_technology_researched = nationalism
+	OR = {
+		AND = {
+			c:NOR ?= { liberty_desire < 25 }
+			je:je_ttb_united_kingdoms ?= {
+				"scripted_bar_progress(ttb_union_cohesion_bar)" >= 85
+				"scripted_bar_progress(ttb_union_strain_bar)" < 35
+			}
+		}
+		AND = {
+			has_variable = ttb_union_war_won
+			c:NOR ?= { liberty_desire < 50 }
+			je:je_ttb_united_kingdoms ?= {
+				"scripted_bar_progress(ttb_union_cohesion_bar)" >= 65
+			}
+		}
+	}
+}
+
+ttb_union_can_equal_monarchy = {
+	exists = c:NOR
+	c:NOR ?= {
+		is_subject_of = root
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		relations:root >= 20
+		liberty_desire < 45
+	}
+	country_has_monarchy_law = yes
+	country_has_voting_franchise = yes
+	je:je_ttb_united_kingdoms ?= {
+		"scripted_bar_progress(ttb_union_cohesion_bar)" >= 65
+		"scripted_bar_progress(ttb_union_strain_bar)" < 45
+	}
+}
+
+ttb_union_can_peaceful_dissolution = {
+	exists = c:NOR
+	c:NOR ?= {
+		is_subject_of = root
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+	}
+	OR = {
+		game_date >= 1890.1.1
+		je:je_ttb_united_kingdoms ?= {
+			"scripted_bar_progress(ttb_union_strain_bar)" >= 65
+		}
+	}
+}
+
+ttb_union_can_convene_congress = {
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	exists = c:NOR
+	c:NOR ?= {
+		is_subject_of = root
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+	}
+	custom_tooltip = {
+		text = ttb_union_congress_era_tt
+		OR = {
+			game_date >= 1875.1.1
+			has_technology_researched = pan-nationalism
+			has_variable = ttb_union_war_won
+		}
+	}
+	OR = {
+		custom_tooltip = {
+			text = ttb_union_congress_amalgamate_tt
+			ttb_union_can_amalgamate = yes
+		}
+		custom_tooltip = {
+			text = ttb_union_congress_equal_tt
+			ttb_union_can_equal_monarchy = yes
+		}
+		custom_tooltip = {
+			text = ttb_union_congress_dissolution_tt
+			ttb_union_can_peaceful_dissolution = yes
+		}
+	}
+}

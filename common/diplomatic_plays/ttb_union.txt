@@ -1,0 +1,33 @@
+﻿dp_ttb_norwegian_independence = {
+	war_goal = independence
+
+	texture = "gfx/interface/icons/war_goals/independence.dds"
+	requires_interest_marker = no
+	blocked_by_diplomatic_status = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		c:NOR ?= this
+		scope:target_country ?= { c:SWE ?= this }
+	}
+
+	initiator_can_add_war_goals = yes
+	target_can_add_war_goals = yes
+
+	ai_acceptance_max = 75
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {
+		every_scope_play_involved = {
+			limit = { c:SWE ?= this }
+			set_variable = ttb_union_war_fought
+		}
+	}
+
+	on_war_end = {}
+}

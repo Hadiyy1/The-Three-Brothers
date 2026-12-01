@@ -735,15 +735,27 @@ sweden_crown.11 = {
 
 	duration = 3
 
+	immediate = {
+		set_variable = ttb_union_consular_crisis_fired
+		c:NOR ?= {
+			set_variable = ttb_union_consular_crisis_fired
+		}
+	}
+
 	option = {
 		name = sweden_crown.11.a
 		default_option = yes
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
+		ttb_union_change_strain = { AMOUNT = 15 }
 		c:NOR ?= {
 			change_relations = {
 				country = root
 				value = -10
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 15
 			}
 			add_radicals = {
 				value = 0.05
@@ -755,10 +767,16 @@ sweden_crown.11 = {
 		name = sweden_crown.11.b
 		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
+		ttb_union_change_cohesion = { AMOUNT = 10 }
+		ttb_union_change_strain = { AMOUNT = -15 }
 		c:NOR ?= {
 			change_relations = {
 				country = root
 				value = 10
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -12
 			}
 			add_loyalists = {
 				value = 0.05
@@ -772,6 +790,24 @@ sweden_crown.11 = {
 		add_modifier = {
 			name = sweden_caved_to_norway
 			years = 3
+		}
+		add_modifier = {
+			name = ttb_union_consular_reform_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 250
+				max = 2000
+			}
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = officers
 		}
 	}
 }
@@ -795,41 +831,66 @@ sweden_crown.12 = {
 
 	duration = 3
 
+	immediate = {
+		set_variable = ttb_union_flag_crisis_fired
+		c:NOR ?= {
+			set_variable = ttb_union_flag_crisis_fired
+		}
+	}
+
 	option = {
 		name = sweden_crown.12.a
 		default_option = yes
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
+		ttb_union_change_strain = { AMOUNT = 12 }
 		c:NOR ?= {
+			set_variable = ttb_union_flag_vetoed
 			change_relations = {
 				country = root
 				value = -10
 			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 12
+			}
 			add_radicals = {
 				value = 0.05
 			}
+			trigger_event = { id = norway_flavor.13 popup = yes }
 		}
 	}
 	option = {
 		name = sweden_crown.12.b
 		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
+		ttb_union_change_cohesion = { AMOUNT = 8 }
+		ttb_union_change_strain = { AMOUNT = -12 }
 		c:NOR ?= {
 			change_relations = {
 				country = root
 				value = 10
 			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -10
+			}
 			add_loyalists = {
 				value = 0.05
 			}
-			if = {
-				limit = { has_variable = ttb_norway_the_flag_controversy }
-				remove_variable = ttb_norway_the_flag_controversy
-			}
+			trigger_event = { id = norway_flavor.14 popup = yes }
 		}
 		add_modifier = {
 			name = sweden_caved_to_norway
 			years = 3
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = aristocrats
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = officers
 		}
 	}
 }
@@ -840,7 +901,17 @@ sweden_crown.13 = {
 	is_popup = yes
 
 	title = sweden_crown.13.t
-	desc = sweden_crown.13.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.13.d
+				trigger = {
+					has_variable = ttb_union_consular_crisis_fired
+				}
+			}
+			desc = sweden_crown.13.d_early
+		}
+	}
 	flavor = sweden_crown.13.f
 
 	event_image = {
@@ -854,15 +925,21 @@ sweden_crown.13 = {
 	duration = 3
 
 	immediate = {
+		if = {
+			limit = { has_variable = ttb_union_halted_at_border }
+			remove_variable = ttb_union_halted_at_border
+		}
+		set_variable = { name = ttb_union_showdown_cooldown years = 5 }
 		c:NOR ?= {
 			save_scope_as = NOR
+			set_variable = { name = ttb_union_showdown_cooldown years = 5 }
 		}
 	}
 
 	option = {
 		name = sweden_crown.13.a
 		ai_chance = {
-			base = 0
+			base = 5
 			modifier = {
 				trigger = {
 					exists = c:NOR
@@ -871,39 +948,67 @@ sweden_crown.13 = {
 						attitude = domineering
 					}
 				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					army_power_projection >= ttb_norway_army_150_pct
+					ttb_norway_has_gp_backer = no
+				}
 				add = 20
 			}
 		}
-		ttb_crown_gain_control = { AMOUNT = 75 }
-		ttb_crown_change_tension = { AMOUNT = 20 }
+		ttb_crown_gain_control = { AMOUNT = 50 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		change_infamy = 5
+		add_modifier = {
+			name = ttb_union_border_mobilization
+			years = 1
+		}
+		add_modifier = {
+			name = ttb_union_border_mobilization_expenses
+			years = 1
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3000
+			}
+		}
 		c:NOR ?= {
 			change_relations = {
 				country = root
 				value = -20
 			}
-			add_radicals = {
-				value = 0.1
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 15
 			}
-			trigger_event = { id = norway_flavor.8 popup = yes }
+			add_radicals = {
+				value = 0.08
+			}
 		}
-		change_infamy = 10
-		trigger_event = { id = sweden_crown.14 popup = yes days = 5 }
+		trigger_event = { id = ttb_union.5 popup = yes days = 7 }
 	}
 	option = {
 		name = sweden_crown.13.b
 		default_option = yes
 		ai_chance = {
-			base = 10
+			base = 15
 			modifier = {
 				trigger = {
 					exists = c:NOR
 					c:NOR = { army_power_projection > root.army_power_projection }
 				}
-				add = 100
+				add = 80
+			}
+			modifier = {
+				trigger = {
+					ttb_norway_has_gp_backer = yes
+				}
+				add = 40
 			}
 		}
-		ttb_crown_lose_control = { AMOUNT = 50 }
-		ttb_crown_change_tension = { AMOUNT = 5 }
 		c:NOR ?= {
 			change_relations = {
 				country = root
@@ -914,14 +1019,10 @@ sweden_crown.13 = {
 			}
 			trigger_event = { id = norway_flavor.10 popup = yes }
 		}
-		add_modifier = {
-			name = sweden_caved_to_norway
-			years = 3
-		}
 	}
 }
 
-# The Occupation of the Storting
+# The Occupation of the Storting (Fired after real Diplomatic Play/War victory)
 sweden_crown.14 = {
 	type = country_event
 	is_popup = yes
@@ -948,16 +1049,24 @@ sweden_crown.14 = {
 
 	option = {
 		name = sweden_crown.14.a
+		default_option = yes
 		ai_chance = {
-			base = 20
+			base = 40
 		}
 		ttb_crown_gain_control = { AMOUNT = 60 }
+		ttb_union_change_cohesion = { AMOUNT = 25 }
+		ttb_union_change_strain = { AMOUNT = -45 }
 		add_loyalists = {
 			value = 0.05
 		}
 		c:NOR ?= {
+			set_variable = ttb_norway_christiania_occupied
 			add_radicals = {
-				value = 0.05
+				value = 0.12
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -35
 			}
 			add_modifier = {
 				name = norway_lost_the_union_crises
@@ -965,6 +1074,24 @@ sweden_crown.14 = {
 				is_decaying = yes
 			}
 		}
+	}
+
+	option = {
+		name = sweden_crown.14.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					exists = c:NOR
+					has_attitude = {
+						who = c:NOR
+						attitude = domineering
+					}
+				}
+				add = 40
+			}
+		}
+		ttb_union_apply_forced_amalgamation = yes
 	}
 }
 
@@ -991,17 +1118,9 @@ sweden_crown.15 = {
 		name = sweden_crown.15.a
 		default_option = yes
 		ai_chance = {
-			base = 100
+			base = 60
 		}
-		ttb_crown_lose_control = { AMOUNT = 100 }
-		ttb_crown_change_tension = { AMOUNT = 15 }
-		add_radicals = {
-			value = 0.05
-		}
-		c:NOR ?= {
-			make_independent = yes
-			trigger_event = { id = norway_flavor.11 popup = yes }
-		}
+		ttb_union_apply_peaceful_dissolution = yes
 	}
 
 	option = {
@@ -1021,59 +1140,65 @@ sweden_crown.15 = {
 			}
 		}
 		ai_chance = {
-			base = 0
-		}
-		ttb_crown_lose_control = { AMOUNT = 60 }
-		ttb_crown_change_tension = { AMOUNT = -10 }
-		add_modifier = {
-			name = ttb_karlstad_equal_union
-			years = 5
-		}
-		add_radicals = {
-			value = 0.15
-			pop_type = officers
-		}
-		add_radicals = {
-			value = 0.10
-			pop_type = aristocrats
-		}
-		if = {
-			limit = { exists = c:NOR }
-			change_relations = {
-				country = c:NOR
-				value = 30
+			base = 30
+			modifier = {
+				trigger = {
+					c:NOR ?= {
+						relations:root >= 0
+					}
+				}
+				add = 30
 			}
 		}
-		c:NOR ?= {
-			add_loyalists = {
-				value = 0.10
-			}
-			add_modifier = {
-				name = ttb_norway_autonomous_union
-			}
-			set_variable = ttb_norway_dominion
-		}
+		ttb_union_apply_equal_monarchy = yes
 	}
 
 	option = {
 		name = sweden_crown.15.c
+		trigger = {
+			NOT = { has_variable = ttb_union_halted_at_border }
+		}
 		ai_chance = {
 			base = 0
+			modifier = {
+				trigger = {
+					army_power_projection >= ttb_norway_army_150_pct
+					ttb_norway_has_gp_backer = no
+				}
+				add = 15
+			}
 		}
-		ttb_crown_gain_control = { AMOUNT = 75 }
-		ttb_crown_change_tension = { AMOUNT = 20 }
+		ttb_crown_gain_control = { AMOUNT = 50 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		change_infamy = 5
+		add_modifier = {
+			name = ttb_union_border_mobilization
+			years = 1
+		}
+		add_modifier = {
+			name = ttb_union_border_mobilization_expenses
+			years = 1
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3000
+			}
+		}
 		c:NOR ?= {
 			change_relations = {
 				country = root
 				value = -20
 			}
-			add_radicals = {
-				value = 0.1
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 15
 			}
-			trigger_event = { id = norway_flavor.8 popup = yes }
+			add_radicals = {
+				value = 0.08
+			}
 		}
-		change_infamy = 10
-		trigger_event = { id = sweden_crown.14 popup = yes days = 5 }
+		trigger_event = { id = ttb_union.5 popup = yes days = 7 }
 	}
 }
 

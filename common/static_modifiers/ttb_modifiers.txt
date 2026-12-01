@@ -1182,3 +1182,154 @@ ttb_osterland_grand_duchy_skepticism = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	interest_group_approval_add = -2
 }
+
+# Sweden-Norway Union (je_ttb_united_kingdoms)
+ttb_union_committee_active = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_add = -35
+	country_influence_add = 25
+}
+
+ttb_union_committee_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_union_riksakt_assertion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = -50
+	country_prestige_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ttb_union_conciliatory_resentment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_union_centralization_condemned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_union_stattholder_applause = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_union_stattholder_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_union_vacant_stattholder = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -25
+	country_influence_add = 15
+}
+
+ttb_union_mellanrikslagen_renewed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.05
+}
+
+ttb_union_customs_rebate_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_union_tariff_wall = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_minting_mult = 0.05
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+ttb_union_tariff_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_union_riksretten_applause = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_union_riksretten_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_union_consular_reform_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_union_border_mobilization = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_loss_mult = -0.05
+	country_authority_add = -30
+}
+
+ttb_union_border_mobilization_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_norway_war_of_independence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.15
+	unit_morale_loss_mult = -0.10
+	country_authority_add = 50
+}
+
+ttb_union_amalgamated_realm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.10
+	country_authority_add = 25
+	country_bureaucracy_mult = -0.05
+}
+
+ttb_union_amalgamation_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_norwegian_passive_resistance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.15
+	state_turmoil_effects_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+ttb_union_dual_monarchy_accord = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.10
+	country_loyalists_from_legitimacy_mult = 0.05
+}
+
+ttb_union_karlstad_goodwill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_infamy_generation_mult = -0.10
+	country_influence_add = 50
+}
+
+ttb_union_dissolution_bitter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_union_nordic_crown_legacy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_loyalists_from_legitimacy_mult = 0.10
+}
+
+ttb_union_shattered_humiliation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.15
+	country_legitimacy_base_add = -5
+}
+

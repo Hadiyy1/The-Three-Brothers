@@ -208,17 +208,22 @@ ttb_nor_union_consular_button = {
 			has_variable = ttb_nor_the_merchant_navy
 			NOT = { has_variable = ttb_nor_union_consular_button_var }
 		}
+		NOT = { has_variable = ttb_union_consular_crisis_fired }
+		c:SWE ?= {
+			NOT = { has_variable = ttb_union_consular_crisis_fired }
+		}
 		NOT = {
 			has_modifier = norway_union_incident
 		}
-
 	}
 
 	effect = {
-		c:SWE = {
-			trigger_event = { id = sweden_crown.11 popup = yes}
-		}
 		set_variable = ttb_nor_union_consular_button_var
+		set_variable = ttb_union_consular_crisis_fired
+		c:SWE ?= {
+			set_variable = ttb_union_consular_crisis_fired
+			trigger_event = { id = sweden_crown.11 popup = yes }
+		}
 		add_modifier = { 
 			name = norway_union_incident
 			years = 2
@@ -244,14 +249,22 @@ ttb_nor_union_flag_button = {
 			has_variable = ttb_nor_the_merchant_navy
 			NOT = { has_variable = ttb_nor_union_flag_button_var }
 		}
+		NOT = { has_variable = ttb_union_flag_crisis_fired }
+		c:SWE ?= {
+			NOT = { has_variable = ttb_union_flag_crisis_fired }
+		}
 		NOT = {
 			has_modifier = norway_union_incident
 		}
 	}
 
 	effect = {
-		trigger_event = { id = norway_flavor.6 popup = yes }
 		set_variable = ttb_nor_union_flag_button_var
+		set_variable = ttb_union_flag_crisis_fired
+		c:SWE ?= {
+			set_variable = ttb_union_flag_crisis_fired
+		}
+		trigger_event = { id = norway_flavor.6 popup = yes }
 		add_modifier = { 
 			name = norway_union_incident
 			years = 2
@@ -269,14 +282,24 @@ ttb_nor_union_storting_call_button = {
 		value = 5
 	}
 
-
 	possible = {
 		exists = c:SWE
 		is_subject_of = c:SWE
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		c:SWE ?= {
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			NOT = { has_variable = ttb_union_showdown_cooldown }
+			NOT = { has_variable = ttb_union_war_active }
+		}
 		custom_tooltip = {
 			text = ttb_has_done_nor_demands
-			has_variable = ttb_norway_consular_demands_rejected
-			has_variable = ttb_norway_the_flag_controversy
+			OR = {
+				has_variable = ttb_norway_consular_demands_rejected
+				has_variable = ttb_union_flag_vetoed
+				liberty_desire >= 75
+			}
 			NOT = { has_variable = ttb_norway_push_for_independence }
 		}
 		NOT = {
@@ -821,4 +844,244 @@ ttb_osterland_governor_button = {
 		}
 	}
 }
+
+ttb_union_committee_button = {
+	name = "ttb_union_committee_button"
+	desc = "ttb_union_committee_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	cooldown = { days = 730 }
+
+	possible = {
+		is_at_war = no
+		exists = c:NOR
+		c:NOR ?= { is_subject_of = root }
+		NOT = { has_variable = ttb_union_war_active }
+		NOT = { has_modifier = ttb_union_committee_active }
+		NOT = {
+			custom_tooltip = {
+				text = ttb_union_stance_cooldown_tt
+				has_variable = ttb_union_stance_cooldown
+			}
+		}
+		bureaucracy >= 35
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_modifier = ttb_union_committee_active }
+				exists = c:NOR
+				NOT = {
+					has_attitude = {
+						who = c:NOR
+						attitude = domineering
+					}
+				}
+				OR = {
+					country_has_voting_franchise = yes
+					je:je_ttb_united_kingdoms ?= {
+						"scripted_bar_progress(ttb_union_strain_bar)" >= 60
+					}
+				}
+			}
+			add = 20
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_union_stance_cooldown years = 2 }
+		if = {
+			limit = { has_modifier = ttb_union_riksakt_assertion }
+			remove_modifier = ttb_union_riksakt_assertion
+		}
+		add_modifier = {
+			name = ttb_union_committee_active
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_union_committee_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 250
+				max = 2500
+			}
+		}
+		ttb_union_change_strain = { AMOUNT = -8 }
+		c:NOR ?= {
+			add_liberty_desire = -8
+			change_relations = {
+				country = root
+				value = 10
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_union_conciliatory_resentment
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_union_conciliatory_resentment
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 15 }
+	}
+}
+
+ttb_union_riksakt_button = {
+	name = "ttb_union_riksakt_button"
+	desc = "ttb_union_riksakt_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	cooldown = { days = 730 }
+
+	possible = {
+		is_at_war = no
+		exists = c:NOR
+		c:NOR ?= { is_subject_of = root }
+		NOT = { has_variable = ttb_union_war_active }
+		NOT = { has_modifier = ttb_union_riksakt_assertion }
+		NOT = {
+			custom_tooltip = {
+				text = ttb_union_stance_cooldown_tt
+				has_variable = ttb_union_stance_cooldown
+			}
+		}
+		authority >= 50
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_modifier = ttb_union_riksakt_assertion }
+				OR = {
+					AND = {
+						exists = c:NOR
+						has_attitude = {
+							who = c:NOR
+							attitude = domineering
+						}
+					}
+					AND = {
+						country_has_voting_franchise = no
+						je:je_ttb_united_kingdoms ?= {
+							"scripted_bar_progress(ttb_union_strain_bar)" < 55
+						}
+					}
+				}
+			}
+			add = 20
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_union_stance_cooldown years = 2 }
+		if = {
+			limit = { has_modifier = ttb_union_committee_active }
+			remove_modifier = ttb_union_committee_active
+		}
+		if = {
+			limit = { has_modifier = ttb_union_committee_expenses }
+			remove_modifier = ttb_union_committee_expenses
+		}
+		add_modifier = {
+			name = ttb_union_riksakt_assertion
+			years = 5
+		}
+		ttb_union_change_strain = { AMOUNT = 8 }
+		c:NOR ?= {
+			add_liberty_desire = 10
+			change_relations = {
+				country = root
+				value = -10
+			}
+			add_radicals = {
+				value = 0.05
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_union_centralization_condemned
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 20 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+	}
+}
+
+ttb_union_settlement_button = {
+	name = "ttb_union_settlement_button"
+	desc = "ttb_union_settlement_button_desc"
+
+	visible = {
+		exists = c:NOR
+		c:NOR ?= { is_subject_of = root }
+		NOT = { has_variable = ttb_union_settlement_pending }
+		NOT = { has_variable = ttb_union_war_active }
+	}
+
+	possible = {
+		ttb_union_can_convene_congress = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				ttb_union_can_amalgamate = yes
+				OR = {
+					has_variable = ttb_union_war_won
+					AND = {
+						exists = c:NOR
+						has_attitude = {
+							who = c:NOR
+							attitude = domineering
+						}
+					}
+				}
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				ttb_union_can_equal_monarchy = yes
+				game_date >= 1885.1.1
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				ttb_union_can_peaceful_dissolution = yes
+				game_date >= 1900.1.1
+				je:je_ttb_united_kingdoms ?= {
+					"scripted_bar_progress(ttb_union_strain_bar)" >= 75
+				}
+			}
+			add = 15
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_union_settlement_pending days = 60 }
+		trigger_event = { id = ttb_union.10 popup = yes }
+	}
+}
+
 

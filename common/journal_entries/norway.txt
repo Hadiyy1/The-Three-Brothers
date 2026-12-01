@@ -138,6 +138,29 @@ nor_union = {
 		}
 		effect = { }
 	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				c:SCA ?= this
+				AND = {
+					is_subject = yes
+					OR = {
+						NOT = { exists = c:SWE }
+						NOT = { is_subject_of = c:SWE }
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_variable = ttb_union_war_active }
+				remove_variable = ttb_union_war_active
+			}
+		}
+	}
 	
 	weight = 100
 }

@@ -43,11 +43,62 @@ on_country_formed = {
 	}
 }
 
+on_become_independent = {
+	on_actions = {
+		ttb_on_become_independent
+	}
+}
+
+ttb_on_become_independent = {
+	effect = {
+		if = {
+			limit = { has_modifier = ttb_norway_autonomous_union }
+			remove_modifier = ttb_norway_autonomous_union
+		}
+		if = {
+			limit = { has_modifier = ttb_norway_war_of_independence }
+			remove_modifier = ttb_norway_war_of_independence
+		}
+	}
+}
+
+on_won_war = {
+	on_actions = {
+		ttb_on_won_war
+	}
+}
+
+ttb_on_won_war = {
+	trigger = {
+		c:SWE ?= this
+		exists = scope:benefitted_from_wargoal
+		scope:diplomatic_play ?= {
+			is_diplomatic_play_type = dp_ttb_norwegian_independence
+		}
+	}
+	effect = {
+		set_variable = ttb_union_wargoal_enforced
+	}
+}
+
 ttb_on_country_formed = {
 	trigger = {
 		c:SCA ?= this
 	}
 	effect = {
+		ttb_union_cleanup = yes
+		if = {
+			limit = { has_modifier = ttb_karlstad_equal_union }
+			remove_modifier = ttb_karlstad_equal_union
+		}
+		if = {
+			limit = { has_modifier = ttb_union_dual_monarchy_accord }
+			remove_modifier = ttb_union_dual_monarchy_accord
+		}
+		if = {
+			limit = { has_modifier = ttb_union_amalgamated_realm }
+			remove_modifier = ttb_union_amalgamated_realm
+		}
 		if = {
 			limit = {
 				OR = {

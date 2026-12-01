@@ -352,9 +352,18 @@ scandinavia_kalmar_constitution = {
 	}
 
 	immediate = {
+		ttb_union_cleanup = yes
 		if = {
 			limit = { has_modifier = ttb_karlstad_equal_union }
 			remove_modifier = ttb_karlstad_equal_union
+		}
+		if = {
+			limit = { has_modifier = ttb_union_dual_monarchy_accord }
+			remove_modifier = ttb_union_dual_monarchy_accord
+		}
+		if = {
+			limit = { has_modifier = ttb_union_amalgamated_realm }
+			remove_modifier = ttb_union_amalgamated_realm
 		}
 	}
 

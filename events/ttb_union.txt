@@ -1,0 +1,962 @@
+﻿namespace = ttb_union
+
+# 1. The Stattholder Dispute (1859+)
+ttb_union.1 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.1.t
+	desc = ttb_union.1.d
+	flavor = ttb_union.1.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.1.a
+		default_option = yes
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					country_has_voting_franchise = no
+				}
+				add = 30
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ttb_union_change_strain = { AMOUNT = 12 }
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_union_stattholder_applause
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_union_stattholder_applause
+				years = 3
+				is_decaying = yes
+			}
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = -15
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 12
+			}
+			add_radicals = {
+				value = 0.08
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.1.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					country_has_voting_franchise = yes
+				}
+				add = 30
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		ttb_union_change_cohesion = { AMOUNT = 10 }
+		ttb_union_change_strain = { AMOUNT = -10 }
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_union_stattholder_backlash
+				years = 4
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_union_stattholder_backlash
+				years = 4
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = aristocrats
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 15
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -12
+			}
+			add_loyalists = {
+				value = 0.08
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.1.c
+		ai_chance = {
+			base = 30
+		}
+		add_modifier = {
+			name = ttb_union_vacant_stattholder
+			years = 5
+		}
+		ttb_union_change_cohesion = { AMOUNT = 5 }
+		ttb_union_change_strain = { AMOUNT = -5 }
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 5
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -5
+			}
+		}
+	}
+}
+
+# 2. The Mellanrikslagen Tariff Rift
+ttb_union.2 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.2.t
+	desc = ttb_union.2.d
+	flavor = ttb_union.2.f
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.2.a
+		default_option = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					has_law_or_variant = law_type:law_free_trade
+				}
+				add = 40
+			}
+		}
+		add_modifier = {
+			name = ttb_union_mellanrikslagen_renewed
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_union_customs_rebate_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 250
+				max = 2500
+			}
+		}
+		ttb_union_change_cohesion = { AMOUNT = 8 }
+		ttb_union_change_strain = { AMOUNT = -8 }
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_union_tariff_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_union_tariff_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 10
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -8
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.2.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_protectionism
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+				add = 60
+			}
+		}
+		add_modifier = {
+			name = ttb_union_tariff_wall
+			years = 5
+		}
+		ttb_union_change_strain = { AMOUNT = 12 }
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_union_tariff_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = ttb_union_tariff_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = -15
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 12
+			}
+			add_radicals = {
+				value = 0.06
+			}
+		}
+	}
+}
+
+# 3. The Riksretten Shockwave (1884 Impeachment / Norwegian Parliamentarism)
+ttb_union.3 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.3.t
+	desc = ttb_union.3.d
+	flavor = ttb_union.3.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.3.a
+		default_option = yes
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					country_has_voting_franchise = yes
+				}
+				add = 30
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 8 }
+		ttb_union_change_cohesion = { AMOUNT = 8 }
+		ttb_union_change_strain = { AMOUNT = -10 }
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_union_riksretten_applause
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_union_riksretten_backlash
+				years = 4
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_union_riksretten_backlash
+				years = 4
+				is_decaying = yes
+			}
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 15
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -10
+			}
+			add_loyalists = {
+				value = 0.08
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.3.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					country_has_voting_franchise = no
+				}
+				add = 50
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 30 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ttb_union_change_strain = { AMOUNT = 15 }
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_union_riksretten_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = -20
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 18
+			}
+			add_radicals = {
+				value = 0.10
+			}
+		}
+	}
+}
+
+# 5. Military Brinkmanship: Mobilization on the Frontier (Sweden)
+ttb_union.5 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_union.5.d_gp
+				trigger = {
+					ttb_norway_has_gp_backer = yes
+				}
+			}
+			triggered_desc = {
+				desc = ttb_union.5.d_dominant
+				trigger = {
+					army_power_projection >= ttb_norway_army_150_pct
+				}
+			}
+			desc = ttb_union.5.d_contested
+		}
+	}
+	flavor = ttb_union.5.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		c:NOR ?= {
+			save_scope_as = norway_scope
+		}
+	}
+
+	option = {
+		name = ttb_union.5.a
+		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					army_power_projection >= ttb_norway_army_150_pct
+					ttb_norway_has_gp_backer = no
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					ttb_norway_has_gp_backer = yes
+				}
+				add = -25
+			}
+		}
+		custom_tooltip = ttb_union_ultimatum_tt
+		c:NOR ?= {
+			trigger_event = { id = ttb_union.6 popup = yes }
+		}
+	}
+
+	option = {
+		name = ttb_union.5.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					ttb_norway_has_gp_backer = yes
+				}
+				add = 50
+			}
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization }
+			remove_modifier = ttb_union_border_mobilization
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization_expenses }
+			remove_modifier = ttb_union_border_mobilization_expenses
+		}
+		set_variable = { name = ttb_union_halted_at_border years = 2 }
+		ttb_crown_lose_control = { AMOUNT = 50 }
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 10
+			}
+			trigger_event = { id = norway_flavor.10 popup = yes }
+		}
+	}
+}
+
+# 6. Stockholm's Ultimatum (Norway Response)
+ttb_union.6 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.6.t
+	desc = ttb_union.6.d
+	flavor = ttb_union.6.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	immediate = {
+		c:SWE ?= {
+			save_scope_as = sweden_scope
+		}
+	}
+
+	option = {
+		name = ttb_union.6.a
+		default_option = yes
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					c:SWE ?= { ttb_norway_has_gp_backer = yes }
+				}
+				add = 45
+			}
+			modifier = {
+				trigger = {
+					army_power_projection >= ttb_sweden_army_75_pct
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					liberty_desire >= 75
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					c:SWE ?= {
+						army_power_projection >= ttb_norway_army_200_pct
+					}
+				}
+				add = -40
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				exists = c:SWE
+				c:SWE ?= {
+					is_at_war = no
+					is_diplomatic_play_committed_participant = no
+				}
+			}
+			c:SWE = {
+				if = { limit = { has_variable = ttb_union_war_fought } remove_variable = ttb_union_war_fought }
+				if = { limit = { has_variable = ttb_union_wargoal_enforced } remove_variable = ttb_union_wargoal_enforced }
+			}
+			create_diplomatic_play = {
+				name = ttb_norwegian_independence_war
+				escalation = 40
+				target_country = c:SWE
+				type = dp_ttb_norwegian_independence
+				add_war_goal = {
+					holder = c:SWE
+					target_country = c:NOR
+					type = humiliation
+					primary_demand = yes
+				}
+			}
+			if = {
+				limit = {
+					any_diplomatic_play = {
+						is_diplomatic_play_type = dp_ttb_norwegian_independence
+					}
+				}
+				set_variable = ttb_union_war_active
+				c:SWE = {
+					set_variable = ttb_union_war_active
+				}
+				trigger_event = { id = norway_flavor.8 popup = yes }
+				c:SWE = {
+					trigger_event = { id = ttb_union.7 popup = yes }
+				}
+			}
+			else = {
+				if = {
+					limit = { has_variable = ttb_norway_push_for_independence }
+					remove_variable = ttb_norway_push_for_independence
+				}
+				set_variable = ttb_union_play_blocked
+				if = {
+					limit = { is_subject = yes }
+					add_liberty_desire = 25
+				}
+				add_radicals = {
+					value = 0.12
+				}
+				c:SWE = {
+					set_variable = ttb_union_play_blocked
+					trigger_event = { id = ttb_union.7 popup = yes }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_variable = ttb_norway_push_for_independence }
+				remove_variable = ttb_norway_push_for_independence
+			}
+			set_variable = ttb_union_play_blocked
+			if = {
+				limit = { is_subject = yes }
+				add_liberty_desire = 25
+			}
+			add_radicals = {
+				value = 0.12
+			}
+			c:SWE ?= {
+				set_variable = ttb_union_play_blocked
+				trigger_event = { id = ttb_union.7 popup = yes }
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.6.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					c:SWE ?= {
+						army_power_projection >= ttb_norway_army_150_pct
+						ttb_norway_has_gp_backer = no
+					}
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					c:SWE ?= { ttb_norway_has_gp_backer = yes }
+				}
+				add = -35
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_norway_push_for_independence }
+			remove_variable = ttb_norway_push_for_independence
+		}
+		add_radicals = {
+			value = 0.08
+		}
+		c:SWE ?= {
+			trigger_event = { id = ttb_union.8 popup = yes }
+		}
+	}
+}
+
+# 7. Christiania Defies the Ultimatum (Sweden Notification)
+ttb_union.7 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.7.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_union.7.d_blocked
+				trigger = {
+					has_variable = ttb_union_play_blocked
+				}
+			}
+			desc = ttb_union.7.d
+		}
+	}
+	flavor = ttb_union.7.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.7.a
+		default_option = yes
+		if = {
+			limit = { has_variable = ttb_union_play_blocked }
+			remove_variable = ttb_union_play_blocked
+			c:NOR ?= {
+				if = {
+					limit = { has_variable = ttb_union_play_blocked }
+					remove_variable = ttb_union_play_blocked
+				}
+				if = {
+					limit = { has_variable = ttb_norway_push_for_independence }
+					remove_variable = ttb_norway_push_for_independence
+				}
+			}
+			if = {
+				limit = { has_modifier = ttb_union_border_mobilization }
+				remove_modifier = ttb_union_border_mobilization
+			}
+			if = {
+				limit = { has_modifier = ttb_union_border_mobilization_expenses }
+				remove_modifier = ttb_union_border_mobilization_expenses
+			}
+			ttb_union_change_strain = { AMOUNT = -20 }
+		}
+		else = {
+			change_infamy = 5
+			c:NOR ?= {
+				change_relations = {
+					country = root
+					value = -30
+				}
+			}
+		}
+	}
+}
+
+# 8. Christiania Blinks (Coercion Triumph Without War)
+ttb_union.8 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.8.t
+	desc = ttb_union.8.d
+	flavor = ttb_union.8.f
+
+	event_image = {
+		video = "votp_gunboat_diplomacy"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.8.a
+		default_option = yes
+		ttb_crown_gain_control = { AMOUNT = 50 }
+		ttb_union_change_cohesion = { AMOUNT = 20 }
+		ttb_union_change_strain = { AMOUNT = -35 }
+		change_infamy = 5
+		add_loyalists = {
+			value = 0.05
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization }
+			remove_modifier = ttb_union_border_mobilization
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization_expenses }
+			remove_modifier = ttb_union_border_mobilization_expenses
+		}
+		c:NOR ?= {
+			add_modifier = {
+				name = norway_lost_the_union_crises
+				years = 10
+				is_decaying = yes
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -25
+			}
+			add_radicals = {
+				value = 0.12
+			}
+		}
+	}
+}
+
+# 9. The Broken Union (Sweden Failure Aftermath)
+ttb_union.9 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.9.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_union.9.d_war
+				trigger = {
+					has_variable = ttb_union_lost_in_war
+				}
+			}
+			triggered_desc = {
+				desc = ttb_union.9.d_republic
+				trigger = {
+					country_has_monarchy_law = no
+				}
+			}
+			desc = ttb_union.9.d
+		}
+	}
+	flavor = ttb_union.9.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.9.a
+		default_option = yes
+		if = {
+			limit = { has_variable = ttb_union_lost_in_war }
+			remove_variable = ttb_union_lost_in_war
+		}
+		add_modifier = {
+			name = ttb_union_shattered_humiliation
+			years = 5
+			is_decaying = yes
+		}
+		ttb_crown_lose_control = { AMOUNT = 100 }
+		ttb_crown_change_tension = { AMOUNT = 25 }
+		add_radicals = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.12
+			pop_type = aristocrats
+		}
+	}
+}
+
+# 10. The Congress of the United Kingdoms (Settlement Choice)
+ttb_union.10 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.10.t
+	desc = ttb_union.10.d
+	flavor = ttb_union.10.f
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.10.a
+		trigger = {
+			ttb_union_can_amalgamate = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_variable = ttb_union_war_won
+						AND = {
+							exists = c:NOR
+							has_attitude = { who = c:NOR attitude = domineering }
+						}
+					}
+				}
+				add = 45
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_union_settlement_pending }
+			remove_variable = ttb_union_settlement_pending
+		}
+		ttb_union_apply_peaceful_amalgamation = yes
+	}
+
+	option = {
+		name = ttb_union.10.b
+		default_option = yes
+		trigger = {
+			ttb_union_can_equal_monarchy = yes
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					country_has_voting_franchise = yes
+				}
+				add = 25
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_union_settlement_pending }
+			remove_variable = ttb_union_settlement_pending
+		}
+		ttb_union_apply_equal_monarchy = yes
+	}
+
+	option = {
+		name = ttb_union.10.c
+		trigger = {
+			ttb_union_can_peaceful_dissolution = yes
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					je:je_ttb_united_kingdoms ?= {
+						"scripted_bar_progress(ttb_union_strain_bar)" >= 75
+					}
+				}
+				add = 50
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_union_settlement_pending }
+			remove_variable = ttb_union_settlement_pending
+		}
+		ttb_union_apply_peaceful_dissolution = yes
+	}
+
+	option = {
+		name = ttb_union.10.e
+		ai_chance = {
+			base = 0
+		}
+		if = {
+			limit = { has_variable = ttb_union_settlement_pending }
+			remove_variable = ttb_union_settlement_pending
+		}
+	}
+}
+
+# 11. Exhaustion on the Frontier (Inconclusive White Peace)
+ttb_union.11 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.11.t
+	desc = ttb_union.11.d
+	flavor = ttb_union.11.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	option = {
+		name = ttb_union.11.a
+		default_option = yes
+		ttb_union_change_strain = { AMOUNT = -25 }
+		ttb_union_change_cohesion = { AMOUNT = -5 }
+		ttb_crown_lose_control = { AMOUNT = 20 }
+		add_radicals = {
+			value = 0.05
+		}
+		c:NOR ?= {
+			add_radicals = {
+				value = 0.05
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -10
+			}
+		}
+	}
+}
+

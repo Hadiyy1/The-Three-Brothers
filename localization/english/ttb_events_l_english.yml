@@ -387,21 +387,23 @@
 
  sweden_crown.13.t: "The Storting's Defiance"
  sweden_crown.13.d: "In a momentous and unprecedented act, the Norwegian Storting has responded to King [ROOT.GetCountry.GetRuler.GetFirstName]'s veto of the Consulate Law by unanimously declaring the union with Sweden dissolved. They argue that by refusing to form a new Norwegian government that would sanction the law, the King has abandoned his constitutional duties and has therefore ceased to reign as King of Norway. This act of constitutional rebellion has plunged the two kingdoms into a profound crisis."
+ sweden_crown.13.d_early: "Accumulated grievances over royal vetoes, customs policy, and the Eidsvoll Constitution have brought Christiania to open defiance. A majority in the Norwegian Storting has voted to repudiate Stockholm's authority and declare the Union dead in law unless their demands are met. The honor of Sweden and the survival of the 1814 compact hang by a thread."
  sweden_crown.13.f: "'Revolution in the guise of law!' thundered a conservative member of the Riksdag. 'They have used our King's adherence to the union's integrity as a pretext to tear up its foundations. This is not a legal proceeding; it is a declaration of rebellion by another name. The honor of Sweden and the integrity of the Crown are at stake!'"
- sweden_crown.13.a: "Send in the army and seize control of the Storting!"
+ sweden_crown.13.a: "Mobilize along the frontier! This defiance will not stand."
  sweden_crown.13.b: "Negotiate with the Storting and seek a settlement."
 
  sweden_crown.14.t: "The Occupation of the Storting"
- sweden_crown.14.d: "On the King's command, Norwegian officers still loyal to the crown marched on Christiania. They were met with fierce resistance from barricades manned by mutinous soldiers and citizen militias. For two days, the capital was a battlefield. The tide turned only with the arrival of loyal, Swedish-born regiments, whose reinforcements allowed our forces to break through the defenses and seize the Storting building. Key independence leaders have been arrested, while others have fled into the countryside. The Norwegian tricolor has been torn down and the union flag raised over the occupied parliament. While we may have decapitated their government, the city is seething with resentment, and the regular Norwegian army continues to mobilize against us."
- sweden_crown.14.f: "A telegram arrives from the commanding general in Christiania: 'Per His Majesty's command, the Storting is secure. Norwegian guard units offered spirited resistance but have been neutralized. The primary secessionist leaders are in custody. The city is now quiet, but it is the quiet of a coiled snake. Awaiting further orders on the administration of the occupation.'"
- sweden_crown.14.a: "We have made our point—let us push this no further."
+ sweden_crown.14.d: "Following our victory over Christiania's defiance, Swedish columns have marched into the Norwegian capital and cordoned off the Storting building. Key separatist ministers have been forced from office, the pure tricolor has been hauled down from Akershus, and officers loyal to the Crown keep uneasy watch over the harbor. Norway remains sullen, yet Stockholm once more commands the field."
+ sweden_crown.14.f: "A telegram arrives from the commanding general in Christiania: 'Per His Majesty's command, the Storting is secure. Armed resistance has collapsed across the frontier and the primary secessionist leaders are in custody. The city is quiet, though it is the quiet of a coiled spring. Awaiting further orders on the settlement of the kingdom.'"
+ sweden_crown.14.a: "We have broken their defiance—bind them tighter to the Crown."
+ sweden_crown.14.b: "Dissolve the Storting! Merge the Two Kingdoms into One Realm."
 
  sweden_crown.15.t: "The Karlstad Negotiations: A Union's End?"
  sweden_crown.15.d: "Delegates from both kingdoms have gathered in Karlstad. The Norwegians, buoyed by the Storting's defiant declaration, demand nothing less than the full dissolution of the union. Continued insistence on maintaining the union likely means war, a costly prospect with uncertain international backing. Accepting dissolution, while damaging to our prestige, prevents bloodshed and recognizes the seemingly irreconcilable differences between the two peoples."
- sweden_crown.15.f: "For ninety years, our crowns were linked. We shared monarchs, faced the world with a single voice, however strained. But the Norwegian spirit, nurtured by their Storting and their separate identity, chafes under any shared yoke. Perhaps it is wiser to part as friends, however reluctantly, than to let this union curdle into enmity and war."
+ sweden_crown.15.f: "Since 1814, our crowns have been linked. We shared monarchs, faced the world with a single voice, however strained. But the Norwegian spirit, nurtured by their Storting and their separate identity, chafes under any shared yoke. Perhaps it is wiser to part as friends, however reluctantly, than to let this union curdle into enmity and war."
  sweden_crown.15.a: "Accept the dissolution. Norway shall be independent."
  sweden_crown.15.b: "Offer an Equal Union—grant Christiania full home rule under a shared Crown."
- sweden_crown.15.c: "This defiance cannot stand. Send in the army!"
+ sweden_crown.15.c: "Walk out of Karlstad and mobilize along the frontier!"
 
  sweden_crown.16.t: "The Royal Eriksgata"
  sweden_crown.16.d: "Following the medieval rite of Swedish kings, [SCOPE.sCharacter('swedish_king').GetFullName] rides forth across the provinces—from Uppsala's cathedral square to the iron towns of Bergslagen and the harbors of the west. Banners hang from timber gables and parish bells ring as burghers and farmers alike gather to take the measure of their sovereign."
@@ -608,6 +610,16 @@
  norway_flavor.11.d: "Victory through diplomacy! The tense negotiations in Karlstad have borne fruit. The Swedish government, recognizing the Storting's resolve, have formally agreed to dissolve the Personal Union. After decades of striving for equality and autonomy, Norway stands once again as a fully sovereign nation, its destiny entirely in its own hands."
  norway_flavor.11.f: "The Swedish flag is lowered, the pure Norwegian tricolor rises in its place! Cannons salute from Akershus Fortress! From Hammerfest to Lindesnes, the nation celebrates! Ninety years under a shared crown have ended not in war, but in mutual recognition. A new era dawns for Norway!"
  norway_flavor.11.a: "A New Dawn for Norway!"
+
+ norway_flavor.13.t: "The Pure Flag Vetoed"
+ norway_flavor.13.d: "Word has arrived from Stockholm: the Crown has refused sanction to the Storting's Pure Flag bill, insisting that Norwegian vessels continue to bear the Union mark. Across Christiania and Bergen, newspapers denounce the 'sildesalaten' badge as a symbol of provincial subjection."
+ norway_flavor.13.f: "\"They fear a strip of red, white, and blue more than an honest parliament,\" muttered a Bergen shipowner, staring up at the union canton fluttering above the quay."
+ norway_flavor.13.a: "This slight will not be forgotten."
+
+ norway_flavor.14.t: "The Pure Flag Sanctioned"
+ norway_flavor.14.d: "In an unexpected concession to Christiania, Stockholm has permitted the Pure Norwegian Flag bill to take effect without royal veto. Bells ring from harbor towns as merchant captains hoist the unadorned tricolor to their mastheads."
+ norway_flavor.14.f: "\"She sails cleanly under our own colors at last!\" cheered the dockworkers along Pipervika as a bark cleared the fjord with a pure cross of red, white, and blue."
+ norway_flavor.14.a: "A welcome gesture from Stockholm."
 
 # Finland
  finland_flavor.100.t: "Language Strife"

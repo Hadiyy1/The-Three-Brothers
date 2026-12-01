@@ -1106,3 +1106,290 @@ ttb_osterland_settlement_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+ttb_union_cohesion_bar = {
+	name = "ttb_union_cohesion_bar"
+	desc = "ttb_union_cohesion_bar_desc"
+
+	default = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= {
+					relations:prev >= relations_threshold:amicable
+				}
+			}
+			add = {
+				desc = "ttb_union_amicable_relations_tt"
+				value = 0.25
+			}
+			else = {
+				limit = {
+					exists = c:NOR
+					c:NOR ?= {
+						relations:prev < relations_threshold:neutral
+					}
+				}
+				subtract = {
+					desc = "ttb_union_poor_relations_tt"
+					value = 0.35
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= {
+					liberty_desire < 25
+				}
+			}
+			add = {
+				desc = "ttb_union_loyal_norway_tt"
+				value = 0.20
+			}
+			else = {
+				limit = {
+					exists = c:NOR
+					c:NOR ?= {
+						liberty_desire >= 50
+					}
+				}
+				subtract = {
+					desc = "ttb_union_restive_norway_tt"
+					value = 0.40
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				country_has_voting_franchise = yes
+				exists = c:NOR
+				c:NOR ?= {
+					country_has_voting_franchise = yes
+				}
+			}
+			add = {
+				desc = "ttb_union_shared_parliamentarism_tt"
+				value = 0.20
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				country_has_voting_franchise = no
+				je:je_ttb_united_kingdoms ?= {
+					"scripted_bar_progress(ttb_union_cohesion_bar)" >= 60
+				}
+			}
+			subtract = {
+				desc = "ttb_union_oligarchic_ceiling_tt"
+				value = 0.45
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_modifier = ttb_union_committee_active
+			}
+			add = {
+				desc = "ttb_union_committee_cohesion_tt"
+				value = 0.30
+			}
+			else = {
+				limit = {
+					has_modifier = ttb_union_riksakt_assertion
+				}
+				add = {
+					desc = "ttb_union_riksakt_cohesion_tt"
+					value = 0.15
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				is_at_war = no
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "ttb_union_stable_stockholm_tt"
+				value = 0.10
+			}
+			else = {
+				limit = {
+					OR = {
+						any_civil_war = { always = yes }
+						government_legitimacy < 25
+					}
+				}
+				subtract = {
+					desc = "ttb_union_unstable_stockholm_tt"
+					value = 0.45
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				je:je_ttb_united_kingdoms ?= {
+					"scripted_bar_progress(ttb_union_strain_bar)" >= 65
+				}
+			}
+			subtract = {
+				desc = "ttb_union_strain_drag_tt"
+				value = 0.50
+			}
+		}
+	}
+
+	start_value = 35
+	min_value = 0
+	max_value = 100
+}
+
+ttb_union_strain_bar = {
+	name = "ttb_union_strain_bar"
+	desc = "ttb_union_strain_bar_desc"
+
+	default_bad = yes
+	is_inverted = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				country_has_voting_franchise = no
+				exists = c:NOR
+				c:NOR ?= {
+					country_has_voting_franchise = yes
+				}
+			}
+			add = {
+				desc = "ttb_union_constitutional_rift_tt"
+				value = 0.25
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_protectionism
+					has_law_or_variant = law_type:law_isolationism
+				}
+				exists = c:NOR
+				c:NOR ?= {
+					OR = {
+						has_law_or_variant = law_type:law_free_trade
+						has_law_or_variant = law_type:law_mercantilism
+					}
+				}
+			}
+			add = {
+				desc = "ttb_union_tariff_rift_tt"
+				value = 0.30
+			}
+			else = {
+				limit = {
+					has_law_or_variant = law_type:law_free_trade
+					exists = c:NOR
+					c:NOR ?= {
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				subtract = {
+					desc = "ttb_union_tariff_harmony_tt"
+					value = 0.20
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= {
+					liberty_desire >= 50
+				}
+			}
+			add = {
+				desc = "ttb_union_high_ld_tt"
+				value = 0.40
+			}
+			else = {
+				limit = {
+					exists = c:NOR
+					c:NOR ?= {
+						liberty_desire < 25
+					}
+				}
+				subtract = {
+					desc = "ttb_union_low_ld_tt"
+					value = 0.20
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= {
+					has_variable = ttb_nor_the_merchant_navy
+				}
+			}
+			add = {
+				desc = "ttb_union_nor_merchant_fleet_tt"
+				value = 0.30
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_modifier = ttb_officers_coup
+					has_modifier = ttb_iron_regency
+					has_modifier = ttb_coup_riksdag_suspended
+				}
+			}
+			add = {
+				desc = "ttb_union_stockholm_coup_tt"
+				value = 0.60
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_modifier = ttb_union_riksakt_assertion
+			}
+			add = {
+				desc = "ttb_union_riksakt_strain_tt"
+				value = 0.35
+			}
+			else = {
+				limit = {
+					has_modifier = ttb_union_committee_active
+				}
+				subtract = {
+					desc = "ttb_union_committee_strain_tt"
+					value = 0.35
+				}
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ttb_norway_has_gp_backer = yes
+			}
+			add = {
+				desc = "ttb_union_gp_meddling_tt"
+				value = 0.35
+			}
+		}
+	}
+
+	start_value = 20
+	min_value = 0
+	max_value = 100
+}
+

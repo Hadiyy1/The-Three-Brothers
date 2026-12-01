@@ -1,0 +1,304 @@
+﻿# Country-scope scripted effects for the Sweden-Norway Union (je_ttb_united_kingdoms).
+
+ttb_union_change_cohesion = {
+	je:je_ttb_united_kingdoms ?= {
+		add_progress = {
+			name = ttb_union_cohesion_bar
+			value = $AMOUNT$
+		}
+	}
+}
+
+ttb_union_change_strain = {
+	je:je_ttb_united_kingdoms ?= {
+		add_progress = {
+			name = ttb_union_strain_bar
+			value = $AMOUNT$
+		}
+	}
+}
+
+ttb_union_clear_stances = {
+	if = {
+		limit = { has_modifier = ttb_union_committee_active }
+		remove_modifier = ttb_union_committee_active
+	}
+	if = {
+		limit = { has_modifier = ttb_union_committee_expenses }
+		remove_modifier = ttb_union_committee_expenses
+	}
+	if = {
+		limit = { has_modifier = ttb_union_riksakt_assertion }
+		remove_modifier = ttb_union_riksakt_assertion
+	}
+}
+
+ttb_union_cleanup = {
+	ttb_union_clear_stances = yes
+	if = {
+		limit = { has_modifier = ttb_union_border_mobilization }
+		remove_modifier = ttb_union_border_mobilization
+	}
+	if = {
+		limit = { has_modifier = ttb_union_border_mobilization_expenses }
+		remove_modifier = ttb_union_border_mobilization_expenses
+	}
+	if = { limit = { has_modifier = ttb_union_vacant_stattholder } remove_modifier = ttb_union_vacant_stattholder }
+	if = { limit = { has_modifier = ttb_union_mellanrikslagen_renewed } remove_modifier = ttb_union_mellanrikslagen_renewed }
+	if = { limit = { has_modifier = ttb_union_customs_rebate_expenses } remove_modifier = ttb_union_customs_rebate_expenses }
+	if = { limit = { has_modifier = ttb_union_tariff_wall } remove_modifier = ttb_union_tariff_wall }
+	if = { limit = { has_modifier = ttb_union_consular_reform_expenses } remove_modifier = ttb_union_consular_reform_expenses }
+	if = { limit = { has_modifier = sweden_caved_to_norway } remove_modifier = sweden_caved_to_norway }
+	if = { limit = { has_variable = ttb_union_stance_cooldown } remove_variable = ttb_union_stance_cooldown }
+	if = { limit = { has_variable = ttb_union_showdown_cooldown } remove_variable = ttb_union_showdown_cooldown }
+	if = { limit = { has_variable = ttb_union_settlement_pending } remove_variable = ttb_union_settlement_pending }
+	if = { limit = { has_variable = ttb_union_war_active } remove_variable = ttb_union_war_active }
+	if = { limit = { has_variable = ttb_union_war_fought } remove_variable = ttb_union_war_fought }
+	if = { limit = { has_variable = ttb_union_wargoal_enforced } remove_variable = ttb_union_wargoal_enforced }
+	if = { limit = { has_variable = ttb_union_halted_at_border } remove_variable = ttb_union_halted_at_border }
+	if = { limit = { has_variable = ttb_union_stattholder_fired } remove_variable = ttb_union_stattholder_fired }
+	if = { limit = { has_variable = ttb_union_mellanrikslagen_fired } remove_variable = ttb_union_mellanrikslagen_fired }
+	if = { limit = { has_variable = ttb_union_riksretten_fired } remove_variable = ttb_union_riksretten_fired }
+	if = { limit = { has_variable = ttb_union_flag_crisis_fired } remove_variable = ttb_union_flag_crisis_fired }
+	if = { limit = { has_variable = ttb_union_consular_crisis_fired } remove_variable = ttb_union_consular_crisis_fired }
+	if = { limit = { has_variable = ttb_union_war_won } remove_variable = ttb_union_war_won }
+	if = {
+		limit = {
+			exists = c:NOR
+			c:NOR ?= { has_variable = ttb_union_war_active }
+		}
+		c:NOR = {
+			remove_variable = ttb_union_war_active
+		}
+	}
+}
+
+ttb_union_apply_equal_monarchy = {
+	set_variable = ttb_union_settled_equal_union
+	ttb_crown_lose_control = { AMOUNT = 50 }
+	ttb_crown_change_tension = { AMOUNT = -10 }
+	add_modifier = {
+		name = ttb_karlstad_equal_union
+		years = 5
+	}
+	add_modifier = {
+		name = ttb_union_dual_monarchy_accord
+		years = 20
+	}
+	add_radicals = {
+		value = 0.15
+		pop_type = officers
+	}
+	add_radicals = {
+		value = 0.10
+		pop_type = aristocrats
+	}
+	c:NOR ?= {
+		change_relations = {
+			country = root
+			value = 35
+		}
+		if = {
+			limit = { is_subject_of = root }
+			add_liberty_desire = -30
+		}
+		add_loyalists = {
+			value = 0.10
+		}
+		if = {
+			limit = { NOT = { has_modifier = ttb_norway_autonomous_union } }
+			add_modifier = {
+				name = ttb_norway_autonomous_union
+			}
+		}
+		set_variable = ttb_norway_dominion
+	}
+}
+
+ttb_union_apply_peaceful_dissolution = {
+	set_variable = ttb_union_settled_dissolution
+	ttb_crown_lose_control = { AMOUNT = 80 }
+	ttb_crown_change_tension = { AMOUNT = 15 }
+	add_modifier = {
+		name = ttb_union_karlstad_goodwill
+		years = 10
+	}
+	add_radicals = {
+		value = 0.12
+		pop_type = officers
+	}
+	add_radicals = {
+		value = 0.10
+		pop_type = aristocrats
+	}
+	add_radicals = {
+		value = 0.04
+	}
+	ig:ig_armed_forces ?= {
+		add_modifier = {
+			name = ttb_union_dissolution_bitter
+			years = 5
+			is_decaying = yes
+		}
+	}
+	ig:ig_landowners ?= {
+		add_modifier = {
+			name = ttb_union_dissolution_bitter
+			years = 5
+			is_decaying = yes
+		}
+	}
+	c:NOR ?= {
+		if = {
+			limit = { has_modifier = ttb_norway_autonomous_union }
+			remove_modifier = ttb_norway_autonomous_union
+		}
+		if = {
+			limit = { is_subject_of = root }
+			make_independent = yes
+		}
+		change_relations = {
+			country = root
+			value = 50
+		}
+		trigger_event = { id = norway_flavor.11 popup = yes }
+	}
+	if = {
+		limit = { exists = c:NOR }
+		create_bidirectional_truce = {
+			country = c:NOR
+			months = 60
+		}
+	}
+	if = {
+		limit = {
+			exists = c:NOR
+			is_at_war = no
+			c:NOR ?= {
+				is_at_war = no
+				NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+			}
+			NOT = {
+				any_scope_treaty = {
+					binds = c:NOR
+					any_scope_article = {
+						OR = {
+							has_type = defensive_pact
+							has_type = alliance
+						}
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = ttb_treaty_karlstad_accord
+			first_country = root
+			second_country = c:NOR
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+}
+
+ttb_union_apply_peaceful_amalgamation = {
+	set_variable = ttb_union_settled_amalgamation
+	if = {
+		limit = {
+			exists = c:NOR
+			c:NOR ?= {
+				is_subject_of = root
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+		annex_with_incorporation = c:NOR
+	}
+	change_infamy = 12
+	ttb_crown_gain_control = { AMOUNT = 60 }
+	ttb_crown_change_tension = { AMOUNT = 10 }
+	add_modifier = {
+		name = ttb_union_amalgamated_realm
+		years = 20
+	}
+	add_modifier = {
+		name = ttb_union_amalgamation_expenses
+		years = 10
+		multiplier = {
+			value = gdp
+			divide = 14000
+			min = 500
+			max = 5000
+		}
+	}
+	add_radicals = {
+		culture = cu:norwegian
+		value = 0.18
+	}
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_EASTERN_NORWAY
+				state_region = s:STATE_WESTERN_NORWAY
+				state_region = s:STATE_NORTHERN_NORWAY
+			}
+		}
+		add_modifier = {
+			name = ttb_norwegian_passive_resistance
+			years = 5
+			is_decaying = yes
+		}
+	}
+}
+
+ttb_union_apply_forced_amalgamation = {
+	set_variable = ttb_union_settled_amalgamation
+	if = {
+		limit = {
+			exists = c:NOR
+			c:NOR ?= {
+				is_subject_of = root
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+		annex = c:NOR
+	}
+	change_infamy = 20
+	ttb_crown_gain_control = { AMOUNT = 80 }
+	ttb_crown_change_tension = { AMOUNT = 20 }
+	add_modifier = {
+		name = ttb_union_amalgamated_realm
+		years = 20
+	}
+	add_modifier = {
+		name = ttb_union_amalgamation_expenses
+		years = 10
+		multiplier = {
+			value = gdp
+			divide = 12000
+			min = 750
+			max = 6000
+		}
+	}
+	add_radicals = {
+		culture = cu:norwegian
+		value = 0.30
+	}
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_EASTERN_NORWAY
+				state_region = s:STATE_WESTERN_NORWAY
+				state_region = s:STATE_NORTHERN_NORWAY
+			}
+		}
+		add_modifier = {
+			name = ttb_norwegian_passive_resistance
+			years = 10
+			is_decaying = yes
+		}
+	}
+}
