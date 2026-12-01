@@ -48,7 +48,12 @@ ttb_apply_kalmar_constitution_amendment = {
 			}
 		}
 		if = {
-			limit = { var:ttb_kalmar_structure ?= 1 }
+			limit = {
+				OR = {
+					var:ttb_kalmar_structure ?= 1
+					var:ttb_kalmar_constitution_choice ?= 1
+				}
+			}
 			if = {
 				limit = { exists = ig:ig_petty_bourgeoisie }
 				ig:ig_petty_bourgeoisie = { save_scope_as = ttb_kalmar_sponsor }
@@ -73,7 +78,12 @@ ttb_apply_kalmar_constitution_amendment = {
 			}
 		}
 		else_if = {
-			limit = { var:ttb_kalmar_structure ?= 3 }
+			limit = {
+				OR = {
+					var:ttb_kalmar_structure ?= 3
+					var:ttb_kalmar_constitution_choice ?= 3
+				}
+			}
 			if = {
 				limit = { exists = ig:ig_rural_folk }
 				ig:ig_rural_folk = { save_scope_as = ttb_kalmar_sponsor }
@@ -123,3 +133,123 @@ ttb_apply_kalmar_constitution_amendment = {
 		}
 	}
 }
+
+ttb_sca_post_formation_effect = {
+	set_global_variable = has_formed_sca
+	ttb_union_cleanup = yes
+	if = {
+		limit = { has_modifier = ttb_karlstad_equal_union }
+		remove_modifier = ttb_karlstad_equal_union
+	}
+	if = {
+		limit = { has_modifier = ttb_union_dual_monarchy_accord }
+		remove_modifier = ttb_union_dual_monarchy_accord
+	}
+	if = {
+		limit = { has_modifier = ttb_union_amalgamated_realm }
+		remove_modifier = ttb_union_amalgamated_realm
+	}
+	if = {
+		limit = { has_modifier = military_scandinavism }
+		remove_modifier = military_scandinavism
+	}
+	if = {
+		limit = { has_modifier = societal_scandinavism }
+		remove_modifier = societal_scandinavism
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:swedish } }
+		add_primary_culture = cu:swedish
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:danish } }
+		add_primary_culture = cu:danish
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:norwegian } }
+		add_primary_culture = cu:norwegian
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:icelandic } }
+		add_primary_culture = cu:icelandic
+	}
+	if = {
+		limit = {
+			OR = {
+				has_variable = ttb_osterland_bilingual_settled
+				AND = {
+					has_global_variable = ttb_osterland_bilingual_settled_global
+					ttb_controls_finland_mainland = yes
+				}
+			}
+		}
+		set_variable = ttb_osterland_bilingual_settled
+		set_variable = ttb_finland_integration_settled
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:finnish } }
+			add_primary_culture = cu:finnish
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_variable = ttb_osterland_grand_duchy_settled
+				AND = {
+					has_global_variable = ttb_osterland_grand_duchy_settled_global
+					ttb_controls_finland_mainland = yes
+				}
+			}
+		}
+		set_variable = ttb_osterland_grand_duchy_settled
+		set_variable = ttb_finland_integration_settled
+		if = {
+			limit = {
+				NOT = { exists = c:FIN }
+				ttb_owns_mainland_finland = yes
+			}
+			ttb_osterland_establish_grand_duchy = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = ttb_finland_integration_settled }
+			has_global_variable = ttb_finland_integration_settled_global
+			ttb_controls_finland_mainland = yes
+		}
+		set_variable = ttb_finland_integration_settled
+	}
+	if = {
+		limit = {
+			NOT = { has_journal_entry = je_form_scandinavia }
+			NOT = { has_variable = ttb_sca_formation_reward_fired }
+		}
+		trigger_event = { id = scandinavia_flavor.5 popup = yes days = 1 }
+	}
+}
+
+ttb_transfer_partner_subjects_to_root = {
+	if = {
+		limit = { num_subjects >= 1 }
+		every_direct_subject = {
+			limit = {
+				NOT = { this = root }
+			}
+			if = {
+				limit = {
+					OR = {
+						is_subject_type = subject_type_personal_union
+						is_subject_type = subject_type_crown_land
+					}
+					root = {
+						NOT = { has_law_or_variant = law_type:law_monarchy }
+					}
+				}
+				change_subject_type = subject_type_protectorate
+			}
+			root = {
+				transfer_subject = prev
+			}
+		}
+	}
+}
+

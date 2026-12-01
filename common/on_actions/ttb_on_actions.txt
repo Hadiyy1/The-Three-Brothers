@@ -115,64 +115,71 @@ ttb_on_country_formed = {
 		c:SCA ?= this
 	}
 	effect = {
-		ttb_union_cleanup = yes
 		if = {
-			limit = { has_modifier = ttb_karlstad_equal_union }
-			remove_modifier = ttb_karlstad_equal_union
+			limit = { was_formed_from = SWE }
+			set_variable = ttb_formed_sca_from_swe
 		}
-		if = {
-			limit = { has_modifier = ttb_union_dual_monarchy_accord }
-			remove_modifier = ttb_union_dual_monarchy_accord
+		else_if = {
+			limit = { was_formed_from = DEN }
+			set_variable = ttb_formed_sca_from_den
 		}
-		if = {
-			limit = { has_modifier = ttb_union_amalgamated_realm }
-			remove_modifier = ttb_union_amalgamated_realm
+		else_if = {
+			limit = { was_formed_from = NOR }
+			set_variable = ttb_formed_sca_from_nor
 		}
-		if = {
-			limit = {
-				OR = {
-					has_variable = ttb_osterland_bilingual_settled
-					AND = {
-						has_global_variable = ttb_osterland_bilingual_settled_global
-						ttb_controls_finland_mainland = yes
-					}
-				}
+		ttb_sca_post_formation_effect = yes
+	}
+}
+
+on_law_activated = {
+	on_actions = {
+		ttb_on_law_activated_kalmar
+	}
+}
+
+ttb_on_law_activated_kalmar = {
+	trigger = {
+		OR = {
+			type = law_type:law_monarchy
+			type = law_type:law_social_monarchy
+			type = law_type:law_presidential_republic
+			type = law_type:law_parliamentary_republic
+			type = law_type:law_theocracy
+			type = law_type:law_council_republic
+			type = law_type:law_corporate_state
+		}
+		owner ?= {
+			c:SCA ?= this
+			has_variable = ttb_kalmar_constitution_choice
+		}
+	}
+	effect = {
+		owner = {
+			ttb_apply_kalmar_constitution_amendment = yes
+		}
+	}
+}
+
+on_amendment_repealed = {
+	on_actions = {
+		ttb_on_amendment_repealed_kalmar
+	}
+}
+
+ttb_on_amendment_repealed_kalmar = {
+	trigger = {
+		c:SCA ?= this
+		has_variable = ttb_kalmar_constitution_choice
+		scope:amendment ?= {
+			OR = {
+				amendment_type:ttb_amendment_kalmar_unitary ?= this.type
+				amendment_type:ttb_amendment_kalmar_federal ?= this.type
+				amendment_type:ttb_amendment_kalmar_confederal ?= this.type
 			}
-			set_variable = ttb_osterland_bilingual_settled
-			set_variable = ttb_finland_integration_settled
-			if = {
-				limit = { NOT = { country_has_primary_culture = cu:finnish } }
-				add_primary_culture = cu:finnish
-			}
 		}
-		if = {
-			limit = {
-				OR = {
-					has_variable = ttb_osterland_grand_duchy_settled
-					AND = {
-						has_global_variable = ttb_osterland_grand_duchy_settled_global
-						ttb_controls_finland_mainland = yes
-					}
-				}
-			}
-			set_variable = ttb_osterland_grand_duchy_settled
-			set_variable = ttb_finland_integration_settled
-			if = {
-				limit = {
-					NOT = { exists = c:FIN }
-					ttb_owns_mainland_finland = yes
-				}
-				ttb_osterland_establish_grand_duchy = yes
-			}
-		}
-		if = {
-			limit = {
-				NOT = { has_variable = ttb_finland_integration_settled }
-				has_global_variable = ttb_finland_integration_settled_global
-				ttb_controls_finland_mainland = yes
-			}
-			set_variable = ttb_finland_integration_settled
-		}
+	}
+	effect = {
+		remove_variable = ttb_kalmar_constitution_choice
 	}
 }
 

@@ -321,6 +321,20 @@ ttb_retake_finland_renounce_button = {
 	possible = {
 		is_at_war = no
 		NOT = { has_variable = ttb_retake_finland_renounced }
+		custom_tooltip = {
+			text = ttb_retake_finland_no_finnish_states_tt
+			NOT = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_ALAND
+						ttb_is_mainland_finnish_state = yes
+					}
+				}
+			}
+			NOT = {
+				c:FIN ?= { is_subject_of = root }
+			}
+		}
 	}
 
 	ai_chance = {
@@ -332,9 +346,31 @@ ttb_retake_finland_renounce_button = {
 			text = ttb_retake_finland_renounce_tt
 			set_variable = ttb_retake_finland_renounced
 		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_finland_renounced_ig_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_finland_renounced_ig_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			value = 0.15
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.10
+			pop_type = aristocrats
+		}
 		if = {
 			limit = { exists = c:RUS }
-			c:RUS = {
+			c:RUS ?= {
 				change_relations = {
 					country = root
 					value = 15
@@ -343,7 +379,7 @@ ttb_retake_finland_renounce_button = {
 		}
 		if = {
 			limit = { exists = c:FIN }
-			c:FIN = {
+			c:FIN ?= {
 				change_relations = {
 					country = root
 					value = 20
@@ -568,6 +604,7 @@ ttb_nordic_treaty_of_union_button = {
 					c:SWE ?= this
 					c:DEN ?= this
 					c:NOR ?= this
+					c:ICL ?= this
 				}
 				is_subject = no
 			}
@@ -581,6 +618,7 @@ ttb_nordic_treaty_of_union_button = {
 						c:SWE ?= this
 						c:DEN ?= this
 						c:NOR ?= this
+						c:ICL ?= this
 					}
 					is_subject = no
 				}
@@ -661,6 +699,7 @@ ttb_nordic_treaty_of_union_button = {
 						c:SWE ?= this
 						c:DEN ?= this
 						c:NOR ?= this
+						c:ICL ?= this
 					}
 					is_subject = no
 				}

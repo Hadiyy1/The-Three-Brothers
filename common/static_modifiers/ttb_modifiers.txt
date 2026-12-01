@@ -526,6 +526,11 @@ ttb_sundsvall_ashes = {
 	building_furniture_manufactory_throughput_add = -0.10
 }
 
+ttb_finland_renounced_ig_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+
 ttb_st_barthelemy_buyout_expenses = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1

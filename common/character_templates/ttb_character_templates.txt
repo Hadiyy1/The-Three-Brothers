@@ -16,10 +16,7 @@ swe_louis_gerard_de_geer_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			OR = {
-				c:SWE ?= this
-				c:SCA ?= this
-			}
+			ttb_is_sweden_or_swedish_sca = yes
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -49,10 +46,7 @@ swe_axel_adlercreutz_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			OR = {
-				c:SWE ?= this
-				c:SCA ?= this
-			}
+			ttb_is_sweden_or_swedish_sca = yes
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -81,16 +75,7 @@ swe_andre_oscar_wallenberg_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			OR = {
-				AND = {
-					exists = c:SWE
-					this = c:SWE
-				}
-				AND = {
-					exists = c:SCA
-					this = c:SCA
-				}
-			}
+			ttb_is_sweden_or_swedish_sca = yes
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -117,16 +102,7 @@ swe_hjalmar_branting_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			OR = {
-				AND = {
-					exists = c:SWE
-					this = c:SWE
-				}
-				AND = {
-					exists = c:SCA
-					this = c:SCA
-				}
-			}
+			ttb_is_sweden_or_swedish_sca = yes
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -351,9 +327,10 @@ swe_pehr_erland_lagerhjelm_template = { # Pehr Erland Lagerhjelm, Bofors AB
 nor_frederik_due_template = {
 	first_name = Frederik
 	last_name = Due
+	historical = yes
 	culture = cu:norwegian
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_moderate
 	interest_group = ig_armed_forces
 	birth_date = 1796.4.14
@@ -363,8 +340,13 @@ nor_frederik_due_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:NOR
-			this = c:NOR
+			OR = {
+				c:NOR ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_nor = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -378,9 +360,10 @@ nor_frederik_due_template = {
 nor_johan_sverdrup_template = {
 	first_name = Johan
 	last_name = Sverdrup
+	historical = yes
 	culture = cu:norwegian
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_radical
 	interest_group = ig_intelligentsia
 	birth_date = 1816.7.3
@@ -390,8 +373,13 @@ nor_johan_sverdrup_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:NOR
-			this = c:NOR
+			OR = {
+				c:NOR ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_nor = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -410,9 +398,10 @@ nor_johan_sverdrup_template = {
 nor_soren_jaabaek_template = {
 	first_name = Soren
 	last_name = Jaabaek
+	historical = yes
 	culture = cu:norwegian
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_feminist
 	interest_group = ig_rural_folk
 	birth_date = 1816.7.3
@@ -421,8 +410,13 @@ nor_soren_jaabaek_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:NOR
-			this = c:NOR
+			OR = {
+				c:NOR ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_nor = yes
+				}
+			}
 			has_technology_researched = feminism
 		}
 		interest_group_trigger = {
@@ -437,9 +431,10 @@ nor_soren_jaabaek_template = {
 nor_marcus_thrane_template = {
 	first_name = Marcus
 	last_name = Thrane
+	historical = yes
 	culture = cu:norwegian
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_radical
 	interest_group = ig_trade_unions
 	birth_date = 1816.10.14
@@ -448,8 +443,13 @@ nor_marcus_thrane_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:NOR
-			this = c:NOR
+			OR = {
+				c:NOR ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_nor = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_interest_group_type = ig_trade_unions
@@ -631,9 +631,10 @@ nor_haakon_finne_template = { # Haakon Finne, Kongsberg Våpenfabrikk
 den_nfs_grundtvig_template = {
 	first_name = Nikolai_Frederik_Severin
 	last_name = Grundtvig
+	historical = yes
 	culture = cu:danish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_utilitarian_leader
 	interest_group = ig_devout
 	birth_date = 1802.10.25
@@ -643,8 +644,13 @@ den_nfs_grundtvig_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:DEN
-			this = c:DEN
+			OR = {
+				c:DEN ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_den = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -658,9 +664,10 @@ den_nfs_grundtvig_template = {
 den_balthazar_christensen_template = {
 	first_name = Balthazar
 	last_name = Christensen
+	historical = yes
 	culture = cu:danish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_moderate
 	interest_group = ig_rural_folk
 	birth_date = 1802.10.25
@@ -670,8 +677,13 @@ den_balthazar_christensen_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:DEN
-			this = c:DEN
+			OR = {
+				c:DEN ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_den = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -685,9 +697,10 @@ den_balthazar_christensen_template = {
 den_jacob_bronnum_template = {
 	first_name = Jacob
 	last_name = Bronnum
+	historical = yes
 	culture = cu:danish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_reformer
 	interest_group = ig_landowners
 	birth_date = 1825.4.16
@@ -696,8 +709,13 @@ den_jacob_bronnum_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:DEN
-			this = c:DEN
+			OR = {
+				c:DEN ?= this
+				AND = {
+					c:SCA ?= this
+					ttb_was_formed_from_den = yes
+				}
+			}
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -763,9 +781,10 @@ den_carl_jacobsen_template = { # Carl Christian Hillman Jacobsen, Carlsberg
 fin_yrjo_koskinen_template = {
 	first_name = Yrjo
 	last_name = Koskinen
+	historical = yes
 	culture = cu:swedish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_traditionalist
 	interest_group = ig_landowners
 	birth_date = 1830.12.10
@@ -775,8 +794,7 @@ fin_yrjo_koskinen_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:FIN
-			this = c:FIN
+			c:FIN ?= this
 		}
 		interest_group_trigger = {
 			is_marginal = no
@@ -790,9 +808,10 @@ fin_yrjo_koskinen_template = {
 fin_johan_snellman_template = {
 	first_name = Johan
 	last_name = Snellman
+	historical = yes
 	culture = cu:finnish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_radical
 	interest_group = ig_intelligentsia
 	birth_date = 1806.5.12
@@ -802,8 +821,7 @@ fin_johan_snellman_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:FIN
-			this = c:FIN
+			c:FIN ?= this
 			NOT = { has_global_variable = ttb_snellman_spawned }
 			NOT = { is_template_used = ttb_fin_snellman_agitator_template }
 		}
@@ -819,9 +837,10 @@ fin_johan_snellman_template = {
 fin_fredrik_cygnaeus_template = {
 	first_name = Fredrik
 	last_name = Cygnaeus
+	historical = yes
 	culture = cu:finnish
 	female = no
-	religion = protestant
+	religion = rel:protestant
 	ideology = ideology_moderate
 	interest_group = ig_intelligentsia
 	birth_date = 1807.4.1
@@ -831,8 +850,7 @@ fin_fredrik_cygnaeus_template = {
 	}
 	interest_group_leader_usage = {
 		country_trigger = {
-			exists = c:FIN
-			this = c:FIN
+			c:FIN ?= this
 		}
 		interest_group_trigger = {
 			is_marginal = no

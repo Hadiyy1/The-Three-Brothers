@@ -18,7 +18,7 @@ ttb_amendment_riksdag_of_the_estates = {
 	}
 
 	possible = {
-		country_has_primary_culture = cu:swedish
+		ttb_is_sweden_or_swedish_sca = yes
 	}
 
 	would_sponsor = {
@@ -61,7 +61,7 @@ ttb_amendment_kungsed = {
 	}
 
 	possible = {
-		country_has_primary_culture = cu:swedish
+		ttb_is_sweden_or_swedish_sca = yes
 	}
 
 	would_sponsor = {
@@ -99,7 +99,7 @@ ttb_amendment_municipal_ordinances = {
 	}
 
 	possible = {
-		country_has_primary_culture = cu:swedish
+		ttb_is_sweden_or_swedish_sca = yes
 		has_technology_researched = central_archives
 	}
 

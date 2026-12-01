@@ -185,7 +185,7 @@ ttb_ensure_bernadotte_line = {
 			has_gov_regency = no
 			OR = {
 				c:SWE ?= this
-				was_formed_from = SWE
+				ttb_was_formed_from_swe = yes
 			}
 		}
 		if = {

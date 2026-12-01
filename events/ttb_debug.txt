@@ -441,23 +441,18 @@ ttb_debug.13 = {
 			add_technology_researched = pan-nationalism
 		}
 		if = {
-			limit = { NOT = { country_has_primary_culture = cu:swedish } }
-			add_primary_culture = cu:swedish
+			limit = { c:SWE ?= this }
+			set_variable = ttb_formed_sca_from_swe
 		}
-		if = {
-			limit = { NOT = { country_has_primary_culture = cu:danish } }
-			add_primary_culture = cu:danish
+		else_if = {
+			limit = { c:DEN ?= this }
+			set_variable = ttb_formed_sca_from_den
 		}
-		if = {
-			limit = { NOT = { country_has_primary_culture = cu:norwegian } }
-			add_primary_culture = cu:norwegian
-		}
-		if = {
-			limit = { NOT = { country_has_primary_culture = cu:icelandic } }
-			add_primary_culture = cu:icelandic
+		else_if = {
+			limit = { c:NOR ?= this }
+			set_variable = ttb_formed_sca_from_nor
 		}
 		change_tag = SCA
-		set_global_variable = has_formed_sca
 		every_country = {
 			limit = {
 				NOT = { this = root }
@@ -465,16 +460,19 @@ ttb_debug.13 = {
 					c:SWE ?= this
 					c:DEN ?= this
 					c:NOR ?= this
+					c:ICL ?= this
 				}
 			}
 			if = {
 				limit = { is_player = yes }
 				play_as = root
 			}
+			ttb_transfer_partner_subjects_to_root = yes
 			root = {
 				annex_with_incorporation = prev
 			}
 		}
+		ttb_sca_post_formation_effect = yes
 	}
 }
 
@@ -992,6 +990,28 @@ ttb_debug.24 = {
 			add_progress = { name = ttb_union_cohesion_bar value = 35 }
 			add_progress = { name = ttb_union_strain_bar value = -100 }
 			add_progress = { name = ttb_union_strain_bar value = 20 }
+		}
+	}
+}
+
+# Test Kalmar Constitution Persistence Across Governance Law Switch (run as SCA)
+ttb_debug.25 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = ttb_kalmar_constitution_choice } }
+			set_variable = { name = ttb_kalmar_constitution_choice value = 2 }
+		}
+		ttb_apply_kalmar_constitution_amendment = yes
+		if = {
+			limit = { has_law_or_variant = law_type:law_monarchy }
+			activate_law = law_type:law_parliamentary_republic
+		}
+		else = {
+			activate_law = law_type:law_monarchy
 		}
 	}
 }

@@ -818,16 +818,7 @@ sweden_flavor.19 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_technology_researched = dynamite
 		NOT = {
 			has_variable = ttb_swe_var_event_1
@@ -866,16 +857,7 @@ sweden_flavor.20 = {
 
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_SVEALAND
 		has_variable = mortala_verkstad
 		has_technology_researched = labor_movement
@@ -945,16 +927,7 @@ sweden_flavor.21 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_NORRLAND
 		has_technology_researched = mutual_funds
 		NOT = {
@@ -1004,10 +977,7 @@ sweden_flavor.22 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			c:SCA ?= this
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_technology_researched = fractional_distillation
 		NOT = {
 			has_variable = ttb_swe_var_event_4
@@ -1066,16 +1036,7 @@ sweden_flavor.23 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		NOT = {
 			has_law = law_type:law_religious_schools
 		}
@@ -1124,16 +1085,7 @@ sweden_flavor.24 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_technology_researched = film
 		NOT = {
 			has_variable = ttb_swe_var_event_6
@@ -1171,16 +1123,7 @@ sweden_flavor.25 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			AND = {
-				exists = c:SWE
-				this = c:SWE
-			}
-			AND = {
-				exists = c:SCA
-				this = c:SCA
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_technology_researched = improved_fertilizer
 		NOT = {
 			has_variable = ttb_swe_var_event_7
@@ -1218,13 +1161,7 @@ sweden_flavor.26 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_law = law_type:law_public_schools
 		NOT = {
 			has_variable = ttb_swe_var_event_8
@@ -1289,13 +1226,7 @@ sweden_flavor.27 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		country_has_primary_culture = cu:swedish
 		NOT = {
 			has_law = law_type:law_guild_system
@@ -1350,13 +1281,7 @@ sweden_flavor.29 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		country_has_primary_culture = cu:swedish
 		has_law = law_type:law_laissez_faire
 		NOT = {
@@ -1409,13 +1334,7 @@ sweden_flavor.30 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		country_has_primary_culture = cu:swedish
 		has_technology_researched = central_archives
 		OR = {
@@ -1508,13 +1427,7 @@ sweden_flavor.31 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_law = law_type:law_right_to_associate
 		NOT = {
 			has_variable = ttb_swe_var_event_13
@@ -1570,13 +1483,7 @@ sweden_flavor.34 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_law = law_type:law_worker_protections
 		OR = {
 			has_law = law_type:law_right_to_associate
@@ -1637,13 +1544,7 @@ sweden_flavor.35 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			AND = {
-				c:SCA ?= this
-				was_formed_from = SWE
-			}
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		has_law = law_type:law_compulsory_primary_school
 		has_law = law_type:law_public_schools
 		NOT = {
@@ -1692,10 +1593,7 @@ sweden_flavor.36 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			c:SWE ?= this
-			c:SCA ?= this
-		}
+		ttb_is_sweden_or_swedish_sca = yes
 		country_has_primary_culture = cu:swedish
 		year >= 1888
 		NOT = {

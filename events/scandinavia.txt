@@ -359,7 +359,12 @@ scandinavia_flavor.5 = {
 	
 	cooldown = { days = normal_modifier_time }
 
+	trigger = {
+		NOT = { has_variable = ttb_sca_formation_reward_fired }
+	}
+
 	immediate = {
+		set_variable = ttb_sca_formation_reward_fired
 		if = {
 			limit = { has_modifier = military_scandinavism }
 			remove_modifier = military_scandinavism
@@ -933,6 +938,19 @@ scandinavia_flavor.11 = {
 	option = {
 		name = scandinavia_flavor.11.a
 		default_option = yes
+		hidden_effect = {
+			if = {
+				limit = { var:ttb_kalmar_structure ?= 1 }
+				set_variable = { name = ttb_kalmar_constitution_choice value = 1 }
+			}
+			else_if = {
+				limit = { var:ttb_kalmar_structure ?= 3 }
+				set_variable = { name = ttb_kalmar_constitution_choice value = 3 }
+			}
+			else = {
+				set_variable = { name = ttb_kalmar_constitution_choice value = 2 }
+			}
+		}
 		ttb_apply_kalmar_constitution_amendment = yes
 		add_modifier = {
 			name = ttb_kalmar_constitution_ratified
@@ -1168,7 +1186,7 @@ scandinavia_flavor.14 = {
 		custom_tooltip = ttb_accept_treaty_of_union_tt
 		set_variable = {
 			name = ttb_agreed_to_nordic_union
-			days = 90
+			days = 200
 		}
 		hidden_effect = {
 			if = {
@@ -1183,6 +1201,7 @@ scandinavia_flavor.14 = {
 								c:SWE ?= this
 								c:DEN ?= this
 								c:NOR ?= this
+								c:ICL ?= this
 							}
 							is_subject = no
 							NOT = { has_variable = ttb_agreed_to_nordic_union }
@@ -1210,7 +1229,7 @@ scandinavia_flavor.14 = {
 				limit = { NOT = { has_variable = ttb_union_summit_aborted } }
 				set_variable = {
 					name = ttb_union_summit_aborted
-					days = 90
+					days = 200
 				}
 				trigger_event = { id = scandinavia_flavor.16 popup = yes }
 			}
@@ -1254,6 +1273,7 @@ scandinavia_flavor.15 = {
 						c:SWE ?= this
 						c:DEN ?= this
 						c:NOR ?= this
+						c:ICL ?= this
 					}
 					is_subject = no
 					has_variable = ttb_agreed_to_nordic_union
@@ -1265,6 +1285,7 @@ scandinavia_flavor.15 = {
 							c:SWE ?= this
 							c:DEN ?= this
 							c:NOR ?= this
+							c:ICL ?= this
 						}
 						is_subject = no
 					}
@@ -1311,29 +1332,6 @@ scandinavia_flavor.15 = {
 					}
 				}
 			}
-			if = {
-				limit = { NOT = { country_has_primary_culture = cu:swedish } }
-				add_primary_culture = cu:swedish
-			}
-			if = {
-				limit = { NOT = { country_has_primary_culture = cu:danish } }
-				add_primary_culture = cu:danish
-			}
-			if = {
-				limit = { NOT = { country_has_primary_culture = cu:norwegian } }
-				add_primary_culture = cu:norwegian
-			}
-			if = {
-				limit = { NOT = { country_has_primary_culture = cu:icelandic } }
-				add_primary_culture = cu:icelandic
-			}
-			if = {
-				limit = {
-					has_variable = ttb_osterland_bilingual_settled
-					NOT = { country_has_primary_culture = cu:finnish }
-				}
-				add_primary_culture = cu:finnish
-			}
 			every_country = {
 				limit = {
 					NOT = { this = root }
@@ -1341,6 +1339,7 @@ scandinavia_flavor.15 = {
 						c:SWE ?= this
 						c:DEN ?= this
 						c:NOR ?= this
+						c:ICL ?= this
 					}
 					is_subject = no
 					has_variable = ttb_agreed_to_nordic_union
@@ -1355,10 +1354,6 @@ scandinavia_flavor.15 = {
 					root = {
 						set_variable = ttb_osterland_bilingual_settled
 						set_variable = ttb_finland_integration_settled
-						if = {
-							limit = { NOT = { country_has_primary_culture = cu:finnish } }
-							add_primary_culture = cu:finnish
-						}
 					}
 				}
 				if = {
@@ -1389,10 +1384,6 @@ scandinavia_flavor.15 = {
 					root = {
 						set_variable = ttb_osterland_bilingual_settled
 						set_variable = ttb_finland_integration_settled
-						if = {
-							limit = { NOT = { country_has_primary_culture = cu:finnish } }
-							add_primary_culture = cu:finnish
-						}
 					}
 				}
 				if = {
@@ -1408,22 +1399,20 @@ scandinavia_flavor.15 = {
 						set_variable = ttb_finland_integration_settled
 					}
 				}
+			}
+			if = {
+				limit = { c:SWE ?= this }
+				set_variable = ttb_formed_sca_from_swe
+			}
+			else_if = {
+				limit = { c:DEN ?= this }
+				set_variable = ttb_formed_sca_from_den
+			}
+			else_if = {
+				limit = { c:NOR ?= this }
+				set_variable = ttb_formed_sca_from_nor
 			}
 			change_tag = SCA
-			set_global_variable = has_formed_sca
-			ttb_union_cleanup = yes
-			if = {
-				limit = { has_modifier = ttb_karlstad_equal_union }
-				remove_modifier = ttb_karlstad_equal_union
-			}
-			if = {
-				limit = { has_modifier = ttb_union_dual_monarchy_accord }
-				remove_modifier = ttb_union_dual_monarchy_accord
-			}
-			if = {
-				limit = { has_modifier = ttb_union_amalgamated_realm }
-				remove_modifier = ttb_union_amalgamated_realm
-			}
 			every_country = {
 				limit = {
 					NOT = { this = root }
@@ -1431,6 +1420,7 @@ scandinavia_flavor.15 = {
 						c:SWE ?= this
 						c:DEN ?= this
 						c:NOR ?= this
+						c:ICL ?= this
 					}
 					is_subject = no
 					has_variable = ttb_agreed_to_nordic_union
@@ -1439,6 +1429,7 @@ scandinavia_flavor.15 = {
 					limit = { is_player = yes }
 					play_as = root
 				}
+				ttb_transfer_partner_subjects_to_root = yes
 				root = {
 					annex_with_incorporation = prev
 				}
@@ -1451,10 +1442,12 @@ scandinavia_flavor.15 = {
 					limit = { is_player = yes }
 					play_as = root
 				}
+				ttb_transfer_partner_subjects_to_root = yes
 				root = {
 					annex_with_incorporation = prev
 				}
 			}
+			ttb_sca_post_formation_effect = yes
 			add_modifier = {
 				name = unification_prestige
 				days = very_long_modifier_time
@@ -1479,7 +1472,22 @@ scandinavia_flavor.15 = {
 				pop_type = aristocrats
 			}
 		}
+		else = {
+			custom_tooltip = ttb_union_compact_lapsed_tt
+			if = {
+				limit = { has_variable = ttb_treaty_of_union_cooldown }
+				remove_variable = ttb_treaty_of_union_cooldown
+			}
+			add_modifier = {
+				name = ttb_union_summit_rebuffed
+				years = 2
+			}
+		}
 		hidden_effect = {
+			if = {
+				limit = { has_variable = ttb_union_summit_aborted }
+				remove_variable = ttb_union_summit_aborted
+			}
 			every_country = {
 				remove_variable = ttb_agreed_to_nordic_union
 			}

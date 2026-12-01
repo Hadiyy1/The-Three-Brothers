@@ -66,3 +66,34 @@ ttb_controls_finland_mainland = {
 	}
 }
 
+ttb_was_formed_from_swe = {
+	OR = {
+		was_formed_from = SWE
+		has_variable = ttb_formed_sca_from_swe
+	}
+}
+
+ttb_was_formed_from_den = {
+	OR = {
+		was_formed_from = DEN
+		has_variable = ttb_formed_sca_from_den
+	}
+}
+
+ttb_was_formed_from_nor = {
+	OR = {
+		was_formed_from = NOR
+		has_variable = ttb_formed_sca_from_nor
+	}
+}
+
+ttb_is_sweden_or_swedish_sca = {
+	OR = {
+		c:SWE ?= this
+		AND = {
+			c:SCA ?= this
+			ttb_was_formed_from_swe = yes
+		}
+	}
+}
+
