@@ -72,7 +72,22 @@
 		
 		if = {
 			limit = { 
-				scope:target_country = { can_form_nation = SCA }
+				scope:target_country = {
+					can_form_nation = SCA
+					NOT = { is_subject_of = root }
+					NOT = { has_modifier = ttb_nordic_defense_pledge_mod }
+					NOT = {
+						any_scope_treaty = {
+							binds = root
+							any_scope_article = {
+								OR = {
+									has_type = alliance
+									has_type = defensive_pact
+								}
+							}
+						}
+					}
+				}
 			}
 			add = 10
 		}
@@ -162,6 +177,19 @@
 					limit = {
 						scope:target_country = {
 							can_form_nation = SCA
+							NOT = { is_subject_of = root }
+							NOT = { has_modifier = ttb_nordic_defense_pledge_mod }
+							NOT = {
+								any_scope_treaty = {
+									binds = root
+									any_scope_article = {
+										OR = {
+											has_type = alliance
+											has_type = defensive_pact
+										}
+									}
+								}
+							}
 						}
 					}
 					add = 300
@@ -176,6 +204,19 @@
 						scope:target_country = {
 							is_subject = no
 							can_form_nation = SCA
+							NOT = { is_subject_of = root }
+							NOT = { has_modifier = ttb_nordic_defense_pledge_mod }
+							NOT = {
+								any_scope_treaty = {
+									binds = root
+									any_scope_article = {
+										OR = {
+											has_type = alliance
+											has_type = defensive_pact
+										}
+									}
+								}
+							}
 						}
 					}
 					add = 300

@@ -397,6 +397,11 @@ ttb_bernadotte_exiled_estates = {
 	country_minting_mult = 0.10
 }
 
+ttb_crown_estates_liquidation_income = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_minting_add = 1
+}
+
 ttb_crown_betrayed_ig = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	interest_group_approval_add = -10

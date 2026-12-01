@@ -179,10 +179,10 @@ swedish_the_trade_problems = {
 				}
 				OR = {
 					has_ideology = ideology:ideology_laissez_faire
-					leader = { has_ideology = ideology:ideology_market_liberal }
+					leader ?= { has_ideology = ideology:ideology_market_liberal }
 				}
 			}
-			ig:ig_rural_folk = {
+			ig:ig_rural_folk ?= {
 				OR = {
 					is_powerful = yes
 					is_in_government = yes

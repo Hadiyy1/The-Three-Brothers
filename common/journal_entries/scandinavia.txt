@@ -168,6 +168,25 @@ scandinavian_pan_nationalism = {
 			}
 		}
 	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			exists = c:SCA
+			NOT = { c:SCA ?= this }
+		}
+		effect = {
+			if = {
+				limit = { has_modifier = military_scandinavism }
+				remove_modifier = military_scandinavism
+			}
+			if = {
+				limit = { has_modifier = societal_scandinavism }
+				remove_modifier = societal_scandinavism
+			}
+		}
+	}
 	
 	weight = 1000
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -207,6 +226,25 @@ je_form_scandinavia = {
 		}
 		effect = {
 		    trigger_event = { id = scandinavia_flavor.5 popup = yes }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			exists = c:SCA
+			NOT = { c:SCA ?= this }
+		}
+		effect = {
+			if = {
+				limit = { has_modifier = military_scandinavism }
+				remove_modifier = military_scandinavism
+			}
+			if = {
+				limit = { has_modifier = societal_scandinavism }
+				remove_modifier = societal_scandinavism
+			}
 		}
 	}
 	
@@ -256,7 +294,7 @@ scandinavia_monetary_union = {
 		trigger = {
 			NOT = { c:SCA ?= this }
 			is_at_war = no
-			NOT = { has_law = law_type:law_isolationism }
+			NOT = { has_law_or_variant = law_type:law_isolationism }
 			has_technology_researched = international_exchange_standards
 			custom_tooltip = {
 				text = ttb_monetary_union_partner_tt
@@ -265,6 +303,7 @@ scandinavia_monetary_union = {
 					ttb_is_scandinavian_core_country = yes
 					is_subject = no
 					is_at_war = no
+					NOT = { has_law_or_variant = law_type:law_isolationism }
 					relations:root >= relations_threshold:amicable
 				}
 			}
@@ -284,7 +323,7 @@ scandinavia_monetary_union = {
 				text = ttb_is_scandinavia
 				c:SCA ?= this
 			}
-			NOT = { has_law = law_type:law_isolationism }
+			NOT = { has_law_or_variant = law_type:law_isolationism }
 			has_technology_researched = international_exchange_standards
 		}
 		effect = {

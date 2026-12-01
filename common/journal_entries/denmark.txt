@@ -69,6 +69,15 @@ denmark_return_of_danish_dominance = {
 	}
 	
 	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			c:SCA ?= this
+		}
+		effect = { }
+	}
+
+	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
@@ -87,8 +96,14 @@ denmark_return_of_danish_dominance = {
 						}
 						owner = {
 							OR = {
-								c:DEN = THIS
-								is_subject_of = c:DEN
+								c:DEN ?= this
+								c:SCA ?= this
+								overlord ?= {
+									OR = {
+										c:DEN ?= this
+										c:SCA ?= this
+									}
+								}
 							}
 						}
 					}

@@ -24,7 +24,12 @@
 
 	on_war_begins = {
 		every_scope_play_involved = {
-			limit = { c:SWE ?= this }
+			limit = {
+				OR = {
+					c:SWE ?= this
+					c:SCA ?= this
+				}
+			}
 			set_variable = ttb_union_war_fought
 		}
 	}

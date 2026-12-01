@@ -1800,7 +1800,16 @@ sweden_crown.23 = {
 
 	option = {
 		name = sweden_crown.23.b
-		add_treasury = 25000
+		add_modifier = {
+			name = ttb_crown_estates_liquidation_income
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 200
+				max = 2000
+			}
+		}
 		add_modifier = {
 			name = ttb_bernadotte_exiled_estates
 			years = 5

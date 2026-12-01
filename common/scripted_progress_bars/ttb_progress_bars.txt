@@ -777,6 +777,7 @@ ttb_swedish_finnish_antagonism_progress_bar = {
 	desc = ttb_swedish_finnish_antagonism_progress_bar_desc
 
 	default_bad = yes
+	is_inverted = yes
 
 	start_value = 0
 	min_value = 0

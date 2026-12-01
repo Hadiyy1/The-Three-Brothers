@@ -70,8 +70,37 @@ on_won_war = {
 
 ttb_on_won_war = {
 	trigger = {
-		c:SWE ?= this
+		OR = {
+			c:SWE ?= this
+			c:SCA ?= this
+		}
 		exists = scope:benefitted_from_wargoal
+		scope:diplomatic_play ?= {
+			is_diplomatic_play_type = dp_ttb_norwegian_independence
+		}
+	}
+	effect = {
+		set_variable = ttb_union_wargoal_enforced
+	}
+}
+
+on_wargoal_enforced = {
+	on_actions = {
+		ttb_on_wargoal_enforced
+	}
+}
+
+ttb_on_wargoal_enforced = {
+	trigger = {
+		OR = {
+			c:SWE ?= this
+			c:SCA ?= this
+		}
+		has_variable = ttb_union_war_fought
+		scope:actor ?= this
+		scope:target ?= {
+			c:NOR ?= this
+		}
 		scope:diplomatic_play ?= {
 			is_diplomatic_play_type = dp_ttb_norwegian_independence
 		}

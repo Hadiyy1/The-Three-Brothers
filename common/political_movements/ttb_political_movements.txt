@@ -23,7 +23,10 @@
 	}
 
 	disband_trigger = {
-		c:SCA ?= this
+		OR = {
+			c:SCA ?= this
+			exists = c:SCA
+		}
 	}
 
 	character_support_trigger = {

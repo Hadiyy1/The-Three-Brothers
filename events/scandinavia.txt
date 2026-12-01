@@ -24,12 +24,11 @@ scandinavia_flavor.1 = {
 	option = {
 		name = scandinavia_flavor.1.a
 		default_option = yes
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_isolationism }
+		}
 		ai_chance = {
 			base = 85
-			modifier = {
-				trigger = { has_law = law_type:law_isolationism }
-				add = -70
-			}
 		}
 		if = {
 			limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }

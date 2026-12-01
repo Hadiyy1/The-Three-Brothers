@@ -136,6 +136,10 @@ finland_aland_question = {
 	possible = {
 		is_subject = no
 		owns_entire_state_region = STATE_ALAND
+		OR = {
+			exists = c:SWE
+			exists = c:SCA
+		}
 	}
 	on_monthly_pulse = {
 		random_events = {
@@ -185,6 +189,21 @@ finland_aland_question = {
 				id = aland_question.7 popup = yes
 			}
 		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				NOT = { owns_entire_state_region = STATE_ALAND }
+				is_subject = yes
+				NOR = {
+					exists = c:SWE
+					exists = c:SCA
+				}
+			}
+		}
+		effect = { }
 	}
 	weight = 100
 }

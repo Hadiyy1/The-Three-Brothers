@@ -1,6 +1,10 @@
 ﻿l_english:
  # War Names
  first_schleswig_war: "First Schleswig War"
+ # AI Strategies
+ ai_strategy_unify_scandinavia: "Unify Scandinavia"
+ ai_strategy_unify_scandinavia_desc: "[COUNTRY.GetName] wants to unite the Scandinavian nations under their banner."
+
  # Ideologies
  ideology_nordic_pan_nationalist: "Nordic Pan-Nationalist"
  ideology_nordic_pan_nationalist_desc: "#lore \"Bound by history, tongue, and sea, the Nordic kingdoms must stand as one people—lest rival empires divide the North piecemeal.\"#!"
@@ -328,10 +332,11 @@
  finland_aland_question_reason: "With Finland's independence secured, the status of the Åland Islands immediately tests our new nationhood. Predominantly Swedish-speaking and culturally tied to Sweden for centuries, the islanders desire reunification with their former motherland, appealing to shared heritage and language. For Finland, however, asserting sovereignty over Åland is crucial for establishing a cohesive national identity and demonstrating territorial integrity after breaking from Russia. Relinquishing the islands could be seen as undermining Finnish unity just as it begins. Conversely, accommodating Swedish interests and the Ålanders' self-determination could forge closer bonds built on shared Scandinavian values and mutual respect, potentially strengthening our position in the region, but might challenge the vision of a purely Finnish state."
  ttb_aland_negotiations_progress_bar: "Negotiation"
  ttb_aland_negotiations_progress_bar_desc: "Negotiation"
- ttb_swedish_finnish_antagonism_progress_bar: "The Åland situation has brought forth old grievances and created new tensions between the Swedish and Finnish peoples.\n\n@warning! If relations deteriorate to a breaking point, the division between these Nordic brethren may become irreparable.#!"
- ttb_swedish_finnish_antagonism_progress_bar_desc: "Swedish-Finnish Antagonism"
+ ttb_swedish_finnish_antagonism_progress_bar: "Swedish-Finnish Antagonism"
+ ttb_swedish_finnish_antagonism_progress_bar_desc: "The Åland situation has brought forth old grievances and created new tensions between the Swedish and Finnish peoples.\n\n@warning! If relations deteriorate to a breaking point, the division between these Nordic brethren may become irreparable."
  ttb_add_swedish_finnish_antagonism: "Add Swedish-Finnish Antagonism"
  ttb_negotiation_has_concluded: "Negotiation has concluded"
+ ttb_fennoman_progress_threshold_tt: "The Language Strife has reached at least #v 50%#! progress (#v 10 years#!)"
 
 
  
@@ -513,6 +518,7 @@
  ttb_crown_press_patronage: "Crown Press Patronage"
  ttb_crown_press_liberty: "Unmuzzled Presses"
  ttb_bernadotte_exiled_estates: "Seized Crown Estates"
+ ttb_crown_estates_liquidation_income: "Liquidation of Crown Estates"
  ttb_crown_betrayed_ig: "Betrayed the Crown"
  ttb_crown_mourned_ig: "Royal Authority Humbled"
  ttb_royalist_fury_movement: "Royalist Fury"

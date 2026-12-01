@@ -9,6 +9,12 @@
 		is_at_war = no
 		is_subject = no
 		has_technology_researched = dialectics
+		has_journal_entry = finland_fennoman_movement
+		custom_tooltip = {
+			text = ttb_fennoman_progress_threshold_tt
+			has_variable = finland_language_debate_var
+			var:finland_language_debate_var >= 120
+		}
 	}
 
 	when_taken = {
@@ -41,6 +47,12 @@ promote_finnish_as_primary_language_in_official_affairs_in_finland = {
 			is_subject_of = c:RUS
 			has_technology_researched = dialectics
 			relations:root >= relations_threshold:cordial
+			has_journal_entry = finland_fennoman_movement
+			custom_tooltip = {
+				text = ttb_fennoman_progress_threshold_tt
+				has_variable = finland_language_debate_var
+				var:finland_language_debate_var >= 120
+			}
 		}
 	}
 

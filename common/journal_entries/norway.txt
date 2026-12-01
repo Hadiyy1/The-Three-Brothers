@@ -5,9 +5,9 @@ nor_the_great_transformation = {
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_activation_nor_the_great_transformation }
 	
+	# Dormant until reworked; hidden so Norway does not see an unactivatable potential JE
 	is_shown_when_inactive = {
-		exists = c:NOR
-		c:NOR = THIS
+		always = no
 	}
 	
 	# possible = {
