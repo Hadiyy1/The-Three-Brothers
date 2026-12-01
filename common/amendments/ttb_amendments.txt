@@ -29,7 +29,10 @@ ttb_amendment_riksdag_of_the_estates = {
 	}
 
 	ai_will_revoke = {
-		always = no
+		game_date >= 1865.1.1
+		has_technology_researched = egalitarianism
+		ttb_has_kungsed = no
+		NOT = { has_modifier = ttb_officers_coup }
 	}
 
 	can_repeal = {

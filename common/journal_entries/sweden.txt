@@ -97,6 +97,9 @@ swedish_champions_of_national_defence = {
 	
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
+
+	scripted_button = ttb_riksdag_grundskatter_compromise_button
+	scripted_button = ttb_riksdag_first_chamber_bill_button
 	
 	# is_shown_when_inactive = {
 	# 	has_modifier = sweden_outdated_military
@@ -118,17 +121,28 @@ swedish_champions_of_national_defence = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			has_technology_researched = central_archives
-			NOT = { has_law = law_type:law_autocracy }
-			custom_tooltip = {
-				text = ttb_estates_riksdag_abolished_tt
-				ttb_has_estates_riksdag = no
-			}
-			any_interest_group = {
-				is_in_government = yes
-				OR = {
-					has_ideology = ideology:ideology_nordic_particularist
-					has_ideology = ideology:ideology_jingoist
+			OR = {
+				custom_tooltip = {
+					text = ttb_defense_bill_forced_trigger_tt
+					has_variable = ttb_defense_bill_forced
+				}
+				AND = {
+					has_technology_researched = central_archives
+					has_technology_researched = general_staff
+					NOT = { has_law = law_type:law_peasant_levies }
+					NOT = { has_law = law_type:law_autocracy }
+					custom_tooltip = {
+						text = ttb_estates_riksdag_abolished_tt
+						ttb_has_estates_riksdag = no
+					}
+					any_interest_group = {
+						is_in_government = yes
+						OR = {
+							has_ideology = ideology:ideology_nordic_particularist
+							has_ideology = ideology:ideology_jingoist
+							leader ?= { has_ideology = ideology:ideology_jingoist_leader }
+						}
+					}
 				}
 			}
 		}
@@ -307,6 +321,21 @@ swedish_restoration_of_the_military = {
 				remove_modifier = sweden_army_investment
 			}
 			trigger_event = { id = sweden_flavor.39 }
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = { has_variable = ttb_defense_compromise_headstart }
+				remove_variable = ttb_defense_compromise_headstart
+				scope:journal_entry = {
+					add_progress = {
+						name = ttb_reforming_swedish_army_progress_bar
+						value = 25
+					}
+				}
+			}
 		}
 	}
 	
@@ -814,10 +843,10 @@ swedish_reklam_the_eastern_land = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			owns_entire_state_region = STATE_INGRIA
-			owns_entire_state_region = STATE_TALINN
-			owns_entire_state_region = STATE_RIGA
-			owns_entire_state_region = STATE_TARTU
+			country_or_subject_owns_entire_state_region = STATE_INGRIA
+			country_or_subject_owns_entire_state_region = STATE_TALINN
+			country_or_subject_owns_entire_state_region = STATE_RIGA
+			country_or_subject_owns_entire_state_region = STATE_TARTU
 		}
 		effect = {
 			trigger_event = { id = sweden_flavor.37 }

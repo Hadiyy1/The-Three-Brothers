@@ -1,5 +1,16 @@
 ﻿ttb_jk_published_trials = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_iron_mine_throughput_add = 0.02
+	building_iron_mine_throughput_add = 0.10
+	building_steel_mill_throughput_add = 0.05
+}
+
+ttb_jk_inquiry_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_jk_trial_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
 }
 

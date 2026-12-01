@@ -23,7 +23,16 @@ ttb_jk_fund = {
 		if = {
 			limit = { ttb_jk_can_fund = yes }
 			set_variable = { name = ttb_jk_phase value = 5 }
-			add_treasury = -2000
+			add_modifier = {
+				name = ttb_jk_trial_expenses
+				months = 6
+				multiplier = {
+					value = gdp
+					divide = 20000
+					min = 100
+					max = 1000
+				}
+			}
 		}
 	}
 }

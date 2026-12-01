@@ -1111,6 +1111,86 @@ ttb_debug.29 = {
 	}
 }
 
+# Pass 2 Test Helper: Jernkontoret Phase 4 + Watertube Boiler
+ttb_debug.30 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = watertube_boiler } }
+			add_technology_researched = watertube_boiler
+		}
+		if = {
+			limit = { has_variable = ttb_jk_offer_pending }
+			remove_variable = ttb_jk_offer_pending
+		}
+		set_variable = { name = ttb_jk_phase value = 4 }
+		set_variable = { name = ttb_jk_months value = 0 }
+	}
+}
+
+# Pass 2 Test Helper: Champions of National Defence (2-step toggle)
+# 1st call: abolishes Riksdag of the Estates + grants Central Archives (opens Kompromissen button without auto-completing JE)
+# 2nd call: grants General Staff (opens First Chamber Force button / completes parliamentary bargain)
+ttb_debug.31 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { ttb_has_estates_riksdag = yes }
+			active_law:lawgroup_distribution_of_power ?= {
+				every_scope_amendment = {
+					limit = { amendment_type:ttb_amendment_riksdag_of_the_estates ?= this.type }
+					remove_amendment = yes
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = central_archives } }
+			add_technology_researched = central_archives
+		}
+		else_if = {
+			limit = { NOT = { has_technology_researched = general_staff } }
+			add_technology_researched = general_staff
+		}
+	}
+}
+
+# Pass 2 Test Helper: Reclaim the Eastern Lands + UBD subject creation
+ttb_debug.32 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		s:STATE_INGRIA = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_TALINN = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_RIGA = {
+			every_scope_state = { set_state_owner = root }
+		}
+		s:STATE_TARTU = {
+			every_scope_state = { set_state_owner = root }
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = swedish_reklam_the_eastern_land
+					has_inactive_journal_entry = swedish_reklam_the_eastern_land
+				}
+			}
+			add_journal_entry = { type = swedish_reklam_the_eastern_land }
+		}
+	}
+}
+
 
 
 

@@ -1393,5 +1393,62 @@ ttb_fin_overlord_acquiesced = {
 	interest_group_ig_landowners_approval_add = -2
 }
 
+ttb_grundskatter_transition_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_defense_compromise_elite_grumbling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_dominium_maris_baltici = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.15
+	state_trade_advantage_mult = 0.10
+	country_influence_mult = 0.10
+}
+
+ttb_eastern_lands_military_triumph = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	interest_group_approval_add = 2
+	interest_group_pol_str_mult = 0.10
+}
+
+ttb_baltic_dominions_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.10
+	country_liberty_desire_of_subjects_add = -0.05
+	country_influence_mult = 0.10
+}
+
+ttb_partial_grundskatter_relief = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	tax_land_add = -0.10
+}
+
+ttb_kompromissen_preparatory_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_kompromissen_rural_goodwill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 2
+}
+
+ttb_citizen_defense_draft = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_wages_mult = -0.10
+	state_conscription_rate_mult = 0.15
+	unit_army_defense_mult = 0.05
+}
+
+ttb_officers_scorned_militia_draft = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	interest_group_approval_add = -3
+}
+
 
 

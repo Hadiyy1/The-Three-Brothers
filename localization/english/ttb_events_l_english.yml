@@ -111,11 +111,12 @@
  scandinavia_flavor.18.b: "Enforce a uniform Chancellery Standard across all ministries."
  
 # SWE Events
- sweden_flavor.1.t: "The Army Reform"
- sweden_flavor.1.d: "In recent years the Army of Sweden has been outclassed by those around her, which has caused liberals to take action and demand action. Action which resulted in a new form of military no longer reliant on the system of old. But as discussions go on there is a demand of compromise for the recent reforms made."
- sweden_flavor.1.f: "\"Our new reforms are for the betterment of Sweden and the army.\"\n\n\"These new reforms are stealing the wealth from the people to fund wars we don't want!\""
- sweden_flavor.1.a: "We've to make sacrifices"
- sweden_flavor.1.b: "Who cares about reactionaries?"
+ sweden_flavor.1.t: "The Försvarsfrågan Bargain"
+ sweden_flavor.1.d: "For decades the Second Chamber's agrarian benches held the army bill hostage to the repeal of the ancient Grundskatter land taxes, while the First Chamber and the officers' corps refused to touch the Allotment System (Indelningsverket) without guaranteed conscript service in return. At last, the Riksdag leadership has brought both chambers to the table: dissolve the old peasant land tax and phase out the allotment estates together, or force the defense reorganization through on the First Chamber's terms."
+ sweden_flavor.1.f: "\"No soldier without a tax relief bill,\" warned the speaker of Lantmannapartiet's benches as Aftonbladet went to press; from the officers' gallery came the answer: \"Sweden cannot guard her coasts on seventeenth-century farms.\""
+ sweden_flavor.1.a: "Seal the Grand Compromise on Grundskatter and the allotment."
+ sweden_flavor.1.b: "Push the army bill through on the First Chamber's terms."
+ sweden_flavor.1.c: "Adopt Lantmannapartiet's citizen defense draft and cut the standing burden."
  
  sweden_flavor.2.t: "Lantmannapartiet"
  sweden_flavor.2.d: "With the introduction of the two chamber system in Sweden, Agrarian Politics formed. A party that seeks to improve the lives of the peasantry and protect agrarianism."
@@ -282,10 +283,12 @@
  sweden_flavor.36.b: "Rebuild quickly in timber."
  ttb_sundsvall_stenstan_tt: "Within two years, a new brick-and-stone city (#yellow Stenstan#!) will rise from the ashes of Sundsvall."
 
- sweden_flavor.37.t: "The Eastern Reclaimed"
- sweden_flavor.37.d: "The chapter of loss, opened by the Treaty of Nystad in 1721, has finally closed. What was for centuries a pipe dream the return of our eastern territories is now a tangible reality. With the decisive actions of our forces, the region has been secured, and our administrators are already working to seamlessly integrate these vital provinces back into the Swedish realm. The yearning of generations has been fulfilled, re-establishing our rightful and strong presence on the Baltic's eastern shores."
- sweden_flavor.37.f: "The Baltic no longer divides us from what is rightfully ours; it now binds us to a new future."
- sweden_flavor.37.a: "A New Dawn for the East!"
+ sweden_flavor.37.t: "The Eastern Provinces Reclaimed"
+ sweden_flavor.37.d: "The chapter opened by the Treaty of Nystad in 1721 has finally closed. From the Neva to the Daugava, the former Baltic dominions once held under the Swedish Crown have passed back into our orbit—whether held directly by Stockholm or bound to us through loyal client realms."
+ sweden_flavor.37.f: "\"The Baltic no longer divides us from our old eastern provinces; from Reval to Riga, the Three Crowns once again keep the sea.\""
+ sweden_flavor.37.a: "Proclaim Dominium Maris Baltici across every eastern port!"
+ sweden_flavor.37.b: "Charter the United Baltic Provinces under Swedish suzerainty."
+ sweden_flavor.37.c: "Confirm the provincial charters of our eastern subjects."
 
  sweden_flavor.38.t: "The Snilleindustri: Engineering Excellence Takes Hold"
  sweden_flavor.38.d: "Beyond the roar of our sawmills and the clang of our iron foundries, a more subtle, yet profoundly powerful, industrial revolution is taking shape. #yellow Swedish 'snilleindustri'#! our industry of geniuses , driven by brilliant minds like  #yellow Ericsson#!,  #yellow De Laval#!,  #yellow SKF#!,  #yellow ASEA#! and others. These #white innovators#! are not merely exploiting #light_green raw materials#!, but are designing and manufacturing #blue complex machinery#!, #blue advanced electrical equipment#!, #blue precision instruments#!, and #blue specialized tools#! that are becoming vital to global industry. This shift towards knowledge-intensive production marks a new chapter for Sweden, promising immense value creation, high-skill employment, and an international reputation for unparalleled engineering quality."

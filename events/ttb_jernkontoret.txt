@@ -122,7 +122,7 @@ ttb_jernkontoret.2 = {
 					can_research = watertube_boiler
 					NOT = { has_technology_researched = watertube_boiler }
 				}
-				add_technology_progress = { technology = watertube_boiler progress = 500 }
+				add_technology_progress = { technology = watertube_boiler progress = 1500 }
 			}
 			remove_variable = ttb_jk_report
 		}

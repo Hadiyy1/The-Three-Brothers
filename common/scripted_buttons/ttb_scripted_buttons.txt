@@ -190,6 +190,127 @@ ttb_reforming_swedish_army_training_button = {
 	}
 }
 
+ttb_riksdag_grundskatter_compromise_button = {
+	name = "ttb_riksdag_grundskatter_compromise_button"
+	desc = "ttb_riksdag_grundskatter_compromise_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		NOT = { has_variable = ttb_defense_compromise_prepared }
+		NOT = { has_variable = ttb_defense_bill_forced }
+		has_technology_researched = central_archives
+		NOT = { has_law = law_type:law_autocracy }
+		custom_tooltip = {
+			text = ttb_estates_riksdag_abolished_tt
+			ttb_has_estates_riksdag = no
+		}
+		ig:ig_rural_folk ?= {
+			is_marginal = no
+		}
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = { ig:ig_rural_folk ?= { is_in_government = yes } }
+			add = 25
+		}
+		if = {
+			limit = { ig:ig_landowners ?= { is_in_government = yes is_powerful = yes } }
+			multiply = 0.25
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ttb_defense_compromise_prepared_tt
+			set_variable = ttb_defense_compromise_prepared
+		}
+		add_modifier = {
+			name = ttb_partial_grundskatter_relief
+			years = 3
+		}
+		add_modifier = {
+			name = ttb_kompromissen_preparatory_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 25000
+				min = 75
+				max = 900
+			}
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_kompromissen_rural_goodwill
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_defense_compromise_elite_grumbling
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+ttb_riksdag_first_chamber_bill_button = {
+	name = "ttb_riksdag_first_chamber_bill_button"
+	desc = "ttb_riksdag_first_chamber_bill_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		NOT = { has_variable = ttb_defense_bill_forced }
+		has_technology_researched = general_staff
+		NOT = { has_law = law_type:law_peasant_levies }
+		NOT = { has_law = law_type:law_autocracy }
+		custom_tooltip = {
+			text = ttb_estates_riksdag_abolished_tt
+			ttb_has_estates_riksdag = no
+		}
+		OR = {
+			ig:ig_armed_forces ?= { is_in_government = yes }
+			ig:ig_landowners ?= { is_in_government = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_in_government = yes } }
+			add = 10
+		}
+		if = {
+			limit = { has_variable = ttb_defense_compromise_prepared }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ttb_defense_bill_forced_tt
+			set_variable = ttb_defense_bill_forced
+		}
+		if = {
+			limit = { has_variable = ttb_defense_compromise_prepared }
+			remove_variable = ttb_defense_compromise_prepared
+		}
+		if = {
+			limit = { has_modifier = ttb_partial_grundskatter_relief }
+			remove_modifier = ttb_partial_grundskatter_relief
+		}
+		if = {
+			limit = { has_modifier = ttb_kompromissen_preparatory_expenses }
+			remove_modifier = ttb_kompromissen_preparatory_expenses
+		}
+	}
+}
+
 ttb_nor_union_consular_button = {
 	name = "ttb_nor_union_consular_button"
 	desc = "ttb_nor_union_consular_button_desc"

@@ -36,7 +36,7 @@ ttb_jk_can_commission = {
 	var:ttb_jk_phase = 0
 	ttb_jk_has_site = yes
 	NOT = { has_technology_researched = watertube_boiler }
-	gold_reserves >= 1000
+	NOT = { has_modifier = ttb_jk_inquiry_expenses }
 	exists = scope:ttb_jk_host
 	scope:ttb_jk_host ?= { ttb_jk_accessible_host = yes }
 }
@@ -51,6 +51,5 @@ ttb_jk_can_fund = {
 	var:ttb_jk_phase = 4
 	ttb_jk_has_site = yes
 	has_technology_researched = watertube_boiler
-	NOT = { ttb_jk_operating = yes }
-	gold_reserves >= 2000
+	NOT = { has_modifier = ttb_jk_trial_expenses }
 }

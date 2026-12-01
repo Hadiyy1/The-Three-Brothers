@@ -62,9 +62,18 @@ ttb_jernkontoret = {
 		trigger = {
 			ttb_jk_operating = yes
 			OR = {
-				var:ttb_jk_phase = 0
-				var:ttb_jk_phase = 4
-				AND = { var:ttb_jk_phase = 5 var:ttb_jk_months >= 6 }
+				custom_tooltip = {
+					text = ttb_jk_trigger_completed_trial_tt
+					has_variable = ttb_jk_phase
+					has_variable = ttb_jk_months
+					var:ttb_jk_phase = 5
+					var:ttb_jk_months >= 6
+				}
+				custom_tooltip = {
+					text = ttb_jk_trigger_unfunded_pump_tt
+					has_variable = ttb_jk_phase
+					var:ttb_jk_phase = 0
+				}
 			}
 		}
 		effect = {
@@ -73,7 +82,7 @@ ttb_jernkontoret = {
 				s:STATE_SVEALAND = {
 					random_scope_state = {
 						limit = { owner = root has_building = building_iron_mine }
-						add_modifier = { name = ttb_jk_published_trials months = 12 }
+						add_modifier = { name = ttb_jk_published_trials years = 5 }
 					}
 				}
 				trigger_event = { id = ttb_jernkontoret.3 }
