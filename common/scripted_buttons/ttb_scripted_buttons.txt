@@ -1178,6 +1178,10 @@ ttb_fin_enforce_language_rescript_button = {
 		has_technology_researched = dialectics
 		scope:journal_entry = { is_goal_complete = yes }
 		custom_tooltip = {
+			text = ttb_fin_petition_must_be_refused_tt
+			has_variable = ttb_fin_language_petition_refused
+		}
+		custom_tooltip = {
 			text = ttb_fin_high_autonomy_tt
 			OR = {
 				is_subject_type = subject_type_personal_union
@@ -1192,12 +1196,15 @@ ttb_fin_enforce_language_rescript_button = {
 	effect = {
 		ttb_fin_enact_language_rescript = yes
 		add_liberty_desire = 15
+		save_scope_as = ttb_finnish_petitioner
 		overlord ?= {
 			change_relations = {
 				country = root
 				value = -30
 			}
+			trigger_event = { id = finland_flavor.11 popup = yes days = 3 }
 		}
+		custom_tooltip = ttb_fin_decree_overlord_notified_tt
 	}
 
 	ai_chance = {

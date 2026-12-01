@@ -623,3 +623,101 @@ finland_flavor.10 = {
 	}
 }
 
+# Overlord: Finland Enforces Language Rescript by Senate Decree
+finland_flavor.11 = {
+	type = country_event
+
+	title = finland_flavor.11.t
+	desc = finland_flavor.11.d
+	flavor = finland_flavor.11.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	duration = 3
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:ttb_finnish_petitioner } }
+			c:FIN ?= { save_scope_as = ttb_finnish_petitioner }
+		}
+	}
+
+	option = {
+		name = finland_flavor.11.a
+		default_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						has_law = law_type:law_autocracy
+						has_law = law_type:law_national_supremacy
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia ?= {
+						is_in_government = yes
+					}
+				}
+				add = -25
+			}
+		}
+		scope:ttb_finnish_petitioner ?= {
+			add_modifier = {
+				name = ttb_fin_overlord_censure
+				years = 5
+				is_decaying = yes
+			}
+			add_liberty_desire = 10
+			change_relations = {
+				country = root
+				value = -20
+			}
+		}
+	}
+
+	option = {
+		name = finland_flavor.11.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia ?= {
+						is_in_government = yes
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					is_at_war = yes
+				}
+				add = 20
+			}
+		}
+		add_modifier = {
+			name = ttb_fin_overlord_acquiesced
+			years = 5
+			is_decaying = yes
+		}
+		scope:ttb_finnish_petitioner ?= {
+			add_liberty_desire = -10
+			change_relations = {
+				country = root
+				value = 10
+			}
+		}
+	}
+}
+
+

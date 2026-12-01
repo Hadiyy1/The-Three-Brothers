@@ -235,6 +235,9 @@ ttb_transfer_partner_subjects_to_root = {
 			limit = {
 				NOT = { this = root }
 			}
+			root = {
+				transfer_subject = prev
+			}
 			if = {
 				limit = {
 					OR = {
@@ -242,13 +245,10 @@ ttb_transfer_partner_subjects_to_root = {
 						is_subject_type = subject_type_crown_land
 					}
 					root = {
-						NOT = { has_law_or_variant = law_type:law_monarchy }
+						country_has_monarchy_law = no
 					}
 				}
 				change_subject_type = subject_type_protectorate
-			}
-			root = {
-				transfer_subject = prev
 			}
 		}
 	}

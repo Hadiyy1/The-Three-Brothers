@@ -1072,7 +1072,12 @@ ttb_debug.28 = {
 			add_modifier = { name = finland_our_language_outside_courts }
 		}
 		if = {
-			limit = { NOT = { has_journal_entry = finland_fennoman_movement } }
+			limit = {
+				NOR = {
+					has_journal_entry = finland_fennoman_movement
+					has_inactive_journal_entry = finland_fennoman_movement
+				}
+			}
 			add_journal_entry = { type = finland_fennoman_movement }
 		}
 		set_variable = { name = finland_language_debate_var value = 240 }

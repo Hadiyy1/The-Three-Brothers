@@ -785,4 +785,10 @@
  finland_flavor.10.d: "Word arrives from the Imperial capital that our petition for Finnish language equality has been #red rejected#!. Fennoman newspapers condemn the refusal as foreign tutelage, while restless jurists and students openly debate enforcing the rescript from Helsingfors alone."
  finland_flavor.10.f: "\"We asked respectfully for a clerk's pen and were answered with an Imperial lock upon our own courts. Let them reckon the cost in the Diet.\""
  finland_flavor.10.a: "The Senate must bide its time—or gather strength to act alone."
+ finland_flavor.11.t: "Finnish Senate Enforces Language Decree"
+ finland_flavor.11.d: "Defying our earlier refusal, the Senate of #yellow Finland#! has promulgated the Finnish language rescript unilaterally, opening local courts and provincial offices to Finnish alongside Swedish without awaiting Imperial assent."
+ finland_flavor.11.f: "\"They cite the liberties of Borgå as shield and sword alike,\" complained the Governor-General in his dispatch from #yellow Helsingfors#!. \"Either the Chancellery rebukes their presumption now, or Helsingfors will govern itself by fait accompli.\""
+ finland_flavor.11.a: "Impose Imperial censure on Helsingfors."
+ finland_flavor.11.b: "Yield to the fait accompli to preserve peace in the Grand Duchy."
+
 

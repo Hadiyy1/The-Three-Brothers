@@ -87,22 +87,24 @@ denmark_return_of_danish_dominance = {
 			custom_tooltip = {
 				text = has_no_control_over_holstein_or_scania
 				ttb_uprising_over = yes
-				c:HOL ?= { NOT = { is_subject_of = root } }
-				NOT = {
-					any_scope_state = {
-						OR = {
-							state_region = s:STATE_SCHLESWIG_HOLSTEIN
-							state_region = s:STATE_SCANIA
+				NOT = { c:HOL ?= { is_subject_of = root } }
+				NOR = {
+					s:STATE_SCHLESWIG_HOLSTEIN = {
+						any_scope_state = {
+							owner = {
+								OR = {
+									this = root
+									is_subject_of = root
+								}
+							}
 						}
-						owner = {
-							OR = {
-								c:DEN ?= this
-								c:SCA ?= this
-								overlord ?= {
-									OR = {
-										c:DEN ?= this
-										c:SCA ?= this
-									}
+					}
+					s:STATE_SCANIA = {
+						any_scope_state = {
+							owner = {
+								OR = {
+									this = root
+									is_subject_of = root
 								}
 							}
 						}
@@ -316,20 +318,10 @@ je_springtime_of_the_peoples_den = {
 		conclusion_desc = ttb_port_je_failure_conclusion
 		flags = { fails_subgoal }
 		trigger = {
-			trigger_if = {
-				limit = {
-					exists = var:springtime_timer_var
-				}
-				custom_tooltip = {
-					text = springtime_of_the_peoples_timer_tt
-					var:springtime_timer_var >= 12
-				}
-			}
-			trigger_else = {
-				custom_tooltip = {
-					text = springtime_of_the_peoples_timer_dummy_tt
-					always = no
-				}
+			custom_tooltip = {
+				text = springtime_of_the_peoples_timer_tt
+				has_variable = springtime_timer_var
+				var:springtime_timer_var >= 12
 			}
 			AND = {
 				scope:radical_movement_scope ?= {
@@ -338,7 +330,7 @@ je_springtime_of_the_peoples_den = {
 				}
 				NOT = {
 					any_interest_group = {
-						leader = { has_ideology = ideology:ideology_radical }
+						leader ?= { has_ideology = ideology:ideology_radical }
 						is_marginal = no
 					}
 					any_scope_character = {

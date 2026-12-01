@@ -21,13 +21,19 @@ finland_fennoman_movement = {
 		trigger_event = {
 			id = finland_flavor.100
 		}
-		set_variable = {
-			name = finland_language_debate_var
-			value = 0
+		if = {
+			limit = { NOT = { has_variable = finland_language_debate_var } }
+			set_variable = {
+				name = finland_language_debate_var
+				value = 0
+			}
 		}
-		set_variable = {
-			name = finland_language_debate_loss_var
-			value = 0
+		if = {
+			limit = { NOT = { has_variable = finland_language_debate_loss_var } }
+			set_variable = {
+				name = finland_language_debate_loss_var
+				value = 0
+			}
 		}
 	}
 	current_value = {
@@ -113,6 +119,7 @@ finland_fennoman_movement = {
 				}
 			}
 			hidden_effect = {
+				set_variable = ttb_fennoman_je_failed
 				if = {
 					limit = { has_variable = ttb_fin_language_petition_refused }
 					remove_variable = ttb_fin_language_petition_refused

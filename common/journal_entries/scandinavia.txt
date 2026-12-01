@@ -100,16 +100,11 @@ scandinavian_pan_nationalism = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			OR = {
-				custom_tooltip = {
-					text = scandinavianism_progress_succeeds
-					scope:journal_entry = {
-						"scripted_bar_progress(scandinavism_progress_bar)" >= 350
-					}
-				}
-				custom_tooltip = {
-					text = has_formed_sca
-					c:SCA ?= this
+			NOT = { exists = c:SCA }
+			custom_tooltip = {
+				text = scandinavianism_progress_succeeds
+				scope:journal_entry = {
+					"scripted_bar_progress(scandinavism_progress_bar)" >= 350
 				}
 			}
 		}
@@ -176,7 +171,6 @@ scandinavian_pan_nationalism = {
 		conclusion_desc = ttb_port_je_invalid_conclusion
 		trigger = {
 			exists = c:SCA
-			NOT = { c:SCA ?= this }
 		}
 		effect = {
 			if = {
