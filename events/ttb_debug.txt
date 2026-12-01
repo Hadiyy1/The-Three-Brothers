@@ -1016,4 +1016,41 @@ ttb_debug.25 = {
 	}
 }
 
+# Seed Denmark in the Scandinavian Monetary Union (for testing late join & JE deactivation/reactivation)
+ttb_debug.26 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		c:DEN ?= {
+			if = {
+				limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }
+				add_modifier = { name = scandinavian_monetary_union_mod }
+			}
+			if = {
+				limit = { relations:root < relations_threshold:cordial }
+				change_relations = {
+					country = root
+					value = 80
+				}
+			}
+		}
+	}
+}
+
+# Test Pan-Scandinavian Timeout Tier (310 progress -> 1.0x modifier & +350 Pan-Nationalism tech)
+ttb_debug.27 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = { name = sca_progress_var value = 310 days = 120 }
+		set_variable = { name = ttb_pan_scand_timed_out days = 120 }
+		trigger_event = { id = scandinavia_flavor.2 popup = yes }
+	}
+}
+
+
 

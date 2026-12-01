@@ -1,0 +1,86 @@
+﻿ttb_join_scandinavian_monetary_union = {
+	is_shown = {
+		ttb_is_scandinavian_core_country = yes
+		NOT = { has_modifier = scandinavian_monetary_union_mod }
+		any_country = {
+			NOT = { this = root }
+			has_modifier = scandinavian_monetary_union_mod
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		NOT = { has_law_or_variant = law_type:law_isolationism }
+		custom_tooltip = {
+			text = ttb_monetary_union_member_cordial_tt
+			any_country = {
+				NOT = { this = root }
+				has_modifier = scandinavian_monetary_union_mod
+				NOT = { has_war_with = root }
+				OR = {
+					relations:root >= relations_threshold:cordial
+					root = { is_subject_of = prev }
+					is_subject_of = root
+				}
+			}
+		}
+	}
+
+	when_taken = {
+		add_modifier = {
+			name = scandinavian_monetary_union_mod
+		}
+		if = {
+			limit = {
+				ig:ig_industrialists ?= {
+					has_modifier = ttb_monetary_union_spurned
+				}
+			}
+			ig:ig_industrialists ?= {
+				remove_modifier = ttb_monetary_union_spurned
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = { this = root }
+				has_modifier = scandinavian_monetary_union_mod
+			}
+			change_relations = {
+				country = root
+				value = 15
+			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 15 name = scandinavism_progress_bar }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = { c:SCA ?= this }
+			add = 50
+		}
+		if = {
+			limit = {
+				any_country = {
+					NOT = { this = root }
+					has_modifier = scandinavian_monetary_union_mod
+					relations:root >= relations_threshold:amicable
+				}
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				OR = {
+					is_diplomatic_play_committed_participant = yes
+					ig:ig_industrialists ?= {
+						has_modifier = ttb_monetary_union_spurned
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}

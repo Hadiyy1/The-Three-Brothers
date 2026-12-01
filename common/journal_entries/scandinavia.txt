@@ -114,7 +114,8 @@ scandinavian_pan_nationalism = {
 			}
 		}
 		effect = {
-			set_variable = { name = sca_progress_var value = "scope:journal_entry.scripted_bar_progress(scandinavism_progress_bar)" days = 120 }
+			set_variable = { name = sca_progress_var value = 350 days = 120 }
+			custom_tooltip = ttb_sca_effects_full
 			trigger_event = { id = scandinavia_flavor.2 popup = yes }
 		}
 	}
@@ -128,6 +129,7 @@ scandinavian_pan_nationalism = {
 		flags = { timeout }
 		effect = {
 			set_variable = { name = sca_progress_var value = "scope:journal_entry.scripted_bar_progress(scandinavism_progress_bar)" days = 120 }
+			set_variable = { name = ttb_pan_scand_timed_out days = 120 }
 
 			if = {
 				limit = {
@@ -261,11 +263,21 @@ scandinavia_monetary_union = {
 	
 	is_shown_when_inactive = {
 		ttb_is_scandinavian_core_country = yes
-		NOT = { has_global_variable = scandinvia_monetary_union_var }
+		NOT = { has_modifier = scandinavian_monetary_union_mod }
+		NOT = {
+			any_country = {
+				has_modifier = scandinavian_monetary_union_mod
+			}
+		}
 	}
 	
 	possible = {
 		has_technology_researched = pan-nationalism
+		NOT = {
+			any_country = {
+				has_modifier = scandinavian_monetary_union_mod
+			}
+		}
 		OR = {
 			is_subject = no
 			top_overlord ?= {
@@ -273,13 +285,15 @@ scandinavia_monetary_union = {
 			}
 		}
 	}
+
+	can_deactivate = yes
 	
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = ttb_port_je_invalid_conclusion
 		trigger = {
 			OR = {
-				has_global_variable = scandinvia_monetary_union_var
+				has_modifier = scandinavian_monetary_union_mod
 				NOT = { ttb_is_scandinavian_core_country = yes }
 			}
 		}

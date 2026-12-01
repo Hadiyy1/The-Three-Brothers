@@ -20,6 +20,10 @@ scandinavia_flavor.1 = {
 	duration = 3
 	
 	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		NOT = { has_modifier = scandinavian_monetary_union_mod }
+	}
 	
 	option = {
 		name = scandinavia_flavor.1.a
@@ -34,6 +38,16 @@ scandinavia_flavor.1 = {
 			limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }
 			add_modifier = {
 				name = scandinavian_monetary_union_mod
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_industrialists ?= {
+					has_modifier = ttb_monetary_union_spurned
+				}
+			}
+			ig:ig_industrialists ?= {
+				remove_modifier = ttb_monetary_union_spurned
 			}
 		}
 		if = {
@@ -98,19 +112,27 @@ scandinavia_flavor.2 = {
 	duration = 3
 	
 	cooldown = { days = normal_modifier_time }
+
+	after = {
+		if = {
+			limit = { has_variable = ttb_pan_scand_timed_out }
+			remove_variable = ttb_pan_scand_timed_out
+		}
+	}
 	
 	option = {
 		name = scandinavia_flavor.2.a 
 		default_option = yes
 		if = {
-			limit = { can_research = pan-nationalism }
-			add_technology_progress = { progress = 500 technology = pan-nationalism }
-		}
-		if = {
 			limit = {
+				NOT = { has_variable = ttb_pan_scand_timed_out }
 				has_variable = sca_progress_var
-				var:sca_progress_var >= 300
-			}	
+				var:sca_progress_var >= 350
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 500 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = military_scandinavism
 				days = long_modifier_time
@@ -120,15 +142,38 @@ scandinavia_flavor.2 = {
 		else_if = {
 			limit = {
 				has_variable = sca_progress_var
-				var:sca_progress_var >= 250
-			}	
+				var:sca_progress_var >= 300
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 350 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = military_scandinavism
 				days = long_modifier_time
-				multiplier = 1
+				multiplier = 1.0
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = sca_progress_var
+				var:sca_progress_var >= 250
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 250 technology = pan-nationalism }
+			}
+			add_modifier = {
+				name = military_scandinavism
+				days = long_modifier_time
+				multiplier = 0.75
 			}
 		}
 		else = {
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 150 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = military_scandinavism
 				days = long_modifier_time
@@ -141,14 +186,15 @@ scandinavia_flavor.2 = {
 	option = {
 		name = scandinavia_flavor.2.b
 		if = {
-			limit = { can_research = pan-nationalism }
-			add_technology_progress = { progress = 500 technology = pan-nationalism }
-		}
-		if = {
 			limit = {
+				NOT = { has_variable = ttb_pan_scand_timed_out }
 				has_variable = sca_progress_var
-				var:sca_progress_var >= 300
-			}	
+				var:sca_progress_var >= 350
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 500 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = societal_scandinavism
 				days = long_modifier_time
@@ -158,15 +204,38 @@ scandinavia_flavor.2 = {
 		else_if = {
 			limit = {
 				has_variable = sca_progress_var
-				var:sca_progress_var >= 250
-			}	
+				var:sca_progress_var >= 300
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 350 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = societal_scandinavism
 				days = long_modifier_time
-				multiplier = 1
+				multiplier = 1.0
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = sca_progress_var
+				var:sca_progress_var >= 250
+			}
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 250 technology = pan-nationalism }
+			}
+			add_modifier = {
+				name = societal_scandinavism
+				days = long_modifier_time
+				multiplier = 0.75
 			}
 		}
 		else = {
+			if = {
+				limit = { can_research = pan-nationalism }
+				add_technology_progress = { progress = 150 technology = pan-nationalism }
+			}
 			add_modifier = {
 				name = societal_scandinavism
 				days = long_modifier_time
@@ -1012,7 +1081,14 @@ scandinavia_flavor.12 = {
 		name = scandinavia_flavor.12.a
 		default_option = yes
 		if = {
-			limit = { NOT = { has_modifier = scandinavian_monetary_union_mod } }
+			limit = { has_modifier = scandinavian_monetary_union_mod }
+			show_as_tooltip = {
+				add_modifier = {
+					name = scandinavian_monetary_union_mod
+				}
+			}
+		}
+		else = {
 			add_modifier = {
 				name = scandinavian_monetary_union_mod
 			}
