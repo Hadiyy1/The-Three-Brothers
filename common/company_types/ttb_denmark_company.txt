@@ -28,6 +28,7 @@ REPLACE:company_chr_hansens = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 	}
 
 	attainable = {
@@ -115,7 +116,7 @@ REPLACE:company_ap_moller = {
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 	}
 
 	attainable = {
@@ -188,7 +189,7 @@ REPLACE_OR_CREATE:ttb_company_carlsberg_beer = {
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -259,7 +260,7 @@ ttb_company_danske_andels_svineslagteri = { #Danish Crown Bacon
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -326,7 +327,7 @@ ttb_aalborg_portland_cement_fabrik = {
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -399,7 +400,7 @@ ttb_company_frichs_maskinfabrik = {
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -470,7 +471,7 @@ ttb_company_horsholm_klaedefabrik = {
 	}
 
 	potential = {
-		
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 

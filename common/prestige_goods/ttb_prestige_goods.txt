@@ -15,4 +15,10 @@ prestige_volvo_ov4 = {
 	base_good = automobiles
 	prestige_bonus = 0.1
 	texture = "gfx/interface/icons/goods_icons/prestige_goods/volvo_ov4_prestige.dds"
-} 
+}
+
+ttb_prestige_good_kosta_crystal = {
+	base_good = glass
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/bohemian_crystal_prestige.dds"
+}

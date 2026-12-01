@@ -384,3 +384,43 @@ ttb_crown_enrage_anti_coup_movements = {
 		}
 	}
 }
+
+ttb_apply_lika_arvsratt_amendment = {
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_women_own_property
+				has_law = law_type:law_women_in_the_workplace
+				has_law = law_type:law_womens_suffrage
+			}
+			NOT = {
+				active_law:lawgroup_rights_of_women ?= {
+					has_amendment = amendment_type:ttb_amendment_lika_arvsratt
+				}
+			}
+		}
+		if = {
+			limit = { exists = ig:ig_intelligentsia }
+			ig:ig_intelligentsia = { save_scope_as = ttb_lika_arvsratt_sponsor }
+		}
+		else = {
+			ordered_interest_group = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = ttb_lika_arvsratt_sponsor
+			}
+		}
+		if = {
+			limit = { exists = scope:ttb_lika_arvsratt_sponsor }
+			active_law:lawgroup_rights_of_women ?= {
+				add_amendment = {
+					type = ttb_amendment_lika_arvsratt
+					sponsor = scope:ttb_lika_arvsratt_sponsor
+					cooldown = 120
+				}
+			}
+		}
+	}
+}
+

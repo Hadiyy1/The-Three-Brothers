@@ -1,3 +1,5 @@
 ﻿ttb_jk_published_trials = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_iron_mine_throughput_add = 0.02
 }
+

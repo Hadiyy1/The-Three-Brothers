@@ -10,17 +10,18 @@ swedish_the_rise_of_lantmanna_partiet = {
 	}
 	
 	possible = {
-		NOR = {
-			has_law = law_type:law_autocracy
-			has_law = law_type:law_oligarchy
+		NOT = { has_law = law_type:law_autocracy }
+		custom_tooltip = {
+			text = ttb_estates_riksdag_abolished_tt
+			ttb_has_estates_riksdag = no
 		}
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			is_marginal = no
 		}
 	}
 	
 	immediate = {
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			add_modifier = {
 				name = sweden_farmers_organising
 				days = long_modifier_time
@@ -53,7 +54,7 @@ swedish_the_rise_of_lantmanna_partiet = {
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
 			scope:journal_entry = { is_goal_complete = yes }
-			ig:ig_rural_folk = {
+			ig:ig_rural_folk ?= {
 				OR = {
 					is_powerful = yes
 					is_in_government = yes
@@ -73,7 +74,7 @@ swedish_the_rise_of_lantmanna_partiet = {
 		effect = {
 			if = {
 				limit = {
-					ig:ig_rural_folk = {
+					ig:ig_rural_folk ?= {
 						is_marginal = no
 					}
 				}
@@ -118,13 +119,10 @@ swedish_champions_of_national_defence = {
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
 			has_technology_researched = central_archives
-			NOR = {
-				has_law = law_type:law_autocracy
-				has_law = law_type:law_oligarchy
-			}
-			NOR = {
-				has_law = law_type:law_peasant_levies
-				has_law = law_type:law_land_based_taxation
+			NOT = { has_law = law_type:law_autocracy }
+			custom_tooltip = {
+				text = ttb_estates_riksdag_abolished_tt
+				ttb_has_estates_riksdag = no
 			}
 			any_interest_group = {
 				is_in_government = yes

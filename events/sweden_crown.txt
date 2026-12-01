@@ -388,6 +388,8 @@ sweden_crown.6 = {
 				value = 0.05
 			}
 		}
+		set_variable = ttb_lika_arvsratt_enacted
+		ttb_apply_lika_arvsratt_amendment = yes
 		every_political_movement = {
 			limit = {
 				OR = {

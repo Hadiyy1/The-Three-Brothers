@@ -22,6 +22,7 @@ ttb_company_sandvikens = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -100,6 +101,7 @@ ttb_company_volvo_auto = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -172,6 +174,7 @@ ttb_company_motala_verkstad = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -242,6 +245,7 @@ ttb_company_mo_och_domsjo_ab = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -254,6 +258,7 @@ ttb_company_mo_och_domsjo_ab = {
 	}
 
 	possible = {
+		has_technology_researched = chemical_bleaching
 		any_scope_state = {
 			state_region = s:STATE_NORRLAND
 			is_incorporated = yes
@@ -270,6 +275,7 @@ ttb_company_mo_och_domsjo_ab = {
 	}
 
 	ai_will_do = {
+		has_technology_researched = chemical_bleaching
 		any_scope_state = {
 			state_region = s:STATE_NORRLAND
 			is_incorporated = yes
@@ -312,6 +318,7 @@ ttb_company_bofors = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -324,6 +331,7 @@ ttb_company_bofors = {
 	}
 	
 	possible = {
+		has_technology_researched = breech_loading_artillery
 		any_scope_state = {
 			state_region = s:STATE_SVEALAND
 			is_incorporated = yes
@@ -341,6 +349,7 @@ ttb_company_bofors = {
 	
 
 	ai_will_do = {
+		has_technology_researched = breech_loading_artillery
 		any_scope_state = {
 			state_region = s:STATE_SVEALAND
 			is_incorporated = yes
@@ -377,7 +386,12 @@ ttb_company_kosta_glasbruk = {
 		building_art_academy
 	}
 
+	possible_prestige_goods = {
+		ttb_prestige_good_kosta_crystal
+	}
+
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -437,7 +451,7 @@ ttb_company_hoganasbolaget = {
 
 	building_types = {
 		building_coal_mine
-		building_lead_mine
+		building_glassworks
 	}
 
 	extension_building_types = {
@@ -445,6 +459,7 @@ ttb_company_hoganasbolaget = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 

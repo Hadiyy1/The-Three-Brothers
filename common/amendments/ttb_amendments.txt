@@ -247,3 +247,39 @@ ttb_amendment_kalmar_confederal = {
 
 	amendment_activism_multiplier = 0.25
 }
+
+# The 1845 Equal Inheritance Act (Lika arvsrätt): granted daughters equal inheritance rights
+# alongside sons across all estates, strengthening household wealth and education access.
+ttb_amendment_lika_arvsratt = {
+
+	allowed_laws = {
+		law_women_own_property
+		law_women_in_the_workplace
+		law_womens_suffrage
+	}
+
+	modifier = {
+		state_dependent_wage_mult = 0.05
+		state_education_access_wealth_add = 0.005
+		country_loyalists_from_legitimacy_mult = 0.05
+	}
+
+	possible = {
+		ttb_is_sweden_or_swedish_sca = yes
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.25
+}
+

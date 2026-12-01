@@ -19,6 +19,7 @@ REPLACE:company_norsk_hydro = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 	}
 
 	attainable = {
@@ -93,6 +94,7 @@ REPLACE:company_aker_mek = {
 		#prestige_good_generic_tools
 	}
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 	}
 
 	attainable = {
@@ -167,6 +169,7 @@ REPLACE_OR_CREATE:ttb_company_kongsberg_vapenfabrikk = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 	
@@ -242,6 +245,7 @@ ttb_company_loiten_braenderis_destillation = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -308,6 +312,7 @@ ttb_company_orkla_grube_aktiebolag = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 
@@ -374,6 +379,7 @@ ttb_company_elektrisk_bureau = {
 	}
 
 	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
 		has_game_rule = ttb_companies_enabled
 	}
 

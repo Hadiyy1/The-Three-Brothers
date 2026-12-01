@@ -712,5 +712,10 @@
  ttb_fin_decree_overlord_notified_tt: "Our overlord will learn of our unilateral decree and decide how to respond."
  ttb_fin_overlord_censure: "Imperial Censure Over Language Decree"
  ttb_fin_overlord_acquiesced: "Overruled by Finnish Senate"
+ ttb_prestige_good_kosta_crystal: "Kosta Crystal"
+ ttb_estates_riksdag_abolished_tt: "The #yellow Riksdag of the Estates#! has been abolished"
+ ttb_amendment_lika_arvsratt: "Equal Inheritance Act (1845)"
+ ttb_amendment_lika_arvsratt_desc: "Enacted under King Oscar I, the Equal Inheritance Act (Lika arvsrätt) granted daughters equal inheritance rights alongside sons across all estates of the realm, expanding women's property ownership and household security."
+
 
 

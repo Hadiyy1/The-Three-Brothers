@@ -134,6 +134,7 @@ ttb_on_country_formed = {
 on_law_activated = {
 	on_actions = {
 		ttb_on_law_activated_kalmar
+		ttb_on_law_activated_lika_arvsratt
 	}
 }
 
@@ -160,9 +161,29 @@ ttb_on_law_activated_kalmar = {
 	}
 }
 
+ttb_on_law_activated_lika_arvsratt = {
+	trigger = {
+		OR = {
+			type = law_type:law_women_own_property
+			type = law_type:law_women_in_the_workplace
+			type = law_type:law_womens_suffrage
+		}
+		owner ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			has_variable = ttb_lika_arvsratt_enacted
+		}
+	}
+	effect = {
+		owner = {
+			ttb_apply_lika_arvsratt_amendment = yes
+		}
+	}
+}
+
 on_amendment_repealed = {
 	on_actions = {
 		ttb_on_amendment_repealed_kalmar
+		ttb_on_amendment_repealed_lika_arvsratt
 	}
 }
 
@@ -180,6 +201,18 @@ ttb_on_amendment_repealed_kalmar = {
 	}
 	effect = {
 		remove_variable = ttb_kalmar_constitution_choice
+	}
+}
+
+ttb_on_amendment_repealed_lika_arvsratt = {
+	trigger = {
+		has_variable = ttb_lika_arvsratt_enacted
+		scope:amendment ?= {
+			amendment_type:ttb_amendment_lika_arvsratt ?= this.type
+		}
+	}
+	effect = {
+		remove_variable = ttb_lika_arvsratt_enacted
 	}
 }
 

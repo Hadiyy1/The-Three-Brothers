@@ -90,36 +90,46 @@ GLOBAL = {
 		}
 	}
 	
-	# Give Sweden their small colonial empire back
+	# Give Sweden their small colonial empire back (St. Barthélemy)
 	s:STATE_WEST_INDIES = {
 		set_owner_of_provinces = {
 			country = c:SWE
 			provinces = { xECC061 }
 		}
-	}
-	
-	# Move away British from East Indies to UK
-	c:GBR = {
-		random_scope_state = {
-			limit = {
-				any_scope_pop = {
-					culture = cu:british
-				}
+		region_state:SWE ?= {
+			set_state_type = unincorporated
+			create_pop = {
+				pop_type = slaves
+				culture = afro_antillean
+				religion = catholic
+				size = 560
 			}
-			save_scope_as = english_removal_state
-		}
-		c:SWE = {
-			random_scope_state = {
-				limit = {
-					any_scope_pop = {
-						culture = cu:british
-					}
-				}
+			create_pop = {
+				culture = afro_antillean
+				religion = catholic
+				size = 1100
+			}
+			create_pop = {
+				culture = french
+				religion = catholic
+				size = 950
+			}
+			create_pop = {
+				culture = swedish
+				religion = protestant
+				size = 180
+			}
+			if = {
+				limit = { exists = s:STATE_WEST_INDIES.region_state:NET }
 				every_scope_pop = {
 					limit = {
-						culture = cu:british
+						OR = {
+							culture = cu:dutch
+							culture = cu:sephardic
+							culture = cu:afro_brazilian
+						}
 					}
-					move_pop = scope:english_removal_state
+					move_pop = s:STATE_WEST_INDIES.region_state:NET
 				}
 			}
 		}
