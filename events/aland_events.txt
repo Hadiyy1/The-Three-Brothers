@@ -455,19 +455,79 @@ aland_question.8 = {
 
 	immediate = {
 		set_variable = the_final_straw
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
 		name = aland_question.8.a
+		add_loyalists = {
+			culture = cu:swedish
+			value = 0.10
+		}
+		add_radicals = {
+			culture = cu:finnish
+			value = 0.05
+		}
+		scope:ttb_aland_nordic_crown ?= {
+			change_relations = {
+				country = root
+				value = 15
+			}
+		}
+		je:finland_aland_question ?= {
+			add_progress = {
+				name = ttb_swedish_finnish_antagonism_progress_bar
+				value = -25
+			}
+		}
 	}
 
 	option = {
 		name = aland_question.8.b
 		default_option = yes
-		remove_primary_culture = cu:swedish
+		if = {
+			limit = { country_has_primary_culture = cu:swedish }
+			remove_primary_culture = cu:swedish
+		}
 		add_modifier = {
 			name = finland_finnish_pride
 			years = 10
+		}
+		add_radicals = {
+			culture = cu:swedish
+			value = 0.30
+		}
+		add_radicals = {
+			culture = cu:swedish
+			pop_type = aristocrats
+			value = 0.20
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_aland_swedish_purge_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_aland_swedish_purge_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		scope:ttb_aland_nordic_crown ?= {
+			change_relations = {
+				country = root
+				value = -30
+			}
 		}
 	}
 
@@ -500,6 +560,22 @@ aland_question.9 = {
 
 	option = {
 		name = aland_question.9.a
+		default_option = yes
+		if = {
+			limit = { NOT = { has_claim = s:STATE_ALAND } }
+			s:STATE_ALAND = { add_claim = root }
+		}
+		c:FIN ?= {
+			change_relations = {
+				country = root
+				value = -15
+			}
+		}
+		add_modifier = {
+			name = ttb_aland_diplomatic_rebuff
+			years = 5
+			is_decaying = yes
+		}
 	}
 
 
@@ -532,6 +608,22 @@ aland_question.10 = {
 
 	option = {
 		name = aland_question.10.a
+		default_option = yes
+		if = {
+			limit = { has_claim = s:STATE_ALAND }
+			s:STATE_ALAND = { remove_claim = root }
+		}
+		c:FIN ?= {
+			change_relations = {
+				country = root
+				value = 25
+			}
+		}
+		add_modifier = {
+			name = ttb_aland_compromise_prestige
+			years = 5
+			is_decaying = yes
+		}
 	}
 
 
@@ -564,6 +656,30 @@ aland_question.11 = {
 
 	option = {
 		name = aland_question.11.a
+		default_option = yes
+		s:STATE_ALAND = {
+			every_scope_state = {
+				limit = {
+					owner = root
+					is_incorporated = no
+				}
+				set_state_type = incorporated
+			}
+		}
+		add_modifier = {
+			name = ttb_aland_reunited_prestige
+			years = 10
+			is_decaying = yes
+		}
+		add_loyalists = {
+			value = 0.05
+		}
+		c:FIN ?= {
+			change_relations = {
+				country = root
+				value = 15
+			}
+		}
 	}
 
 

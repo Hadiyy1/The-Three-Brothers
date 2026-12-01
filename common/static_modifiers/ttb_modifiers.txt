@@ -540,7 +540,6 @@ ttb_st_barthelemy_emancipation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	country_authority_mult = -0.05
 	interest_group_ig_intelligentsia_approval_add = 3
-	interest_group_ig_landowners_approval_add = -2
 }
 
 ttb_parish_school_expenses = {
@@ -1342,4 +1341,43 @@ ttb_union_shattered_humiliation = {
 	country_prestige_mult = -0.15
 	country_legitimacy_base_add = -5
 }
+
+ttb_fin_language_rescript_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_fin_language_rescript_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_aland_swedish_purge_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -4
+}
+
+ttb_aland_diplomatic_rebuff = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+ttb_aland_compromise_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+ttb_aland_reunited_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.10
+	country_authority_mult = 0.05
+}
+
+ttb_slavery_abolition_landowners_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -4
+}
+
 

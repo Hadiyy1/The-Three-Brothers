@@ -1052,5 +1052,60 @@ ttb_debug.27 = {
 	}
 }
 
+# Prime Finland for Subject Fennoman Petition & Enactment Tests (run on FIN)
+ttb_debug.28 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = dialectics } }
+			add_technology_researched = dialectics
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = human_rights } }
+			add_technology_researched = human_rights
+		}
+		if = {
+			limit = { NOT = { has_modifier = finland_our_language_outside_courts } }
+			add_modifier = { name = finland_our_language_outside_courts }
+		}
+		if = {
+			limit = { NOT = { has_journal_entry = finland_fennoman_movement } }
+			add_journal_entry = { type = finland_fennoman_movement }
+		}
+		set_variable = { name = finland_language_debate_var value = 240 }
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = 50
+		}
+	}
+}
+
+# Preview Aland Events 8 (on FIN) or 9-11 (on SWE/SCA)
+ttb_debug.29 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = { limit = { has_variable = the_final_straw } remove_variable = the_final_straw }
+		if = { limit = { has_variable = the_finnish_refusal } remove_variable = the_finnish_refusal }
+		if = { limit = { has_variable = a_compromise_in_the_baltic } remove_variable = a_compromise_in_the_baltic }
+		if = { limit = { has_variable = the_return_of_aland } remove_variable = the_return_of_aland }
+		if = {
+			limit = { c:FIN ?= this }
+			trigger_event = { id = aland_question.8 popup = yes }
+		}
+		else = {
+			trigger_event = { id = aland_question.9 popup = yes }
+			trigger_event = { id = aland_question.10 popup = yes }
+			trigger_event = { id = aland_question.11 popup = yes }
+		}
+	}
+}
+
+
 
 

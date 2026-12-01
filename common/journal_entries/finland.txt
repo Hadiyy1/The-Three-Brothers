@@ -3,9 +3,11 @@ finland_fennoman_movement = {
 	icon = "gfx/interface/icons/invention_icons/bureaucracy.dds"
 	group = je_group_historical_content
 	activation_description = { custom_tooltip = ttb_je_activation_finland_fennoman_movement }
+	scripted_button = ttb_fin_petition_language_rescript_button
+	scripted_button = ttb_fin_enforce_language_rescript_button
 	is_shown_when_inactive = {
 		exists = c:FIN
-		c:FIN = THIS
+		c:FIN ?= this
 		has_modifier = finland_our_language_outside_courts
 	}
 	possible = {
@@ -63,6 +65,20 @@ finland_fennoman_movement = {
 					value = 0.2
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_refused }
+					remove_variable = ttb_fin_language_petition_refused
+				}
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_cooldown }
+					remove_variable = ttb_fin_language_petition_cooldown
+				}
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_pending }
+					remove_variable = ttb_fin_language_petition_pending
+				}
+			}
 		}
 	}
 	outcome = {
@@ -96,6 +112,20 @@ finland_fennoman_movement = {
 					value = 0.2
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_refused }
+					remove_variable = ttb_fin_language_petition_refused
+				}
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_cooldown }
+					remove_variable = ttb_fin_language_petition_cooldown
+				}
+				if = {
+					limit = { has_variable = ttb_fin_language_petition_pending }
+					remove_variable = ttb_fin_language_petition_pending
+				}
+			}
 		}
 	}
 	on_monthly_pulse = {
@@ -124,7 +154,7 @@ finland_aland_question = {
 	scripted_progress_bar = ttb_aland_negotiations_progress_bar
 	is_shown_when_inactive = {
 		exists = c:FIN
-		c:FIN = THIS
+		c:FIN ?= this
 	}
 	immediate = {
 		trigger_event = {

@@ -288,6 +288,7 @@ finland_flavor.5 = {
 	cooldown = { days = short_modifier_time }
 	
 	trigger = {
+		exists = c:RUS
 		is_subject_of = c:RUS
 		any_scope_state = {
 			is_incorporated = yes
@@ -356,7 +357,7 @@ finland_flavor.6 = {
 	option = {
 		name = finland_flavor.6.a
 		default_option = yes
-		remove_modifier = finland_our_language_outside_courts
+		ttb_fin_enact_language_rescript = yes
 	}
 }
 
@@ -427,3 +428,198 @@ finland_flavor.7 = {
 		}
 	}
 }
+
+# Overlord: Petition on Finnish Administrative Equality
+finland_flavor.8 = {
+	type = country_event
+
+	title = finland_flavor.8.t
+	desc = finland_flavor.8.d
+	flavor = finland_flavor.8.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	duration = 3
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:ttb_finnish_petitioner } }
+			c:FIN ?= { save_scope_as = ttb_finnish_petitioner }
+		}
+	}
+
+	option = {
+		name = finland_flavor.8.a
+		default_option = yes
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia ?= {
+						OR = {
+							is_in_government = yes
+							is_powerful = yes
+						}
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_finnish_petitioner ?= {
+						relations:root >= relations_threshold:cordial
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_finnish_petitioner ?= {
+						liberty_desire >= 50
+					}
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_law = law_type:law_ethnostate
+						has_law = law_type:law_national_supremacy
+					}
+				}
+				add = -20
+			}
+		}
+		scope:ttb_finnish_petitioner ?= {
+			add_liberty_desire = -10
+			change_relations = {
+				country = root
+				value = 15
+			}
+			trigger_event = { id = finland_flavor.9 popup = yes }
+		}
+	}
+
+	option = {
+		name = finland_flavor.8.b
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					has_law = law_type:law_autocracy
+					ig:ig_landowners ?= {
+						is_in_government = yes
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_finnish_petitioner ?= {
+						relations:root < relations_threshold:cordial
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_finnish_petitioner ?= {
+						liberty_desire >= 75
+					}
+				}
+				add = -25
+			}
+		}
+		scope:ttb_finnish_petitioner ?= {
+			add_liberty_desire = 20
+			change_relations = {
+				country = root
+				value = -20
+			}
+			trigger_event = { id = finland_flavor.10 popup = yes }
+		}
+	}
+}
+
+# Finland: The Imperial Language Rescript Granted
+finland_flavor.9 = {
+	type = country_event
+
+	title = finland_flavor.9.t
+	desc = finland_flavor.9.d
+	flavor = finland_flavor.9.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	duration = 3
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_fin_language_petition_pending }
+			remove_variable = ttb_fin_language_petition_pending
+		}
+	}
+
+	option = {
+		name = finland_flavor.9.a
+		default_option = yes
+		ttb_fin_enact_language_rescript = yes
+	}
+}
+
+# Finland: Overlord Rejects Language Petition
+finland_flavor.10 = {
+	type = country_event
+
+	title = finland_flavor.10.t
+	desc = finland_flavor.10.d
+	flavor = finland_flavor.10.f
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
+
+	duration = 3
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_fin_language_petition_pending }
+			remove_variable = ttb_fin_language_petition_pending
+		}
+		set_variable = ttb_fin_language_petition_refused
+	}
+
+	option = {
+		name = finland_flavor.10.a
+		default_option = yes
+		add_radicals = {
+			culture = cu:finnish
+			value = 0.10
+		}
+		add_radicals = {
+			culture = cu:finnish
+			pop_type = academics
+			value = 0.15
+		}
+	}
+}
+

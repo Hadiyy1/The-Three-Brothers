@@ -1,0 +1,50 @@
+﻿ttb_fin_enact_language_rescript = {
+	if = {
+		limit = { has_modifier = finland_our_language_outside_courts }
+		remove_modifier = finland_our_language_outside_courts
+	}
+	add_modifier = {
+		name = ttb_fin_language_rescript_expenses
+		years = 5
+		multiplier = {
+			value = gdp
+			divide = 12000
+			min = 200
+			max = 2500
+		}
+	}
+	add_radicals = {
+		culture = cu:swedish
+		pop_type = aristocrats
+		value = 0.20
+	}
+	add_radicals = {
+		culture = cu:swedish
+		pop_type = bureaucrats
+		value = 0.15
+	}
+	ig:ig_landowners ?= {
+		add_modifier = {
+			name = ttb_fin_language_rescript_backlash
+			years = 5
+			is_decaying = yes
+		}
+	}
+	ig:ig_petty_bourgeoisie ?= {
+		add_modifier = {
+			name = ttb_fin_language_rescript_backlash
+			years = 5
+			is_decaying = yes
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { has_variable = ttb_fin_language_petition_refused }
+			remove_variable = ttb_fin_language_petition_refused
+		}
+		if = {
+			limit = { has_variable = ttb_fin_language_petition_pending }
+			remove_variable = ttb_fin_language_petition_pending
+		}
+	}
+}

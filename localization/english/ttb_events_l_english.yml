@@ -666,18 +666,6 @@
  finland_flavor.7.a: "Our heritage is not Swedish!"
  finland_flavor.7.b: "Tradition is important"
 
- finland_flavor.8.t: "Åland Voices Rise"
- finland_flavor.8.d: "Now that Finnish independence is a reality, the predominantly Swedish-speaking population of the Åland Islands are making their desires known. Citing deep historical and cultural ties, prominent voices in Mariehamn are openly calling for reunification with Sweden. Stockholm watches with keen interest, while Finnish nationalists view the islands as an integral part of our sovereign territory. Our initial response will set the tone for this delicate issue."
- finland_flavor.8.f: "'Our hearts beat in time with Stockholm, our tongues speak the language of Svea Rike. We have endured Russian rule alongside Finland, but our destiny lies westward, with our Swedish brethren!'' proclaims an Åland community leader.\n\nMeanwhile, a Helsinki editorial thunders: 'Åland is Finnish soil, strategically vital and bound to us by shared history under foreign yokes. To cede it now would be to betray the sacrifices made for our independence!'"
- finland_flavor.8.a: "Approach Stockholm and Mariehamn for dialogue. Nordic fraternity matters."
- finland_flavor.8.b: "Make our position clear: Åland is, and will remain, Finnish sovereign territory."
-
- finland_flavor.9.t: "Negotiations in the North"
- finland_flavor.9.d: "Following Sweden's agreement, formal discussions regarding Åland's future have begun. Swedish diplomats subtly press for reunification or significant concessions, while Åland representatives demand guarantees for their language, culture, and potentially demilitarization or extensive autonomy. Our negotiating position must balance national integrity with Nordic relations."
- finland_flavor.9.f: "'A special status, perhaps? Guarantees, certainly. But sovereignty... that is the sticking point,'' reports the Finnish envoy. 'Sweden hints at reunification, the Ålanders demand autonomy that borders on independence. We must offer something substantial to keep the talks alive.'"
- finland_flavor.9.a: "Offer extensive autonomy: demilitarization, language rights, local parliament."
- finland_flavor.9.b: "Propose ceding the islands entirely to Sweden."
-
  # Åland
  aland_question.1.t: "Åland Voices Rise"
  aland_question.1.d: "Now that Finnish independence is a reality, the predominantly Swedish-speaking population of the Åland Islands are making their desires known. Citing deep historical and cultural ties, prominent voices in Mariehamn are openly calling for reunification with Sweden. Stockholm watches with keen interest, while Finnish nationalists view the islands as an integral part of our sovereign territory. Our initial response will set the tone."
@@ -784,3 +772,17 @@
  ttb_osterland.7.a: "Proclaim a Bilingual Realm: Swedish and Finnish stand as equals."
  ttb_osterland.7.b: "Confirm Österland as an undivided Eastern Governorate."
  ttb_osterland.7.c: "Charter the Autonomous Grand Duchy of Finland—while keeping Åland."
+ finland_flavor.8.t: "Petition on Finnish Administrative Equality"
+ finland_flavor.8.d: "A formal delegation from the Senate of #yellow Finland#! petitions the Imperial Chancellery to issue an administrative rescript placing the #yellow Finnish language#! on equal footing with Swedish in local courts, petitions, and civil offices."
+ finland_flavor.8.f: "\"Your Majesty's loyal Finnish subjects do not ask to diminish the Crown, only that a farmer may plead his cause in the tongue of his parish without hiring an interpreter at the courthouse door.\""
+ finland_flavor.8.a: "Grant the language rescript to secure Finnish loyalty."
+ finland_flavor.8.b: "Reject the petition—guard the existing bilingual nobility."
+ finland_flavor.9.t: "The Imperial Language Rescript"
+ finland_flavor.9.d: "Dispatches from our overlord bring formal consent to enact the #yellow Language Rescript#!. Courts and provincial boards across the Grand Duchy will transition to bilingual administration, even as entrenched Swedish-speaking officials bristle at the expense and loss of monopoly."
+ finland_flavor.9.f: "\"By grace of the Sovereign and the patience of the Senate Square debates, the vernacular enters the chancellery at last.\""
+ finland_flavor.9.a: "Promulgate the Language Rescript."
+ finland_flavor.10.t: "Overlord Rejects the Language Petition"
+ finland_flavor.10.d: "Word arrives from the Imperial capital that our petition for Finnish language equality has been #red rejected#!. Fennoman newspapers condemn the refusal as foreign tutelage, while restless jurists and students openly debate enforcing the rescript from Helsingfors alone."
+ finland_flavor.10.f: "\"We asked respectfully for a clerk's pen and were answered with an Imperial lock upon our own courts. Let them reckon the cost in the Diet.\""
+ finland_flavor.10.a: "The Senate must bide its time—or gather strength to act alone."
+

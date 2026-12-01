@@ -18,7 +18,7 @@
 	}
 
 	when_taken = {
-		remove_modifier = finland_our_language_outside_courts
+		ttb_fin_enact_language_rescript = yes
 	}
 
 	ai_chance = {

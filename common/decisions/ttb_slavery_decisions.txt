@@ -14,12 +14,13 @@
 		NOT = { has_variable = nordic_banning_of_slavery }
 	}
 	
-	possible = {	# Add more later
-		NOR = {
-			is_enacting_law = law_type:law_debt_slavery
-			is_enacting_law = law_type:law_slave_trade
-			is_enacting_law = law_type:law_legacy_slavery
-			is_enacting_law = law_type:law_colonial_slavery
+	possible = {
+		has_technology_researched = empiricism
+		is_at_war = no
+		government_legitimacy >= 50
+		custom_tooltip = {
+			text = ttb_not_enacting_law_tt
+			NOT = { exists = currently_enacting_law }
 		}
 		in_default = no
 		ig:ig_intelligentsia ?= {
@@ -31,7 +32,15 @@
 		set_variable = nordic_banning_of_slavery
 		activate_law = law_type:law_slavery_banned
 		if = {
-			limit = { c:DEN ?= this }
+			limit = {
+				OR = {
+					c:DEN ?= this
+					AND = {
+						c:SCA ?= this
+						ttb_was_formed_from_den = yes
+					}
+				}
+			}
 			add_modifier = {
 				name = nordic_ban_of_slavery
 				days = short_modifier_time
@@ -53,6 +62,17 @@
 				days = short_modifier_time
 			}
 		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_slavery_abolition_landowners_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			pop_type = aristocrats
+			value = 0.15
+		}
 	}
 
 	ai_chance = {
@@ -71,7 +91,11 @@
 			add = 10
 		}
 		if = {
-			limit = { is_enacting_law = law_type:law_slavery_banned }
+			limit = {
+				ig:ig_intelligentsia ?= {
+					is_powerful = yes
+				}
+			}
 			add = 10
 		}
 		if = {

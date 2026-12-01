@@ -1123,4 +1123,99 @@ ttb_union_settlement_button = {
 	}
 }
 
+ttb_fin_petition_language_rescript_button = {
+	name = "ttb_fin_petition_language_rescript_button"
+	desc = "ttb_fin_petition_language_rescript_button_desc"
+
+	visible = {
+		c:FIN ?= this
+		is_subject = yes
+		has_modifier = finland_our_language_outside_courts
+	}
+
+	possible = {
+		is_at_war = no
+		has_technology_researched = dialectics
+		scope:journal_entry = { is_goal_complete = yes }
+		NOT = { has_variable = ttb_fin_language_petition_pending }
+		custom_tooltip = {
+			text = ttb_fin_petition_cooldown_tt
+			NOT = { has_variable = ttb_fin_language_petition_cooldown }
+		}
+	}
+
+	effect = {
+		set_variable = { name = ttb_fin_language_petition_pending days = 90 }
+		set_variable = { name = ttb_fin_language_petition_cooldown years = 3 }
+		save_scope_as = ttb_finnish_petitioner
+		overlord ?= {
+			trigger_event = { id = finland_flavor.8 popup = yes days = 3 }
+		}
+		custom_tooltip = ttb_fin_petition_sent_tt
+	}
+
+	ai_chance = {
+		value = 50
+		if = {
+			limit = { is_diplomatic_play_committed_participant = yes }
+			add = -100
+		}
+	}
+}
+
+ttb_fin_enforce_language_rescript_button = {
+	name = "ttb_fin_enforce_language_rescript_button"
+	desc = "ttb_fin_enforce_language_rescript_button_desc"
+
+	visible = {
+		c:FIN ?= this
+		is_subject = yes
+		has_modifier = finland_our_language_outside_courts
+	}
+
+	possible = {
+		is_at_war = no
+		has_technology_researched = dialectics
+		scope:journal_entry = { is_goal_complete = yes }
+		custom_tooltip = {
+			text = ttb_fin_high_autonomy_tt
+			OR = {
+				is_subject_type = subject_type_personal_union
+				is_subject_type = subject_type_dominion
+				is_subject_type = subject_type_protectorate
+				is_subject_type = subject_type_tributary
+			}
+			liberty_desire >= 50
+		}
+	}
+
+	effect = {
+		ttb_fin_enact_language_rescript = yes
+		add_liberty_desire = 15
+		overlord ?= {
+			change_relations = {
+				country = root
+				value = -30
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_variable = ttb_fin_language_petition_refused }
+			add = 40
+		}
+		if = {
+			limit = { liberty_desire >= 75 }
+			add = 30
+		}
+		if = {
+			limit = { is_diplomatic_play_committed_participant = yes }
+			add = -100
+		}
+	}
+}
+
+
 
