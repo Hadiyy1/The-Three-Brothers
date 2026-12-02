@@ -610,9 +610,22 @@ ttb_union.6 = {
 
 	duration = 3
 
+	cancellation_trigger = {
+		OR = {
+			is_subject = no
+			NOT = { overlord ?= { ttb_is_sweden_or_swedish_sca = yes } }
+		}
+	}
+
 	immediate = {
-		c:SWE ?= {
-			save_scope_as = sweden_scope
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
+			}
+			overlord = {
+				save_scope_as = sweden_scope
+			}
 		}
 	}
 
@@ -623,7 +636,7 @@ ttb_union.6 = {
 			base = 15
 			modifier = {
 				trigger = {
-					c:SWE ?= { ttb_norway_has_gp_backer = yes }
+					scope:sweden_scope ?= { ttb_norway_has_gp_backer = yes }
 				}
 				add = 45
 			}
@@ -641,7 +654,7 @@ ttb_union.6 = {
 			}
 			modifier = {
 				trigger = {
-					c:SWE ?= {
+					scope:sweden_scope ?= {
 						army_power_projection >= ttb_norway_army_200_pct
 					}
 				}
@@ -650,25 +663,26 @@ ttb_union.6 = {
 		}
 		if = {
 			limit = {
+				is_subject = yes
 				is_at_war = no
 				is_diplomatic_play_committed_participant = no
-				exists = c:SWE
-				c:SWE ?= {
+				exists = scope:sweden_scope
+				scope:sweden_scope ?= {
 					is_at_war = no
 					is_diplomatic_play_committed_participant = no
 				}
 			}
-			c:SWE = {
+			scope:sweden_scope = {
 				if = { limit = { has_variable = ttb_union_war_fought } remove_variable = ttb_union_war_fought }
 				if = { limit = { has_variable = ttb_union_wargoal_enforced } remove_variable = ttb_union_wargoal_enforced }
 			}
 			create_diplomatic_play = {
 				name = ttb_norwegian_independence_war
 				escalation = 40
-				target_country = c:SWE
+				target_country = scope:sweden_scope
 				type = dp_ttb_norwegian_independence
 				add_war_goal = {
-					holder = c:SWE
+					holder = scope:sweden_scope
 					target_country = c:NOR
 					type = humiliation
 					primary_demand = yes
@@ -681,11 +695,11 @@ ttb_union.6 = {
 					}
 				}
 				set_variable = ttb_union_war_active
-				c:SWE = {
+				scope:sweden_scope = {
 					set_variable = ttb_union_war_active
 				}
 				trigger_event = { id = norway_flavor.8 popup = yes }
-				c:SWE = {
+				scope:sweden_scope = {
 					trigger_event = { id = ttb_union.7 popup = yes }
 				}
 			}
@@ -702,7 +716,7 @@ ttb_union.6 = {
 				add_radicals = {
 					value = 0.12
 				}
-				c:SWE = {
+				scope:sweden_scope = {
 					set_variable = ttb_union_play_blocked
 					trigger_event = { id = ttb_union.7 popup = yes }
 				}
@@ -721,7 +735,7 @@ ttb_union.6 = {
 			add_radicals = {
 				value = 0.12
 			}
-			c:SWE ?= {
+			scope:sweden_scope ?= {
 				set_variable = ttb_union_play_blocked
 				trigger_event = { id = ttb_union.7 popup = yes }
 			}
@@ -734,7 +748,7 @@ ttb_union.6 = {
 			base = 25
 			modifier = {
 				trigger = {
-					c:SWE ?= {
+					scope:sweden_scope ?= {
 						army_power_projection >= ttb_norway_army_150_pct
 						ttb_norway_has_gp_backer = no
 					}
@@ -743,7 +757,7 @@ ttb_union.6 = {
 			}
 			modifier = {
 				trigger = {
-					c:SWE ?= { ttb_norway_has_gp_backer = yes }
+					scope:sweden_scope ?= { ttb_norway_has_gp_backer = yes }
 				}
 				add = -35
 			}
@@ -762,7 +776,7 @@ ttb_union.6 = {
 				value = 0.12
 			}
 		}
-		c:SWE ?= {
+		scope:sweden_scope ?= {
 			trigger_event = { id = ttb_union.8 popup = yes }
 		}
 	}
@@ -824,7 +838,6 @@ ttb_union.7 = {
 			ttb_union_change_strain = { AMOUNT = -20 }
 		}
 		else = {
-			change_infamy = 5
 			c:NOR ?= {
 				change_relations = {
 					country = root
@@ -860,7 +873,6 @@ ttb_union.8 = {
 		ttb_crown_gain_control = { AMOUNT = 50 }
 		ttb_union_change_cohesion = { AMOUNT = 20 }
 		ttb_union_change_strain = { AMOUNT = -35 }
-		change_infamy = 5
 		add_loyalists = {
 			value = 0.05
 		}

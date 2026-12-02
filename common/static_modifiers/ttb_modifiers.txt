@@ -1975,4 +1975,45 @@ ttb_matchstick_safety_code = {
 	interest_group_ig_industrialists_approval_add = -1
 }
 
+ttb_ulriksdal_swedish_volunteers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_recovery_mult = 0.10
+	building_training_rate_mult = 0.15
+	country_military_goods_cost_mult = -0.10
+}
+
+ttb_ulriksdal_expedition_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_autocratic_ordinance_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_first_chamber_forced_bill_authority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -75
+}
+
+ttb_borggard_modern_readiness = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.05
+	building_training_rate_mult = 0.15
+	country_military_tech_spread_mult = 0.10
+}
+
+ttb_tullstriden_moderate_revenue_tariff = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_minting_mult = 0.03
+	state_export_advantage_mult = 0.08
+}
+
+ttb_lantmanna_split_caucus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_pop_attraction_mult = 0.08
+	interest_group_pol_str_mult = 0.05
+	interest_group_approval_add = -2
+}
 

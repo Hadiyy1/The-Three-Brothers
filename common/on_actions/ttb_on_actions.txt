@@ -14,6 +14,25 @@ sweden_monthly_pulse = {
 	effect = {
 		ttb_ensure_bernadotte_line = yes
 		ttb_crown_strip_monarchy_modifiers = yes
+		if = {
+			limit = {
+				ttb_is_sweden_or_swedish_sca = yes
+				country_has_monarchy_law = yes
+				ttb_has_competitive_franchise = yes
+				has_gov_regency = no
+				is_at_war = no
+				ttb_has_kungsed = no
+				NOR = {
+					has_modifier = ttb_officers_coup
+					has_modifier = ttb_coup_riksdag_suspended
+					has_modifier = ttb_iron_regency
+				}
+				game_date >= 1913.1.1
+				NOT = { has_variable = ttb_borggard_crisis_fired }
+			}
+			set_variable = ttb_borggard_crisis_fired
+			trigger_event = { id = sweden_crown.32 popup = yes }
+		}
 	}
 	events = {
 		sweden_flavor.19
@@ -75,6 +94,18 @@ ttb_on_become_independent = {
 				if = {
 					limit = { has_modifier = ttb_karlstad_equal_union }
 					remove_modifier = ttb_karlstad_equal_union
+				}
+				if = {
+					limit = {
+						has_journal_entry = je_ttb_united_kingdoms
+						NOT = { has_variable = ttb_union_settled_dissolution }
+						NOT = { has_variable = ttb_union_humiliated_dissolution }
+						OR = {
+							is_at_war = yes
+							has_truce_with = c:NOR
+						}
+					}
+					set_variable = ttb_union_lost_in_war
 				}
 			}
 		}

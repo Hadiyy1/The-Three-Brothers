@@ -29,6 +29,7 @@
 		law_single_party_state = neutral
 		law_wealth_voting = neutral
 		law_landed_voting = disapprove
+		law_labour_suffrage = strongly_disapprove
 		law_technocracy = disapprove
 		law_oligarchy = neutral
 		law_autocracy = strongly_disapprove
@@ -37,6 +38,8 @@
 		law_hereditary_bureaucrats = neutral
 		law_appointed_bureaucrats = disapprove
 		law_elected_bureaucrats = neutral
+		law_communal_administration = disapprove
+		law_military_bureaucrats = disapprove
 	}
 }
 
@@ -65,11 +68,12 @@ ideology_ttb_swedish_freeholder = {
 	}
 	lawgroup_distribution_of_power = {
 		law_census_voting = approve
-		law_landed_voting = approve
+		law_landed_voting = neutral
 		law_wealth_voting = neutral
 		law_universal_suffrage = neutral
 		law_anarchy = disapprove
 		law_single_party_state = disapprove
+		law_labour_suffrage = strongly_disapprove
 		law_technocracy = disapprove
 		law_oligarchy = disapprove
 		law_autocracy = strongly_disapprove
@@ -78,6 +82,87 @@ ideology_ttb_swedish_freeholder = {
 		law_hereditary_bureaucrats = neutral
 		law_appointed_bureaucrats = disapprove
 		law_elected_bureaucrats = neutral
+		law_communal_administration = disapprove
+		law_military_bureaucrats = disapprove
+	}
+}
+
+ideology_ttb_swedish_trade_pragmatism = {
+	icon = "gfx/interface/icons/ideology_icons/isolationist.dds"
+
+	lawgroup_citizenship = {
+		law_ethnostate = disapprove
+		law_national_supremacy = neutral
+		law_subjecthood = approve
+		law_racial_segregation = approve
+		law_cultural_exclusion = neutral
+		law_multicultural = strongly_disapprove
+	}
+
+	lawgroup_navy_model = {
+		law_merchant_navy = approve
+		law_jeune_ecole = neutral
+		law_professional_navy = disapprove
+		law_diplomatic_navy = neutral
+	}
+
+	lawgroup_trade_policy = {
+		law_isolationism = disapprove
+		law_protectionism = neutral
+		law_mercantilism = neutral
+		law_free_trade = neutral
+	}
+
+	lawgroup_colonization = {
+		law_frontier_colonization = strongly_approve
+		law_internal_colonization = approve
+		law_no_colonial_affairs = neutral
+		law_colonial_resettlement = disapprove
+		law_colonial_exploitation = disapprove
+	}
+
+	lawgroup_migration = {
+		law_closed_borders = strongly_approve
+		law_migration_controls = approve
+		law_no_migration_controls = disapprove
+	}
+}
+
+ideology_ttb_swedish_agrarian = {
+	icon = "gfx/interface/icons/ideology_icons/agrarian.dds"
+
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_disapprove
+		law_hindu_caste_codified = disapprove
+		law_hindu_caste_not_enforced = neutral
+		law_affirmative_action = neutral
+	}
+
+	lawgroup_economic_system = {
+		law_agrarianism = approve
+		law_industry_banned = neutral
+		law_traditionalism = neutral
+		law_interventionism = neutral
+		law_cooperative_ownership = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_command_economy = strongly_disapprove
+		law_extraction_economy = neutral
+	}
+
+	lawgroup_taxation = {
+		law_proportional_taxation = approve
+		law_consumption_based_taxation = neutral
+		law_graduated_taxation = neutral
+		law_per_capita_based_taxation = disapprove
+		law_land_based_taxation = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_serfdom = strongly_disapprove
+		law_tenant_farmers = disapprove
+		law_commercialized_agriculture = neutral
+		law_peasant_proprietorship = strongly_approve
+		law_collectivized_agriculture = neutral
 	}
 }
 

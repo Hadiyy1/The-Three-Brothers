@@ -61,6 +61,10 @@
  ttb_union_dissolution_effect_header: "On Peaceful Dissolution"
  ttb_union_dissolution_conclusion: "Rather than spill fraternal blood along the border, Sweden and Norway dissolved the 1814 Union in peace and mutual respect."
 
+ ttb_union_humiliated_header: "Retreat from the Frontier"
+ ttb_union_humiliated_effect_header: "On Humiliated Dissolution"
+ ttb_union_humiliated_conclusion: "After walking out of Karlstad and mobilizing brigades along the border, Stockholm blinked first—leaving Norway sovereign in defiance while the Bernadotte Crown suffered a bitter humiliation."
+
  ttb_union_scandinavia_header: "Subsumed into Scandinavia"
  ttb_union_scandinavia_effect_header: "On Nordic Unification"
  ttb_union_scandinavia_conclusion: "The old dualism of 1814 vanished naturally into the broader union of all Scandinavia."

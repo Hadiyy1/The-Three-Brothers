@@ -170,8 +170,28 @@ ttb_sca_convert_union_legacy = {
 
 ttb_sca_post_formation_effect = {
 	set_global_variable = has_formed_sca
-	ttb_union_cleanup = yes
-	ttb_sca_convert_union_legacy = yes
+	if = {
+		limit = {
+			exists = c:NOR
+			c:NOR ?= {
+				is_subject_of = root
+				is_ai = yes
+				liberty_desire < 50
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+		annex_with_incorporation = c:NOR
+	}
+	if = {
+		limit = {
+			NOT = {
+				c:NOR ?= { is_subject_of = root }
+			}
+		}
+		ttb_union_cleanup = yes
+		ttb_sca_convert_union_legacy = yes
+	}
 	if = {
 		limit = { has_modifier = military_scandinavism }
 		remove_modifier = military_scandinavism
@@ -274,5 +294,18 @@ ttb_transfer_partner_subjects_to_root = {
 			}
 		}
 	}
+}
+
+ttb_pan_scand_cleanup = {
+	if = { limit = { has_variable = scandinavia_flavor_6_var } remove_variable = scandinavia_flavor_6_var }
+	if = { limit = { has_variable = scandinavia_flavor_7_var } remove_variable = scandinavia_flavor_7_var }
+	if = { limit = { has_variable = scandinavia_flavor_8_var } remove_variable = scandinavia_flavor_8_var }
+	if = { limit = { has_variable = scandinavia_flavor_9_var } remove_variable = scandinavia_flavor_9_var }
+}
+
+ttb_kalmar_constitution_cleanup = {
+	if = { limit = { has_variable = ttb_kalmar_capital_fired } remove_variable = ttb_kalmar_capital_fired }
+	if = { limit = { has_variable = scandinavia_flavor_10_var } remove_variable = scandinavia_flavor_10_var }
+	if = { limit = { has_variable = ttb_kalmar_orthography_fired } remove_variable = ttb_kalmar_orthography_fired }
 }
 

@@ -46,7 +46,7 @@ nor_the_great_transformation = {
 			#}
 		}
 		effect = {
-			trigger_event = { id = norway_flavor.2 }
+			trigger_event = { id = norway_flavor.2 popup = yes }
 		}
 	}
 	
@@ -82,7 +82,7 @@ nor_the_merchant_navy = {
 			}
 		}
 		effect = {
-			trigger_event = { id = norway_flavor.3 }
+			trigger_event = { id = norway_flavor.3 popup = yes }
 			show_as_tooltip = {
 				add_modifier = {
 					name = norway_the_great_merchant_navy
@@ -102,6 +102,11 @@ nor_union = {
 
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_at_start_norway }
+
+	highlight = yes
+	is_shown_in_lobby = {
+		c:NOR ?= this
+	}
 
 	scripted_button = ttb_nor_union_consular_button
 	scripted_button = ttb_nor_union_flag_button
@@ -147,9 +152,8 @@ nor_union = {
 				c:SCA ?= this
 				AND = {
 					is_subject = yes
-					OR = {
-						NOT = { exists = c:SWE }
-						NOT = { is_subject_of = c:SWE }
+					NOT = {
+						overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
 					}
 				}
 			}

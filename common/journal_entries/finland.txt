@@ -3,6 +3,10 @@ finland_fennoman_movement = {
 	icon = "gfx/interface/icons/invention_icons/bureaucracy.dds"
 	group = je_group_historical_content
 	activation_description = { custom_tooltip = ttb_je_activation_finland_fennoman_movement }
+	highlight = yes
+	is_shown_in_lobby = {
+		c:FIN ?= this
+	}
 	scripted_button = ttb_fin_petition_language_rescript_button
 	scripted_button = ttb_fin_enforce_language_rescript_button
 	is_shown_when_inactive = {
@@ -20,6 +24,7 @@ finland_fennoman_movement = {
 	immediate = {
 		trigger_event = {
 			id = finland_flavor.100
+			popup = yes
 		}
 		if = {
 			limit = { NOT = { has_variable = finland_language_debate_var } }
@@ -59,6 +64,7 @@ finland_fennoman_movement = {
 		effect = {
 			trigger_event = {
 				id = finland_flavor.1
+				popup = yes
 			}
 			show_as_tooltip = {
 				add_modifier = {
@@ -72,6 +78,14 @@ finland_fennoman_movement = {
 				}
 			}
 			hidden_effect = {
+				if = {
+					limit = { has_variable = finland_language_debate_var }
+					remove_variable = finland_language_debate_var
+				}
+				if = {
+					limit = { has_variable = finland_language_debate_loss_var }
+					remove_variable = finland_language_debate_loss_var
+				}
 				if = {
 					limit = { has_variable = ttb_fin_language_petition_refused }
 					remove_variable = ttb_fin_language_petition_refused
@@ -102,6 +116,7 @@ finland_fennoman_movement = {
 		effect = {
 			trigger_event = {
 				id = finland_flavor.2
+				popup = yes
 			}
 			show_as_tooltip = {
 				add_modifier = {
@@ -121,6 +136,14 @@ finland_fennoman_movement = {
 			hidden_effect = {
 				set_variable = ttb_fennoman_je_failed
 				if = {
+					limit = { has_variable = finland_language_debate_var }
+					remove_variable = finland_language_debate_var
+				}
+				if = {
+					limit = { has_variable = finland_language_debate_loss_var }
+					remove_variable = finland_language_debate_loss_var
+				}
+				if = {
 					limit = { has_variable = ttb_fin_language_petition_refused }
 					remove_variable = ttb_fin_language_petition_refused
 				}
@@ -133,6 +156,26 @@ finland_fennoman_movement = {
 					remove_variable = ttb_fin_language_petition_pending
 				}
 			}
+		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				NOT = { c:FIN ?= this }
+				AND = {
+					NOT = { has_modifier = finland_our_language_outside_courts }
+					scope:journal_entry = { is_goal_complete = no }
+				}
+			}
+		}
+		effect = {
+			if = { limit = { has_variable = finland_language_debate_var } remove_variable = finland_language_debate_var }
+			if = { limit = { has_variable = finland_language_debate_loss_var } remove_variable = finland_language_debate_loss_var }
+			if = { limit = { has_variable = ttb_fin_language_petition_refused } remove_variable = ttb_fin_language_petition_refused }
+			if = { limit = { has_variable = ttb_fin_language_petition_cooldown } remove_variable = ttb_fin_language_petition_cooldown }
+			if = { limit = { has_variable = ttb_fin_language_petition_pending } remove_variable = ttb_fin_language_petition_pending }
 		}
 	}
 	on_monthly_pulse = {
@@ -173,10 +216,7 @@ finland_aland_question = {
 	possible = {
 		is_subject = no
 		owns_entire_state_region = STATE_ALAND
-		OR = {
-			exists = c:SWE
-			exists = c:SCA
-		}
+		ttb_aland_has_valid_nordic_crown = yes
 	}
 	on_monthly_pulse = {
 		random_events = {
@@ -194,6 +234,7 @@ finland_aland_question = {
 				}
 				trigger_event = {
 					id = aland_question.8
+					popup = yes
 				}
 			}
 			if = {
@@ -204,6 +245,7 @@ finland_aland_question = {
 				}
 				trigger_event = {
 					id = aland_question.4
+					popup = yes
 				}
 			}
 		}
@@ -238,10 +280,7 @@ finland_aland_question = {
 			OR = {
 				NOT = { owns_entire_state_region = STATE_ALAND }
 				is_subject = yes
-				NOR = {
-					exists = c:SWE
-					exists = c:SCA
-				}
+				ttb_aland_has_valid_nordic_crown = no
 			}
 		}
 		effect = {
@@ -249,6 +288,12 @@ finland_aland_question = {
 			if = { limit = { has_variable = ttb_aland_sweden_conciliatory } remove_variable = ttb_aland_sweden_conciliatory }
 			if = { limit = { has_variable = ttb_aland_swedish_purged } remove_variable = ttb_aland_swedish_purged }
 			if = { limit = { has_variable = ttb_aland_final_antagonism } remove_variable = ttb_aland_final_antagonism }
+			if = { limit = { has_variable = aland_voices_rise } remove_variable = aland_voices_rise }
+			if = { limit = { has_variable = provocation_at_the_diet_steps } remove_variable = provocation_at_the_diet_steps }
+			if = { limit = { has_variable = rising_tensions_in_aland } remove_variable = rising_tensions_in_aland }
+			if = { limit = { has_variable = incendiary_seminar_at_helsinki } remove_variable = incendiary_seminar_at_helsinki }
+			if = { limit = { has_variable = impasse_in_aland_negotiations } remove_variable = impasse_in_aland_negotiations }
+			if = { limit = { has_variable = the_final_straw } remove_variable = the_final_straw }
 		}
 	}
 	weight = 100

@@ -270,7 +270,9 @@ ttb_riksdag_first_chamber_bill_button = {
 
 	possible = {
 		NOT = { has_variable = ttb_defense_bill_forced }
+		has_technology_researched = central_archives
 		has_technology_researched = general_staff
+		authority >= 100
 		NOT = { has_law = law_type:law_peasant_levies }
 		NOT = { has_law = law_type:law_autocracy }
 		custom_tooltip = {
@@ -300,6 +302,15 @@ ttb_riksdag_first_chamber_bill_button = {
 			text = ttb_defense_bill_forced_tt
 			set_variable = ttb_defense_bill_forced
 		}
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_modifier = {
+			name = ttb_first_chamber_forced_bill_authority
+			years = 3
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.05
+		}
 		if = {
 			limit = { has_variable = ttb_defense_compromise_prepared }
 			remove_variable = ttb_defense_compromise_prepared
@@ -311,6 +322,65 @@ ttb_riksdag_first_chamber_bill_button = {
 		if = {
 			limit = { has_modifier = ttb_kompromissen_preparatory_expenses }
 			remove_modifier = ttb_kompromissen_preparatory_expenses
+		}
+	}
+}
+
+ttb_autocratic_army_ordinance_button = {
+	name = "ttb_autocratic_army_ordinance_button"
+	desc = "ttb_autocratic_army_ordinance_button_desc"
+
+	visible = {
+		has_law = law_type:law_autocracy
+	}
+
+	possible = {
+		NOT = { has_variable = ttb_defense_bill_forced }
+		has_technology_researched = central_archives
+		has_technology_researched = general_staff
+		NOT = { has_law = law_type:law_peasant_levies }
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ttb_autocratic_army_ordinance_tt
+			set_variable = ttb_defense_bill_forced
+		}
+		if = {
+			limit = { has_variable = ttb_defense_compromise_prepared }
+			remove_variable = ttb_defense_compromise_prepared
+		}
+		if = {
+			limit = { has_modifier = ttb_partial_grundskatter_relief }
+			remove_modifier = ttb_partial_grundskatter_relief
+		}
+		if = {
+			limit = { has_modifier = ttb_kompromissen_preparatory_expenses }
+			remove_modifier = ttb_kompromissen_preparatory_expenses
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 15 }
+		add_modifier = {
+			name = ttb_autocratic_ordinance_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 100
+				max = 1500
+			}
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.08
+		}
+		add_radicals = {
+			pop_type = peasants
+			value = 0.06
 		}
 	}
 }
@@ -447,17 +517,17 @@ ttb_nor_union_consular_button = {
 	}
 
 	possible = {
-		exists = c:SWE
-		is_subject_of = c:SWE
+		is_subject = yes
+		overlord ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			NOT = { has_variable = ttb_union_consular_crisis_fired }
+		}
 		custom_tooltip = {
 			text = ttb_has_completed_nor_the_merchant_navy
 			has_variable = ttb_nor_the_merchant_navy
 			NOT = { has_variable = ttb_nor_union_consular_button_var }
 		}
 		NOT = { has_variable = ttb_union_consular_crisis_fired }
-		c:SWE ?= {
-			NOT = { has_variable = ttb_union_consular_crisis_fired }
-		}
 		NOT = {
 			has_modifier = norway_union_incident
 		}
@@ -466,7 +536,7 @@ ttb_nor_union_consular_button = {
 	effect = {
 		set_variable = ttb_nor_union_consular_button_var
 		set_variable = ttb_union_consular_crisis_fired
-		c:SWE ?= {
+		overlord ?= {
 			set_variable = ttb_union_consular_crisis_fired
 			trigger_event = { id = sweden_crown.11 popup = yes }
 		}
@@ -488,17 +558,17 @@ ttb_nor_union_flag_button = {
 	}
 
 	possible = {
-		exists = c:SWE
-		is_subject_of = c:SWE
+		is_subject = yes
+		overlord ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			NOT = { has_variable = ttb_union_flag_crisis_fired }
+		}
 		custom_tooltip = {
 			text = ttb_has_completed_nor_the_merchant_navy
 			has_variable = ttb_nor_the_merchant_navy
 			NOT = { has_variable = ttb_nor_union_flag_button_var }
 		}
 		NOT = { has_variable = ttb_union_flag_crisis_fired }
-		c:SWE ?= {
-			NOT = { has_variable = ttb_union_flag_crisis_fired }
-		}
 		NOT = {
 			has_modifier = norway_union_incident
 		}
@@ -507,7 +577,7 @@ ttb_nor_union_flag_button = {
 	effect = {
 		set_variable = ttb_nor_union_flag_button_var
 		set_variable = ttb_union_flag_crisis_fired
-		c:SWE ?= {
+		overlord ?= {
 			set_variable = ttb_union_flag_crisis_fired
 		}
 		trigger_event = { id = norway_flavor.6 popup = yes }
@@ -523,17 +593,19 @@ ttb_nor_union_storting_call_button = {
 	desc = "ttb_nor_union_storting_call_button_desc"
 
 	visible = { always = yes }
+
+	cooldown = { years = 2 }
 	
 	ai_chance = {
 		value = 5
 	}
 
 	possible = {
-		exists = c:SWE
-		is_subject_of = c:SWE
+		is_subject = yes
 		is_at_war = no
 		is_diplomatic_play_committed_participant = no
-		c:SWE ?= {
+		overlord ?= {
+			ttb_is_sweden_or_swedish_sca = yes
 			is_at_war = no
 			is_diplomatic_play_committed_participant = no
 			NOT = { has_variable = ttb_union_showdown_cooldown }
@@ -554,6 +626,10 @@ ttb_nor_union_storting_call_button = {
 	}
 
 	effect = {
+		add_modifier = {
+			name = norway_union_incident
+			years = 2
+		}
 		trigger_event = { id = norway_flavor.7 popup = yes }
 	}
 }

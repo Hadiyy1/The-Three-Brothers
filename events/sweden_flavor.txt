@@ -302,7 +302,7 @@ sweden_flavor.2 = {
 		}
 		ig:ig_rural_folk ?= {
 			add_modifier = {
-				name = sweden_lantmannapartiet
+				name = ttb_lantmanna_split_caucus
 				months = -1
 			}
 			add_modifier = {
@@ -434,7 +434,17 @@ sweden_flavor.4 = {
 	
 	title = sweden_flavor.4.t
 	desc = sweden_flavor.4.d
-	flavor = sweden_flavor.4.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_flavor.4.f
+				trigger = {
+					has_technology_researched = socialism
+				}
+			}
+			desc = sweden_flavor.4.f_early
+		}
+	}
 
 	event_image = {
 		video = "gfx/event_pictures/europenorthamerica_capitalists_meeting.bk2"
@@ -454,6 +464,14 @@ sweden_flavor.4 = {
 		default_option = yes
 		ai_chance = {
 			base = 60
+		}
+		if = {
+			limit = { has_modifier = ttb_union_mellanrikslagen_renewed }
+			remove_modifier = ttb_union_mellanrikslagen_renewed
+		}
+		if = {
+			limit = { has_modifier = ttb_union_customs_rebate_expenses }
+			remove_modifier = ttb_union_customs_rebate_expenses
 		}
 		add_modifier = {
 			name = sweden_spirit_of_protectionism
@@ -504,6 +522,11 @@ sweden_flavor.4 = {
 		}
 		ai_chance = {
 			base = 40
+		}
+		set_variable = ttb_union_mellanrikslagen_fired
+		if = {
+			limit = { has_modifier = ttb_union_tariff_wall }
+			remove_modifier = ttb_union_tariff_wall
 		}
 		add_modifier = {
 			name = sweden_spirit_of_protectionism
@@ -3523,7 +3546,7 @@ sweden_flavor.43 = {
 		je:swedish_the_trade_problems ?= {
 			add_progress = {
 				name = ttb_tullstriden_progress_bar
-				value = 25
+				value = 15
 			}
 		}
 		ttb_crown_gain_control = { AMOUNT = 25 }
@@ -3555,7 +3578,7 @@ sweden_flavor.43 = {
 		je:swedish_the_trade_problems ?= {
 			add_progress = {
 				name = ttb_tullstriden_progress_bar
-				value = -25
+				value = -15
 			}
 		}
 		ttb_crown_lose_control = { AMOUNT = 25 }
@@ -3675,7 +3698,17 @@ sweden_flavor.45 = {
 	is_popup = yes
 
 	title = sweden_flavor.45.t
-	desc = sweden_flavor.45.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_flavor.45.d
+				trigger = {
+					has_technology_researched = socialism
+				}
+			}
+			desc = sweden_flavor.45.d_early
+		}
+	}
 	flavor = sweden_flavor.45.f
 
 	event_image = {

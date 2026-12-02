@@ -5,6 +5,11 @@ denmark_return_of_danish_dominance = {
 	group = je_group_historical_content
 	activation_description = { custom_tooltip = ttb_je_at_start_denmark }
 
+	highlight = yes
+	is_shown_in_lobby = {
+		c:DEN ?= this
+	}
+
 	immediate = {
 		root = { save_scope_as = den_scope }
 		c:HOL ?= { save_scope_as = hol_scope }
@@ -88,18 +93,8 @@ denmark_return_of_danish_dominance = {
 				text = has_no_control_over_holstein_or_scania
 				ttb_uprising_over = yes
 				NOT = { c:HOL ?= { is_subject_of = root } }
-				NOR = {
+				NOT = {
 					s:STATE_SCHLESWIG_HOLSTEIN = {
-						any_scope_state = {
-							owner = {
-								OR = {
-									this = root
-									is_subject_of = root
-								}
-							}
-						}
-					}
-					s:STATE_SCANIA = {
 						any_scope_state = {
 							owner = {
 								OR = {
@@ -272,7 +267,7 @@ je_springtime_of_the_peoples_den = {
 			value >= 0.05
 		}
 		any_interest_group = {
-			leader = { has_ideology = ideology:ideology_radical }
+			leader ?= { has_ideology = ideology:ideology_radical }
 		}
 	}
 
@@ -296,7 +291,7 @@ je_springtime_of_the_peoples_den = {
 	        AND = {
 				any_interest_group = {
 					is_in_government = yes
-					leader = { has_ideology = ideology:ideology_radical }
+					leader ?= { has_ideology = ideology:ideology_radical }
 				}
 				NOT = { has_law = law_type:law_monarchy }
 				OR = {
@@ -306,6 +301,7 @@ je_springtime_of_the_peoples_den = {
 			}
 		}
 		effect = {
+			if = { limit = { has_variable = springtime_timer_var } remove_variable = springtime_timer_var }
 			ttb_den_springtime_victory = yes
 		}
 	}
@@ -341,6 +337,7 @@ je_springtime_of_the_peoples_den = {
 			}
 		}
 		effect = {
+			if = { limit = { has_variable = springtime_timer_var } remove_variable = springtime_timer_var }
 			ttb_den_springtime_defeat = yes
 		}
 	}
@@ -352,7 +349,19 @@ je_springtime_of_the_peoples_den = {
 		conclusion_desc = ttb_port_je_timeout_conclusion
 		flags = { timeout }
 		effect = {
+			if = { limit = { has_variable = springtime_timer_var } remove_variable = springtime_timer_var }
 			ttb_den_springtime_defeat = yes
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			c:SCA ?= this
+		}
+		effect = {
+			if = { limit = { has_variable = springtime_timer_var } remove_variable = springtime_timer_var }
 		}
 	}
 
@@ -367,7 +376,7 @@ je_springtime_of_the_peoples_den = {
 						}
 						NOT = {
 							any_interest_group = {
-								leader = { has_ideology = ideology:ideology_radical }
+								leader ?= { has_ideology = ideology:ideology_radical }
 								is_marginal = no
 							}
 							any_scope_character = {

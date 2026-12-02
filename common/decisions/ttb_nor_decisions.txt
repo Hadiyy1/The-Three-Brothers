@@ -1,13 +1,13 @@
 ﻿the_norway_formannskapsdistrikt = {
 	is_shown = {
 		exists = c:NOR
-		c:NOR = THIS
+		c:NOR ?= this
 		NOT = { has_variable = norway_formannskapsdistrikt }
 	}
 	
 	possible = {	# Add more later
 		bureaucracy >= 25
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			OR = {
 				is_powerful = yes
 				is_in_government = yes
@@ -22,7 +22,7 @@
 			months = short_modifier_time
 		}
 		activate_law = law_type:law_formmanskapsdistrikt
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			add_modifier = {
 				name = norway_formmanskapsdistrikt
 				months = long_modifier_time
@@ -45,12 +45,12 @@
 nor_restablishment_of_new_aristocracy = {
 	is_shown = {
 		exists = c:NOR
-		c:NOR = THIS
+		c:NOR ?= this
 		has_modifier = norway_abolishment_of_new_aristocrats
 	}
 	
 	possible = {	# Add more later
-		ig:ig_landowners = {
+		ig:ig_landowners ?= {
 			ig_clout > 0.3
 			is_in_government = yes
 		}
@@ -83,7 +83,7 @@ nor_restablishment_of_new_aristocracy = {
 				value = 0.05
 			}
 			remove_modifier = norway_abolishment_of_new_aristocrats
-			ig:ig_rural_folk = {
+			ig:ig_rural_folk ?= {
 				add_modifier = {
 					name = anti_feudal_opposition
 					months = long_modifier_time

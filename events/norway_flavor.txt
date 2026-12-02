@@ -207,6 +207,13 @@ norway_flavor.5 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	cancellation_trigger = {
+		OR = {
+			is_subject = no
+			NOT = { overlord ?= { ttb_is_sweden_or_swedish_sca = yes } }
+		}
+	}
+
 	immediate = {
 		set_variable = ttb_norway_consular_demands_rejected
 	}
@@ -221,10 +228,16 @@ norway_flavor.5 = {
 		add_loyalists = {
 			value = 0.05
 		}
-		c:SWE ?= {
-			change_relations = {
-				country = root
-				value = -30
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
+			}
+			overlord = {
+				change_relations = {
+					country = root
+					value = -30
+				}
 			}
 		}
 	}
@@ -234,10 +247,16 @@ norway_flavor.5 = {
 		add_radicals = {
 			value = 0.1
 		}
-		c:SWE ?= {
-			change_relations = {
-				country = root
-				value = -10
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
+			}
+			overlord = {
+				change_relations = {
+					country = root
+					value = -10
+				}
 			}
 		}
 	}
@@ -255,11 +274,24 @@ norway_flavor.6 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	cancellation_trigger = {
+		OR = {
+			is_subject = no
+			NOT = { overlord ?= { ttb_is_sweden_or_swedish_sca = yes } }
+		}
+	}
+
 	immediate = {
 		set_variable = ttb_norway_the_flag_controversy
 		set_variable = ttb_union_flag_crisis_fired
-		c:SWE ?= {
-			set_variable = ttb_union_flag_crisis_fired
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
+			}
+			overlord = {
+				set_variable = ttb_union_flag_crisis_fired
+			}
 		}
 	}
 
@@ -269,12 +301,18 @@ norway_flavor.6 = {
 	
 	option = {
 		name = norway_flavor.6.a
-		c:SWE ?= {
-			change_relations = {
-				country = root
-				value = -20
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
 			}
-			trigger_event = { id = sweden_crown.12 popup = yes }
+			overlord = {
+				change_relations = {
+					country = root
+					value = -20
+				}
+				trigger_event = { id = sweden_crown.12 popup = yes }
+			}
 		}
 	}
 	option = {
@@ -283,12 +321,18 @@ norway_flavor.6 = {
 		add_loyalists = {
 			value = 0.1
 		}
-		c:SWE ?= {
-			change_relations = {
-				country = root
-				value = -30
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
 			}
-			trigger_event = { id = sweden_crown.12 popup = yes }
+			overlord = {
+				change_relations = {
+					country = root
+					value = -30
+				}
+				trigger_event = { id = sweden_crown.12 popup = yes }
+			}
 		}
 	}
 }
@@ -305,6 +349,13 @@ norway_flavor.7 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	cancellation_trigger = {
+		OR = {
+			is_subject = no
+			NOT = { overlord ?= { ttb_is_sweden_or_swedish_sca = yes } }
+		}
+	}
+
 
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	
@@ -313,22 +364,50 @@ norway_flavor.7 = {
 	option = {
 		name = norway_flavor.7.a
 		default_option = yes
-		c:SWE ?= {
-			if = {
-				limit = {
-					is_at_war = no
-					is_diplomatic_play_committed_participant = no
-					NOT = { has_variable = ttb_union_war_active }
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { liberty_desire >= 75 }
+				add = 20
+			}
+		}
+		if = {
+			limit = { is_subject = yes }
+			overlord = {
+				if = {
+					limit = {
+						ttb_is_sweden_or_swedish_sca = yes
+						is_at_war = no
+						is_diplomatic_play_committed_participant = no
+						NOT = { has_variable = ttb_union_war_active }
+					}
+					root = {
+						set_variable = ttb_norway_push_for_independence
+					}
+					trigger_event = { id = sweden_crown.13 popup = yes }
 				}
-				root = {
-					set_variable = ttb_norway_push_for_independence
-				}
-				trigger_event = { id = sweden_crown.13 popup = yes }
 			}
 		}
 	}
 	option = {
 		name = norway_flavor.7.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					is_subject = yes
+					overlord ?= { army_power_projection >= ttb_norway_army_200_pct }
+				}
+				add = 30
+			}
+		}
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = -10
+		}
+		add_radicals = {
+			value = 0.08
+		}
 	}
 }
 
@@ -398,6 +477,13 @@ norway_flavor.10 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	cancellation_trigger = {
+		OR = {
+			is_subject = no
+			NOT = { overlord ?= { ttb_is_sweden_or_swedish_sca = yes } }
+		}
+	}
+
 
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	
@@ -405,8 +491,14 @@ norway_flavor.10 = {
 	
 	option = {
 		name = norway_flavor.10.a
-		c:SWE ?= {
-			trigger_event = { id = sweden_crown.15 popup = yes }
+		if = {
+			limit = {
+				is_subject = yes
+				overlord ?= { ttb_is_sweden_or_swedish_sca = yes }
+			}
+			overlord = {
+				trigger_event = { id = sweden_crown.15 popup = yes }
+			}
 		}
 	}
 }
@@ -416,7 +508,17 @@ norway_flavor.11 = {
 	type = country_event
 	
 	title = norway_flavor.11.t
-	desc = norway_flavor.11.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = norway_flavor.11.d_humiliated
+				trigger = {
+					has_variable = ttb_norway_karlstad_standoff_won
+				}
+			}
+			desc = norway_flavor.11.d
+		}
+	}
 	flavor = norway_flavor.11.f
 
 	event_image = {
@@ -432,6 +534,13 @@ norway_flavor.11 = {
 		name = norway_flavor.11.a
 		add_loyalists = {
 			value = 0.15
+		}
+	}
+
+	after = {
+		if = {
+			limit = { has_variable = ttb_norway_karlstad_standoff_won }
+			remove_variable = ttb_norway_karlstad_standoff_won
 		}
 	}
 }

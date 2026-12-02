@@ -8,11 +8,21 @@
 	p:xBFCC21 = { owner = root } 
 }
 
-ttb_can_cede_aland_to_sweden = {
+ttb_aland_has_valid_nordic_crown = {
 	OR = {
-		exists = c:SWE
-		exists = c:SCA
+		c:SWE ?= {
+			is_subject = no
+			NOT = { has_war_with = root }
+		}
+		c:SCA ?= {
+			is_subject = no
+			NOT = { has_war_with = root }
+		}
 	}
+}
+
+ttb_can_cede_aland_to_sweden = {
+	ttb_aland_has_valid_nordic_crown = yes
 	exists = scope:aland_scope
 	scope:aland_scope ?= { owner = root }
 }

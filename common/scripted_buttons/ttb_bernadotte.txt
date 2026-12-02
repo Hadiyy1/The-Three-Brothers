@@ -179,17 +179,6 @@ ttb_bernadotte_constitutional_settlement_button = {
 			}
 			add = 100
 		}
-		if = {
-			limit = {
-				NOT = { has_variable = ttb_borggard_crisis_fired }
-				game_date < 1915.1.1
-				OR = {
-					ttb_crown_can_settle_sovereign = yes
-					ttb_crown_can_settle_parliament = yes
-				}
-			}
-			add = 25
-		}
 	}
 
 	effect = {

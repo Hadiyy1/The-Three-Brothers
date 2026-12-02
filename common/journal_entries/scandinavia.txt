@@ -3,6 +3,15 @@ scandinavian_pan_nationalism = {
 	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
 	group = je_group_historical_content
 	activation_description = { custom_tooltip = ttb_je_activation_scandinavian_pan_nationalism }
+
+	highlight = yes
+	is_shown_in_lobby = {
+		OR = {
+			c:SWE ?= this
+			c:DEN ?= this
+			c:NOR ?= this
+		}
+	}
 	
 	scripted_button = scandinavian_pan_nationalism_embrace_button
 	scripted_button = scandinavian_pan_nationalism_supress_button
@@ -111,6 +120,7 @@ scandinavian_pan_nationalism = {
 		}
 		effect = {
 			set_variable = { name = sca_progress_var value = 350 days = 120 }
+			ttb_pan_scand_cleanup = yes
 			custom_tooltip = ttb_sca_effects_full
 			trigger_event = { id = scandinavia_flavor.2 popup = yes }
 		}
@@ -126,6 +136,7 @@ scandinavian_pan_nationalism = {
 		effect = {
 			set_variable = { name = sca_progress_var value = "scope:journal_entry.scripted_bar_progress(scandinavism_progress_bar)" days = 120 }
 			set_variable = { name = ttb_pan_scand_timed_out days = 120 }
+			ttb_pan_scand_cleanup = yes
 
 			if = {
 				limit = {
@@ -174,6 +185,7 @@ scandinavian_pan_nationalism = {
 			exists = c:SCA
 		}
 		effect = {
+			ttb_pan_scand_cleanup = yes
 			if = {
 				limit = { has_modifier = military_scandinavism }
 				remove_modifier = military_scandinavism
@@ -234,6 +246,7 @@ je_form_scandinavia = {
 			NOT = { c:SCA ?= this }
 		}
 		effect = {
+			ttb_pan_scand_cleanup = yes
 			if = {
 				limit = { has_modifier = military_scandinavism }
 				remove_modifier = military_scandinavism
@@ -400,8 +413,11 @@ scandinavia_kalmar_constitution = {
 	}
 
 	immediate = {
-		ttb_union_cleanup = yes
-		ttb_sca_convert_union_legacy = yes
+		if = {
+			limit = { NOT = { has_journal_entry = je_ttb_united_kingdoms } }
+			ttb_union_cleanup = yes
+			ttb_sca_convert_union_legacy = yes
+		}
 	}
 
 	on_monthly_pulse = {
@@ -453,6 +469,7 @@ scandinavia_kalmar_constitution = {
 			}
 		}
 		effect = {
+			ttb_kalmar_constitution_cleanup = yes
 			trigger_event = { id = scandinavia_flavor.11 popup = yes }
 		}
 	}
@@ -464,6 +481,7 @@ scandinavia_kalmar_constitution = {
 			NOT = { c:SCA ?= this }
 		}
 		effect = {
+			ttb_kalmar_constitution_cleanup = yes
 			if = {
 				limit = { has_modifier = scandinavia_low_local_autonomy }
 				remove_modifier = scandinavia_low_local_autonomy

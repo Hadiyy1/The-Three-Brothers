@@ -73,7 +73,11 @@ aland_question.2 = {
 	duration = 3
 
 	trigger = {
-		
+		is_subject = no
+		c:FIN ?= {
+			has_journal_entry = finland_aland_question
+			NOT = { has_war_with = root }
+		}
 	}
 
 	immediate = {
@@ -188,7 +192,14 @@ aland_question.3 = {
 
 	immediate = {
 		set_variable = provocation_at_the_diet_steps
-
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
@@ -244,6 +255,14 @@ aland_question.4 = {
 
 	immediate = {
 		set_variable = rising_tensions_in_aland
+		if = {
+			limit = { exists = c:SWE }
+			c:SWE = { save_scope_as = ttb_aland_nordic_crown }
+		}
+		else_if = {
+			limit = { exists = c:SCA }
+			c:SCA = { save_scope_as = ttb_aland_nordic_crown }
+		}
 	}
 
 	option = {
@@ -543,6 +562,12 @@ aland_question.7 = {
 			if = { limit = { has_variable = ttb_aland_sweden_conciliatory } remove_variable = ttb_aland_sweden_conciliatory }
 			if = { limit = { has_variable = ttb_aland_swedish_purged } remove_variable = ttb_aland_swedish_purged }
 			if = { limit = { has_variable = ttb_aland_final_antagonism } remove_variable = ttb_aland_final_antagonism }
+			if = { limit = { has_variable = aland_voices_rise } remove_variable = aland_voices_rise }
+			if = { limit = { has_variable = provocation_at_the_diet_steps } remove_variable = provocation_at_the_diet_steps }
+			if = { limit = { has_variable = rising_tensions_in_aland } remove_variable = rising_tensions_in_aland }
+			if = { limit = { has_variable = incendiary_seminar_at_helsinki } remove_variable = incendiary_seminar_at_helsinki }
+			if = { limit = { has_variable = impasse_in_aland_negotiations } remove_variable = impasse_in_aland_negotiations }
+			if = { limit = { has_variable = the_final_straw } remove_variable = the_final_straw }
 		}
 	}
 }
@@ -681,12 +706,6 @@ aland_question.9 = {
 			limit = { NOT = { has_claim = s:STATE_ALAND } }
 			s:STATE_ALAND = { add_claim = root }
 		}
-		c:FIN ?= {
-			change_relations = {
-				country = root
-				value = -15
-			}
-		}
 		add_modifier = {
 			name = ttb_aland_diplomatic_rebuff
 			years = 5
@@ -790,13 +809,6 @@ aland_question.11 = {
 		add_loyalists = {
 			value = 0.05
 		}
-		c:FIN ?= {
-			change_relations = {
-				country = root
-				value = 15
-			}
-		}
 	}
-
-
+	
 }

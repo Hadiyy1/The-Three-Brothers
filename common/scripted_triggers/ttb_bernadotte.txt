@@ -30,13 +30,18 @@ ttb_crown_can_settle_sovereign = {
 	}
 }
 
+ttb_has_competitive_franchise = {
+	country_has_voting_franchise = yes
+	NOT = { has_law_or_variant = law_type:law_single_party_state }
+}
+
 ttb_crown_can_settle_peoples_king = {
 	je:swedish_nordic_monarchy ?= {
 		"scripted_bar_progress(crowns_control_progress_bar)" > 250
 		"scripted_bar_progress(crowns_control_progress_bar)" < 750
 		"scripted_bar_progress(ttb_constitutional_tension_bar)" < 40
 	}
-	country_has_voting_franchise = yes
+	ttb_has_competitive_franchise = yes
 }
 
 ttb_crown_can_settle_parliament = {
@@ -50,8 +55,8 @@ ttb_crown_can_convene_settlement = {
 	custom_tooltip = {
 		text = ttb_settlement_era_req_tt
 		OR = {
-			game_date >= 1885.1.1
-			has_technology_researched = political_agitation
+			has_variable = ttb_borggard_crisis_fired
+			game_date >= 1905.1.1
 		}
 	}
 	OR = {

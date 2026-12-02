@@ -27,9 +27,19 @@ swedish_the_rise_of_lantmanna_partiet = {
 				days = long_modifier_time
 			}
 		}
-		set_variable = {
-			name = lantmanna_partiet_organisation_var
-			value = 0
+		if = {
+			limit = { has_variable = ttb_estates_freeholder_headstart }
+			remove_variable = ttb_estates_freeholder_headstart
+			set_variable = {
+				name = lantmanna_partiet_organisation_var
+				value = 6
+			}
+		}
+		else = {
+			set_variable = {
+				name = lantmanna_partiet_organisation_var
+				value = 0
+			}
 		}
 	}
 	
@@ -71,7 +81,13 @@ swedish_the_rise_of_lantmanna_partiet = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = ttb_port_je_invalid_conclusion
 		trigger = {
-			has_law = law_type:law_autocracy
+			OR = {
+				has_law_or_variant = law_type:law_autocracy
+				has_law_or_variant = law_type:law_single_party_state
+				has_law_or_variant = law_type:law_anarchy
+				has_law_or_variant = law_type:law_council_republic
+				ig:ig_rural_folk ?= { is_marginal = yes }
+			}
 		}
 		effect = {
 			ig:ig_rural_folk ?= {
@@ -96,6 +112,8 @@ swedish_the_rise_of_lantmanna_partiet = {
 					ig:ig_rural_folk ?= {
 						is_marginal = no
 					}
+					has_variable = lantmanna_partiet_organisation_var
+					var:lantmanna_partiet_organisation_var < 36
 				}
 				change_variable = {
 					name = lantmanna_partiet_organisation_var
@@ -119,6 +137,7 @@ swedish_champions_of_national_defence = {
 
 	scripted_button = ttb_riksdag_grundskatter_compromise_button
 	scripted_button = ttb_riksdag_first_chamber_bill_button
+	scripted_button = ttb_autocratic_army_ordinance_button
 	
 	# is_shown_when_inactive = {
 	# 	has_modifier = sweden_outdated_military
@@ -167,7 +186,7 @@ swedish_champions_of_national_defence = {
 			}
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.1 }
+			trigger_event = { id = sweden_flavor.1 popup = yes }
 		}
 	}
 	
@@ -195,6 +214,7 @@ swedish_the_trade_problems = {
 		ttb_has_estates_riksdag = no
 		NOT = { has_variable = ttb_tullstriden_free_trade_won }
 		NOT = { has_variable = ttb_tullstriden_protectionism_won }
+		NOT = { has_variable = ttb_tullstriden_compromise_settled }
 	}
 
 	possible = {
@@ -250,7 +270,7 @@ swedish_the_trade_problems = {
 				limit = {
 					has_variable = ttb_tullstriden_months
 					var:ttb_tullstriden_months >= 12
-					country_has_voting_franchise = yes
+					ttb_has_competitive_franchise = yes
 					NOT = { has_variable = ttb_tullstriden_election_fired }
 				}
 				set_variable = ttb_tullstriden_election_fired
@@ -267,14 +287,17 @@ swedish_the_trade_problems = {
 		trigger = {
 			custom_tooltip = {
 				text = ttb_tullstriden_free_trade_win_tt
+				has_variable = ttb_tullstriden_months
+				var:ttb_tullstriden_months >= 18
 				OR = {
-					scope:journal_entry = {
-						"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 0
+					AND = {
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 0
+						}
+						NOT = { has_law_or_variant = law_type:law_protectionism }
 					}
 					AND = {
 						has_law_or_variant = law_type:law_free_trade
-						has_variable = ttb_tullstriden_months
-						var:ttb_tullstriden_months >= 18
 						scope:journal_entry = {
 							"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 25
 						}
@@ -283,6 +306,10 @@ swedish_the_trade_problems = {
 			}
 		}
 		effect = {
+			if = {
+				limit = { NOT = { has_law_or_variant = law_type:law_free_trade } }
+				activate_law = law_type:law_free_trade
+			}
 			set_variable = ttb_tullstriden_free_trade_won
 			ttb_tullstriden_cleanup = yes
 			trigger_event = { id = sweden_flavor.3 popup = yes }
@@ -298,14 +325,17 @@ swedish_the_trade_problems = {
 		trigger = {
 			custom_tooltip = {
 				text = ttb_tullstriden_protectionist_win_tt
+				has_variable = ttb_tullstriden_months
+				var:ttb_tullstriden_months >= 18
 				OR = {
-					scope:journal_entry = {
-						"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 100
+					AND = {
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 100
+						}
+						NOT = { has_law_or_variant = law_type:law_free_trade }
 					}
 					AND = {
 						has_law_or_variant = law_type:law_protectionism
-						has_variable = ttb_tullstriden_months
-						var:ttb_tullstriden_months >= 18
 						scope:journal_entry = {
 							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 75
 						}
@@ -314,6 +344,10 @@ swedish_the_trade_problems = {
 			}
 		}
 		effect = {
+			if = {
+				limit = { NOT = { has_law_or_variant = law_type:law_protectionism } }
+				activate_law = law_type:law_protectionism
+			}
 			set_variable = ttb_tullstriden_protectionism_won
 			ttb_tullstriden_cleanup = yes
 			trigger_event = { id = sweden_flavor.4 popup = yes }
@@ -338,17 +372,39 @@ swedish_the_trade_problems = {
 				if = {
 					limit = {
 						scope:journal_entry = {
-							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 50
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 65
 						}
+					}
+					if = {
+						limit = { NOT = { has_law_or_variant = law_type:law_protectionism } }
+						activate_law = law_type:law_protectionism
 					}
 					set_variable = ttb_tullstriden_protectionism_won
 					ttb_tullstriden_cleanup = yes
 					trigger_event = { id = sweden_flavor.4 popup = yes }
 				}
-				else = {
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 35
+						}
+					}
+					if = {
+						limit = { NOT = { has_law_or_variant = law_type:law_free_trade } }
+						activate_law = law_type:law_free_trade
+					}
 					set_variable = ttb_tullstriden_free_trade_won
 					ttb_tullstriden_cleanup = yes
 					trigger_event = { id = sweden_flavor.3 popup = yes }
+				}
+				else = {
+					set_variable = ttb_tullstriden_compromise_settled
+					ttb_tullstriden_cleanup = yes
+					add_modifier = {
+						name = ttb_tullstriden_moderate_revenue_tariff
+						years = 5
+					}
+					ttb_crown_change_tension = { AMOUNT = -5 }
 				}
 			}
 		}
@@ -359,8 +415,11 @@ swedish_the_trade_problems = {
 		conclusion_desc = ttb_port_je_invalid_conclusion
 		trigger = {
 			OR = {
+				has_law_or_variant = law_type:law_autocracy
 				has_law_or_variant = law_type:law_isolationism
 				has_law_or_variant = law_type:law_command_economy
+				has_law_or_variant = law_type:law_industry_banned
+				has_law_or_variant = law_type:law_cooperative_ownership
 			}
 		}
 		effect = {
@@ -382,11 +441,15 @@ swedish_the_end_of_lantmanna_party = {
 		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_SVEALAND
 		ig:ig_rural_folk ?= {
-			has_modifier = sweden_lantmannapartiet
+			OR = {
+				has_modifier = sweden_lantmannapartiet
+				has_modifier = ttb_lantmanna_split_caucus
+			}
 		}
 	}
 	
 	possible = {
+		owns_entire_state_region = STATE_SVEALAND
 		ig:ig_rural_folk ?= {
 			ig_clout < 0.15
 		}
@@ -420,9 +483,34 @@ swedish_the_end_of_lantmanna_party = {
 		effect = {
 			trigger_event = { id = sweden_flavor.40 popup = yes }
 			ig:ig_rural_folk ?= {
-				remove_modifier = sweden_lantmannapartiet
+				if = {
+					limit = { has_modifier = sweden_lantmannapartiet }
+					remove_modifier = sweden_lantmannapartiet
+				}
+				if = {
+					limit = { has_modifier = ttb_lantmanna_split_caucus }
+					remove_modifier = ttb_lantmanna_split_caucus
+				}
 			}
 		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				NOT = { owns_entire_state_region = STATE_SVEALAND }
+				ig:ig_rural_folk ?= { ig_clout >= 0.20 }
+				ig:ig_rural_folk ?= {
+					NOR = {
+						has_modifier = sweden_lantmannapartiet
+						has_modifier = ttb_lantmanna_split_caucus
+					}
+				}
+			}
+		}
+		effect = { }
 	}
 	
 
@@ -472,6 +560,8 @@ swedish_restoration_of_the_military = {
 				}
 				remove_modifier = sweden_army_investment
 			}
+			if = { limit = { has_variable = ttb_bofors_trials_fired } remove_variable = ttb_bofors_trials_fired }
+			if = { limit = { has_variable = ttb_boden_fortress_fired } remove_variable = ttb_boden_fortress_fired }
 			trigger_event = { id = sweden_flavor.39 popup = yes }
 		}
 	}
@@ -967,6 +1057,24 @@ swedish_stambanorna_cities = {
 		}
 	}
 
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				ttb_is_sweden_or_swedish_sca = no
+				NOR = {
+					owns_entire_state_region = STATE_SVEALAND
+					owns_entire_state_region = STATE_GOTALAND
+					owns_entire_state_region = STATE_SCANIA
+				}
+			}
+		}
+		effect = {
+			ttb_stambanorna_cleanup = yes
+		}
+	}
+
 	weight = 90
 }
 
@@ -1001,7 +1109,7 @@ swedish_folkhemmet = {
 			}
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.12 }
+			trigger_event = { id = sweden_flavor.12 popup = yes }
 		}
 	}
 	weight = 75
@@ -1108,7 +1216,7 @@ swedish_retake_finland = {
 			country_or_subject_owns_entire_state_region = STATE_WEST_KARELIA
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.10 }
+			trigger_event = { id = sweden_flavor.10 popup = yes }
 			add_journal_entry = {
 				type = swedish_reklam_the_eastern_land
 			}
@@ -1146,8 +1254,17 @@ swedish_reklam_the_eastern_land = {
 			country_or_subject_owns_entire_state_region = STATE_TARTU
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.37 }
+			trigger_event = { id = sweden_flavor.37 popup = yes }
 		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			is_subject = yes
+		}
+		effect = { }
 	}
 	
 	weight = 100
@@ -1292,6 +1409,9 @@ swedish_nordic_monarchy = {
 
 	weight = 2000
 	highlight = yes
+	is_shown_in_lobby = {
+		c:SWE ?= this
+	}
 	can_revolution_inherit = no
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
@@ -1390,7 +1510,7 @@ swedish_nordic_monarchy = {
 				}
 				if = {
 					limit = {
-						country_has_voting_franchise = yes
+						ttb_has_competitive_franchise = yes
 					}
 					remove_variable = ttb_had_estates_riksdag
 					set_variable = ttb_estates_transition_handled
@@ -1452,6 +1572,7 @@ swedish_nordic_monarchy = {
 			if = {
 				limit = {
 					NOT = { c:SCA ?= this }
+					is_subject = no
 					country_has_monarchy_law = yes
 					ruler ?= {
 						has_template = swe_charles_bernadotte_template
@@ -1461,6 +1582,17 @@ swedish_nordic_monarchy = {
 						is_subject = no
 						NOT = { has_war_with = root }
 						NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+					}
+					NOT = {
+						any_scope_treaty = {
+							binds = c:DEN
+							any_scope_article = {
+								OR = {
+									has_type = defensive_pact
+									has_type = alliance
+								}
+							}
+						}
 					}
 					NOT = { has_variable = ttb_ulriksdal_gamble_fired }
 					OR = {
@@ -1476,19 +1608,6 @@ swedish_nordic_monarchy = {
 				}
 				set_variable = ttb_ulriksdal_gamble_fired
 				trigger_event = { id = sweden_crown.31 popup = yes }
-			}
-			if = {
-				limit = {
-					ttb_is_sweden_or_swedish_sca = yes
-					country_has_monarchy_law = yes
-					country_has_voting_franchise = yes
-					has_gov_regency = no
-					is_at_war = no
-					game_date >= 1913.1.1
-					NOT = { has_variable = ttb_borggard_crisis_fired }
-				}
-				set_variable = ttb_borggard_crisis_fired
-				trigger_event = { id = sweden_crown.32 popup = yes }
 			}
 			if = {
 				limit = {
@@ -1615,6 +1734,7 @@ swedish_nordic_monarchy = {
 				}
 				AND = {
 					game_date >= 1914.1.1
+					is_at_war = no
 					custom_tooltip = {
 						text = ttb_bernadotte_sovereign_bar_tt
 						scope:journal_entry = {
@@ -1646,7 +1766,8 @@ swedish_nordic_monarchy = {
 				}
 				AND = {
 					game_date >= 1918.1.1
-					country_has_voting_franchise = yes
+					is_at_war = no
+					ttb_has_competitive_franchise = yes
 					custom_tooltip = {
 						text = ttb_bernadotte_peoples_king_bar_tt
 						scope:journal_entry = {
@@ -1678,6 +1799,7 @@ swedish_nordic_monarchy = {
 				}
 				AND = {
 					game_date >= 1914.1.1
+					is_at_war = no
 					custom_tooltip = {
 						text = ttb_bernadotte_parliament_bar_tt
 						scope:journal_entry = {
@@ -1726,7 +1848,7 @@ swedish_nordic_monarchy = {
 			}
 			else_if = {
 				limit = {
-					country_has_voting_franchise = yes
+					ttb_has_competitive_franchise = yes
 				}
 				trigger_event = { id = sweden_crown.22 popup = yes }
 			}
@@ -1770,6 +1892,10 @@ je_ttb_united_kingdoms = {
 	activation_description = { custom_tooltip = ttb_je_at_start_sweden }
 
 	weight = 1800
+	highlight = yes
+	is_shown_in_lobby = {
+		c:SWE ?= this
+	}
 	can_revolution_inherit = no
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
@@ -1925,7 +2051,6 @@ je_ttb_united_kingdoms = {
 				limit = {
 					NOT = { has_variable = ttb_union_war_active }
 					NOT = { has_variable = ttb_union_morgongava_fired }
-					game_date >= 1844.1.1
 					country_has_monarchy_law = yes
 					ruler ?= {
 						has_template = swe_oscar_bernadotte_template
@@ -1975,7 +2100,7 @@ je_ttb_united_kingdoms = {
 					exists = c:NOR
 					c:NOR ?= {
 						is_subject_of = root
-						country_has_voting_franchise = yes
+						ttb_has_competitive_franchise = yes
 					}
 					OR = {
 						game_date >= 1880.1.1
@@ -2092,12 +2217,28 @@ je_ttb_united_kingdoms = {
 	}
 
 	outcome = {
+		header = ttb_union_humiliated_header
+		effect_header = ttb_union_humiliated_effect_header
+		color = "blue_negative"
+		conclusion_desc = ttb_union_humiliated_conclusion
+		flags = { fails_subgoal }
+		trigger = {
+			has_variable = ttb_union_humiliated_dissolution
+		}
+		effect = {
+			set_variable = ttb_union_settled
+			ttb_union_cleanup = yes
+		}
+	}
+
+	outcome = {
 		header = ttb_union_scandinavia_header
 		effect_header = ttb_union_scandinavia_effect_header
 		color = "gold_positive"
 		conclusion_desc = ttb_union_scandinavia_conclusion
 		trigger = {
 			c:SCA ?= this
+			NOT = { exists = c:NOR }
 		}
 		effect = {
 			set_variable = ttb_union_settled
@@ -2114,12 +2255,13 @@ je_ttb_united_kingdoms = {
 		conclusion_desc = ttb_union_broken_conclusion
 		flags = { fails_subgoal }
 		trigger = {
-			NOT = { c:SCA ?= this }
 			NOT = { has_variable = ttb_union_settled_amalgamation }
 			NOT = { has_variable = ttb_union_settled_equal_union }
 			NOT = { has_variable = ttb_union_settled_dissolution }
+			NOT = { has_variable = ttb_union_humiliated_dissolution }
 			OR = {
 				AND = {
+					NOT = { c:SCA ?= this }
 					NOT = { exists = c:NOR }
 					NOT = { owns_entire_state_region = STATE_EASTERN_NORWAY }
 				}

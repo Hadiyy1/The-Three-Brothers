@@ -747,7 +747,8 @@ ttb_reforming_swedish_army_progress_bar = {
 				add = {
 					desc = "ttb_army_power_projection"
 					value = this.army_power_projection
-					divide = 2000
+					divide = 250
+					max = 1.0
 				}
 			}
 
@@ -1418,7 +1419,7 @@ ttb_tullstriden_progress_bar = {
 			}
 			add = {
 				desc = "ttb_tullstriden_law_protectionism_tt"
-				value = 1.5
+				value = 1.0
 			}
 		}
 
@@ -1436,7 +1437,10 @@ ttb_tullstriden_progress_bar = {
 			limit = {
 				ig:ig_rural_folk ?= {
 					is_in_government = yes
-					has_modifier = sweden_lantmannapartiet
+					OR = {
+						has_modifier = sweden_lantmannapartiet
+						has_modifier = ttb_lantmanna_split_caucus
+					}
 				}
 			}
 			add = {
@@ -1461,7 +1465,7 @@ ttb_tullstriden_progress_bar = {
 			}
 			subtract = {
 				desc = "ttb_tullstriden_law_free_trade_tt"
-				value = 1.5
+				value = 1.0
 			}
 		}
 

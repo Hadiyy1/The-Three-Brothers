@@ -27,7 +27,7 @@ sweden_crown.1 = {
 	}
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		set_variable = speech_from_the_throne
@@ -40,10 +40,22 @@ sweden_crown.1 = {
 	option = {
 		name = sweden_crown.1.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 2 }
 		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
 				add_modifier = {
@@ -55,6 +67,18 @@ sweden_crown.1 = {
 	}
 	option = {
 		name = sweden_crown.1.b
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_intelligentsia ?= { is_in_government = yes }
+						ttb_has_competitive_franchise = yes
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 2 }
 		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
@@ -86,7 +110,7 @@ sweden_crown.2 = {
 	duration = 3
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 	}
@@ -94,6 +118,13 @@ sweden_crown.2 = {
 	option = {
 		name = sweden_crown.2.a
 		default_option = yes
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		add_loyalists = {
 			value = 0.1
@@ -107,7 +138,7 @@ sweden_crown.2 = {
 			name = ttb_bernadotte_sovereign_crown
 			years = 15
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			add_modifier = {
 				name = sweden_strong_king
 				years = 15
@@ -117,6 +148,18 @@ sweden_crown.2 = {
 
 	option = {
 		name = sweden_crown.2.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_armed_forces ?= { is_in_government = yes }
+						ttb_has_kungsed = yes
+					}
+				}
+				add = 35
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		add_loyalists = {
 			value = 0.15
@@ -130,7 +173,7 @@ sweden_crown.2 = {
 			name = ttb_bernadotte_martial_crown
 			years = 15
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			add_modifier = {
 				name = sweden_strong_king
 				years = 15
@@ -175,6 +218,18 @@ sweden_crown.3 = {
 	option = {
 		name = sweden_crown.3.a
 		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 2 }
 		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
@@ -185,6 +240,13 @@ sweden_crown.3 = {
 	}
 	option = {
 		name = sweden_crown.3.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 25
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 2 }
 		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
@@ -221,7 +283,7 @@ sweden_crown.4 = {
 	}
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		set_variable = ttb_the_kings_effigy
@@ -234,6 +296,16 @@ sweden_crown.4 = {
 	option = {
 		name = sweden_crown.4.a
 		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					in_default = no
+					ig:ig_landowners ?= { is_in_government = yes }
+				}
+				add = 25
+			}
+		}
 		add_modifier = {
 			name = ttb_crown_monument_expenses
 			years = 2
@@ -252,7 +324,7 @@ sweden_crown.4 = {
 		add_loyalists = {
 			value = 0.03
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			add_modifier = {
 				name = sweden_rally_around_the_king
 				years = 5
@@ -263,6 +335,13 @@ sweden_crown.4 = {
 	}
 	option = {
 		name = sweden_crown.4.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { in_default = yes }
+				add = 30
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 2 }
 		add_loyalists = {
 			value = 0.03
@@ -313,6 +392,13 @@ sweden_crown.5 = {
 	option = {
 		name = sweden_crown.5.a
 		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 2 }
 		add_loyalists = {
 			value = 0.05
@@ -327,6 +413,13 @@ sweden_crown.5 = {
 	}
 	option = {
 		name = sweden_crown.5.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 25
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 2 }
 		add_modifier = {
 			name = ttb_crown_press_liberty
@@ -364,7 +457,7 @@ sweden_crown.6 = {
 	}
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		set_variable = A_question_of_inheritance
@@ -377,6 +470,13 @@ sweden_crown.6 = {
 	option = {
 		name = sweden_crown.6.a
 		default_option = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		if = {
 			limit = {
 				OR = {
@@ -419,6 +519,18 @@ sweden_crown.6 = {
 	}
 	option = {
 		name = sweden_crown.6.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					ig:ig_landowners ?= {
+						is_in_government = yes
+						is_powerful = yes
+					}
+				}
+				add = 25
+			}
+		}
 		add_loyalists = {
 			value = 0.05
 			pop_type = aristocrats
@@ -468,6 +580,18 @@ sweden_crown.7 = {
 	option = {
 		name = sweden_crown.7.a
 		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 3 }
 		add_loyalists = {
 			value = 0.05
@@ -482,6 +606,18 @@ sweden_crown.7 = {
 	}
 	option = {
 		name = sweden_crown.7.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_intelligentsia ?= { is_in_government = yes }
+						ttb_has_competitive_franchise = yes
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 3 }
 		add_loyalists = {
 			value = 0.05
@@ -518,6 +654,9 @@ sweden_crown.8 = {
 	option = {
 		name = sweden_crown.8.a
 		default_option = yes
+		ai_chance = {
+			base = 85
+		}
 		ttb_crown_suppress_royalists = { YEARS = 5 }
 		add_modifier = {
 			name = ttb_bernadotte_shadow_crown
@@ -538,6 +677,34 @@ sweden_crown.8 = {
 
 	option = {
 		name = sweden_crown.8.b
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					any_interest_group = {
+						is_in_government = yes
+						leader ?= {
+							OR = {
+								has_ideology = ideology:ideology_radical
+								has_ideology = ideology:ideology_republican_leader
+								has_ideology = ideology:ideology_communist
+								has_ideology = ideology:ideology_vanguardist
+							}
+						}
+					}
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					any_political_movement = {
+						is_political_movement_type = movement_radical
+						is_revolutionary = yes
+					}
+				}
+				add = 40
+			}
+		}
 		activate_law = law_type:law_parliamentary_republic
 		if = {
 			limit = {
@@ -605,7 +772,7 @@ sweden_crown.9 = {
 	}
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		set_variable = ttb_the_kings_health
@@ -614,8 +781,15 @@ sweden_crown.9 = {
 	option = {
 		name = sweden_crown.9.a
 		default_option = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 25
+			}
+		}
 		ttb_crown_boost_royalists = { YEARS = 2 }
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
 				add_modifier = {
@@ -630,6 +804,13 @@ sweden_crown.9 = {
 
 	option = {
 		name = sweden_crown.9.b
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		add_loyalists = {
 			value = 0.03
 		}
@@ -665,7 +846,7 @@ sweden_crown.10 = {
 	}
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 		set_variable = ttb_a_reform_from_the_crown
@@ -673,6 +854,13 @@ sweden_crown.10 = {
 
 	option = {
 		name = sweden_crown.10.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_autocracy }
+				add = 25
+			}
+		}
 		every_political_movement = {
 			limit = {
 				OR = {
@@ -692,7 +880,7 @@ sweden_crown.10 = {
 			name = ttb_crown_social_relief
 			years = 5
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
 				add_modifier = {
@@ -705,6 +893,13 @@ sweden_crown.10 = {
 	option = {
 		name = sweden_crown.10.b
 		default_option = yes
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		ttb_crown_suppress_royalists = { YEARS = 2 }
 		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
@@ -745,6 +940,16 @@ sweden_crown.11 = {
 	option = {
 		name = sweden_crown.11.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					exists = c:NOR
+					has_attitude = { who = c:NOR attitude = domineering }
+				}
+				add = 20
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		ttb_union_change_strain = { AMOUNT = 15 }
@@ -780,6 +985,15 @@ sweden_crown.11 = {
 	}
 	option = {
 		name = sweden_crown.11.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					c:NOR ?= { relations:root >= 40 }
+				}
+				add = 30
+			}
+		}
 		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		ttb_union_change_cohesion = { AMOUNT = 10 }
@@ -856,6 +1070,16 @@ sweden_crown.12 = {
 	option = {
 		name = sweden_crown.12.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					exists = c:NOR
+					has_attitude = { who = c:NOR attitude = domineering }
+				}
+				add = 20
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		ttb_union_change_strain = { AMOUNT = 12 }
@@ -892,6 +1116,15 @@ sweden_crown.12 = {
 	}
 	option = {
 		name = sweden_crown.12.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					c:NOR ?= { relations:root >= 40 }
+				}
+				add = 30
+			}
+		}
 		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = -5 }
 		ttb_union_change_cohesion = { AMOUNT = 8 }
@@ -1144,6 +1377,13 @@ sweden_crown.15 = {
 
 	duration = 3
 
+	cancellation_trigger = {
+		OR = {
+			NOT = { ttb_is_sweden_or_swedish_sca = yes }
+			NOT = { c:NOR ?= { is_subject_of = root } }
+		}
+	}
+
 	option = {
 		name = sweden_crown.15.a
 		default_option = yes
@@ -1157,7 +1397,7 @@ sweden_crown.15 = {
 		name = sweden_crown.15.b
 		trigger = {
 			country_has_monarchy_law = yes
-			country_has_voting_franchise = yes
+			ttb_has_competitive_franchise = yes
 			exists = c:NOR
 			NOT = {
 				has_attitude = {
@@ -1271,7 +1511,7 @@ sweden_crown.16 = {
 	duration = 3
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 	}
@@ -1279,10 +1519,22 @@ sweden_crown.16 = {
 	option = {
 		name = sweden_crown.16.a
 		default_option = yes
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = 25
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 55 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
 		ttb_crown_boost_royalists = { YEARS = 2 }
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_modifier = sweden_rally_around_the_king } }
 				add_modifier = {
@@ -1295,6 +1547,18 @@ sweden_crown.16 = {
 
 	option = {
 		name = sweden_crown.16.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_rural_folk ?= { is_in_government = yes }
+						ig:ig_intelligentsia ?= { is_in_government = yes }
+					}
+				}
+				add = 20
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = -15 }
 		add_loyalists = {
@@ -1469,7 +1733,7 @@ sweden_crown.20 = {
 
 	immediate = {
 		set_variable = ttb_redline_opera_fired
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 	}
@@ -1477,6 +1741,17 @@ sweden_crown.20 = {
 	option = {
 		name = sweden_crown.20.a
 		default_option = yes
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_autocracy }
+				add = 35
+			}
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 120 }
 		ttb_crown_boost_royalists = { YEARS = 5 }
 		ttb_crown_clear_deference = yes
@@ -1496,7 +1771,7 @@ sweden_crown.20 = {
 			value = 0.10
 			pop_type = laborers
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			if = {
 				limit = { NOT = { has_trait = imperious } }
 				add_trait = imperious
@@ -1506,6 +1781,13 @@ sweden_crown.20 = {
 
 	option = {
 		name = sweden_crown.20.b
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = { ttb_has_competitive_franchise = yes }
+				add = 15
+			}
+		}
 		ttb_crown_lose_control = { AMOUNT = 200 }
 		ttb_crown_suppress_royalists = { YEARS = 5 }
 		ttb_crown_clear_prerogative = yes
@@ -1621,6 +1903,21 @@ sweden_crown.21 = {
 
 	option = {
 		name = sweden_crown.21.a
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = { ttb_enacting_monarchy_abolition = yes }
+				add = 20
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_autocracy }
+				add = 25
+			}
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 15
+			}
+		}
 		if = {
 			limit = { ttb_enacting_monarchy_abolition = yes }
 			cancel_enactment = yes
@@ -1680,6 +1977,13 @@ sweden_crown.21 = {
 	option = {
 		name = sweden_crown.21.b
 		default_option = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = { ttb_has_competitive_franchise = yes }
+				add = 15
+			}
+		}
 		ttb_crown_lose_control = { AMOUNT = 150 }
 		ttb_crown_clear_prerogative = yes
 		add_modifier = {
@@ -1721,6 +2025,13 @@ sweden_crown.21 = {
 		name = sweden_crown.21.c
 		trigger = {
 			ttb_enacting_monarchy_abolition = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 30
+			}
 		}
 		cancel_enactment = yes
 		ttb_crown_lose_control = { AMOUNT = 250 }
@@ -1770,7 +2081,7 @@ sweden_crown.22 = {
 	duration = 3
 
 	immediate = {
-		ruler = {
+		ruler ?= {
 			save_scope_as = swedish_king
 		}
 	}
@@ -1782,7 +2093,7 @@ sweden_crown.22 = {
 			name = ttb_bernadotte_peoples_king
 			years = 15
 		}
-		scope:swedish_king = {
+		scope:swedish_king ?= {
 			add_modifier = {
 				name = sweden_strong_king
 				years = 15
@@ -1816,6 +2127,9 @@ sweden_crown.23 = {
 	option = {
 		name = sweden_crown.23.a
 		default_option = yes
+		ai_chance = {
+			base = 75
+		}
 		add_loyalists = {
 			value = 0.10
 			strata = middle
@@ -1837,6 +2151,13 @@ sweden_crown.23 = {
 
 	option = {
 		name = sweden_crown.23.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_council_republic }
+				add = 35
+			}
+		}
 		add_modifier = {
 			name = ttb_crown_estates_liquidation_income
 			years = 3
@@ -1875,7 +2196,7 @@ sweden_crown.24 = {
 			triggered_desc = {
 				desc = sweden_crown.24.d_bicameral
 				trigger = {
-					country_has_voting_franchise = no
+					ttb_has_competitive_franchise = no
 				}
 			}
 			desc = sweden_crown.24.d
@@ -1907,6 +2228,25 @@ sweden_crown.24 = {
 		}
 		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -10 }
+		if = {
+			limit = { has_journal_entry = swedish_the_rise_of_lantmanna_partiet }
+			if = {
+				limit = {
+					has_variable = lantmanna_partiet_organisation_var
+					var:lantmanna_partiet_organisation_var < 30
+				}
+				change_variable = {
+					name = lantmanna_partiet_organisation_var
+					add = 6
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = ttb_lantmanna_established }
+			}
+			set_variable = ttb_estates_freeholder_headstart
+		}
 		add_loyalists = {
 			value = 0.08
 			strata = middle
@@ -1928,6 +2268,10 @@ sweden_crown.24 = {
 		}
 		ttb_crown_lose_control = { AMOUNT = 30 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
+		add_modifier = {
+			name = ttb_first_chamber_coalition
+			years = 3
+		}
 		add_loyalists = {
 			value = 0.08
 			pop_type = aristocrats
@@ -2079,6 +2423,17 @@ sweden_crown.26 = {
 
 	option = {
 		name = sweden_crown.26.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_autocracy }
+				add = 30
+			}
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		set_variable = ttb_coup_plot_prepared
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
@@ -2100,6 +2455,9 @@ sweden_crown.26 = {
 	option = {
 		name = sweden_crown.26.b
 		default_option = yes
+		ai_chance = {
+			base = 80
+		}
 		set_variable = ttb_coup_plot_opposed
 		add_radicals = {
 			value = 0.15
@@ -2200,6 +2558,17 @@ sweden_crown.27 = {
 
 	option = {
 		name = sweden_crown.27.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_autocracy }
+				add = 30
+			}
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		ttb_crown_gain_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = 15 }
 		add_radicals = {
@@ -2220,6 +2589,9 @@ sweden_crown.27 = {
 	option = {
 		name = sweden_crown.27.b
 		default_option = yes
+		ai_chance = {
+			base = 80
+		}
 		add_radicals = {
 			value = 0.15
 			pop_type = officers
@@ -2289,6 +2661,13 @@ sweden_crown.28 = {
 
 	option = {
 		name = sweden_crown.28.a
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes is_powerful = yes } }
+				add = 25
+			}
+		}
 		if = {
 			limit = {
 				ttb_has_kungsed = no
@@ -2356,6 +2735,9 @@ sweden_crown.28 = {
 	option = {
 		name = sweden_crown.28.b
 		default_option = yes
+		ai_chance = {
+			base = 70
+		}
 		ttb_crown_gain_control = { AMOUNT = 25 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		add_modifier = {
@@ -2440,6 +2822,16 @@ sweden_crown.29 = {
 
 	option = {
 		name = sweden_crown.29.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					in_default = no
+					ig:ig_armed_forces ?= { is_in_government = yes }
+				}
+				add = 25
+			}
+		}
 		add_modifier = {
 			name = ttb_praetorian_expenses
 			years = 8
@@ -2472,6 +2864,9 @@ sweden_crown.29 = {
 	option = {
 		name = sweden_crown.29.b
 		default_option = yes
+		ai_chance = {
+			base = 75
+		}
 		ttb_crown_lose_control = { AMOUNT = 60 }
 		ttb_crown_change_tension = { AMOUNT = -15 }
 		if = {
@@ -2558,6 +2953,13 @@ sweden_crown.30 = {
 
 	option = {
 		name = sweden_crown.30.a
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 25
+			}
+		}
 		ttb_crown_lose_control = { AMOUNT = 40 }
 		ttb_crown_change_tension = { AMOUNT = -20 }
 		add_loyalists = {
@@ -2603,6 +3005,9 @@ sweden_crown.30 = {
 	option = {
 		name = sweden_crown.30.b
 		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		ttb_crown_lose_control = { AMOUNT = 75 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		if = {
@@ -2634,7 +3039,20 @@ sweden_crown.31 = {
 	is_popup = yes
 
 	title = sweden_crown.31.t
-	desc = sweden_crown.31.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.31.d_no_norway
+				trigger = {
+					OR = {
+						NOT = { exists = c:NOR }
+						c:NOR ?= { NOT = { is_subject_of = root } }
+					}
+				}
+			}
+			desc = sweden_crown.31.d
+		}
+	}
 	flavor = sweden_crown.31.f
 
 	gui_window = event_window_1char_tabloid
@@ -2741,10 +3159,57 @@ sweden_crown.31 = {
 					NOT = { has_diplomatic_pact = { who = root type = rivalry } }
 				}
 			}
+			add_modifier = {
+				name = ttb_ulriksdal_expedition_expenses
+				years = 2
+				multiplier = {
+					value = gdp
+					divide = 18000
+					min = 250
+					max = 2500
+				}
+			}
 			c:DEN = {
-				set_owes_obligation_to = {
-					country = root
-					setting = yes
+				add_modifier = {
+					name = ttb_ulriksdal_swedish_volunteers
+					years = 3
+				}
+			}
+			if = {
+				limit = {
+					in_default = no
+					has_technology_researched = central_banking
+					NOT = {
+						any_scope_treaty = {
+							binds = c:DEN
+							any_scope_article = {
+								has_type = money_transfer
+							}
+						}
+					}
+				}
+				create_treaty = {
+					name = ttb_treaty_ulriksdal_war_aid
+					first_country = root
+					second_country = c:DEN
+					is_draft = no
+					binding_period = { years = 2 }
+					articles_to_create = {
+						{
+							article = money_transfer
+							source_country = root
+							target_country = c:DEN
+							inputs = {
+								{ quantity = 1500 }
+							}
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				set_mutual_secret_goal = {
+					country = c:DEN
+					secret_goal = befriend
 				}
 			}
 		}
@@ -2818,6 +3283,29 @@ sweden_crown.32 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = sweden_crown.32.d_sca_conservative
+				trigger = {
+					c:SCA ?= this
+					ig:ig_intelligentsia ?= { is_in_government = no }
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						ig:ig_armed_forces ?= { is_in_government = yes }
+						has_modifier = ttb_conservative_agrarian_merger
+					}
+				}
+			}
+			triggered_desc = {
+				desc = sweden_crown.32.d_conservative
+				trigger = {
+					ig:ig_intelligentsia ?= { is_in_government = no }
+					OR = {
+						ig:ig_landowners ?= { is_in_government = yes }
+						ig:ig_armed_forces ?= { is_in_government = yes }
+						has_modifier = ttb_conservative_agrarian_merger
+					}
+				}
+			}
+			triggered_desc = {
 				desc = sweden_crown.32.d_sca
 				trigger = { c:SCA ?= this }
 			}
@@ -2873,13 +3361,28 @@ sweden_crown.32 = {
 				}
 				add = 15
 			}
+			modifier = {
+				trigger = {
+					has_modifier = ttb_conservative_agrarian_merger
+				}
+				add = 20
+			}
 		}
 		ttb_crown_gain_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = 18 }
-		je:swedish_restoration_of_the_military ?= {
-			add_progress = {
-				name = ttb_reforming_swedish_army_progress_bar
-				value = 25
+		if = {
+			limit = { has_journal_entry = swedish_restoration_of_the_military }
+			je:swedish_restoration_of_the_military = {
+				add_progress = {
+					name = ttb_reforming_swedish_army_progress_bar
+					value = 25
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = ttb_borggard_modern_readiness
+				years = 5
 			}
 		}
 		ruler ?= {
@@ -2959,10 +3462,19 @@ sweden_crown.32 = {
 		}
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 8 }
-		je:swedish_restoration_of_the_military ?= {
-			add_progress = {
-				name = ttb_reforming_swedish_army_progress_bar
-				value = 25
+		if = {
+			limit = { has_journal_entry = swedish_restoration_of_the_military }
+			je:swedish_restoration_of_the_military = {
+				add_progress = {
+					name = ttb_reforming_swedish_army_progress_bar
+					value = 25
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = ttb_borggard_modern_readiness
+				years = 5
 			}
 		}
 		add_modifier = {

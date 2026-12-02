@@ -98,25 +98,31 @@ ttb_union_apply_equal_monarchy = {
 		value = 0.10
 		pop_type = aristocrats
 	}
-	c:NOR ?= {
-		change_relations = {
-			country = root
-			value = 35
+	if = {
+		limit = {
+			exists = c:NOR
+			NOT = { c:NOR = root }
 		}
-		if = {
-			limit = { is_subject_of = root }
-			add_liberty_desire = -30
-		}
-		add_loyalists = {
-			value = 0.10
-		}
-		if = {
-			limit = { NOT = { has_modifier = ttb_norway_autonomous_union } }
-			add_modifier = {
-				name = ttb_norway_autonomous_union
+		c:NOR = {
+			change_relations = {
+				country = root
+				value = 35
 			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -30
+			}
+			add_loyalists = {
+				value = 0.10
+			}
+			if = {
+				limit = { NOT = { has_modifier = ttb_norway_autonomous_union } }
+				add_modifier = {
+					name = ttb_norway_autonomous_union
+				}
+			}
+			set_variable = ttb_norway_dominion
 		}
-		set_variable = ttb_norway_dominion
 	}
 }
 
@@ -156,23 +162,32 @@ ttb_union_apply_peaceful_dissolution = {
 			is_decaying = yes
 		}
 	}
-	c:NOR ?= {
-		if = {
-			limit = { has_modifier = ttb_norway_autonomous_union }
-			remove_modifier = ttb_norway_autonomous_union
+	if = {
+		limit = {
+			exists = c:NOR
+			NOT = { c:NOR = root }
 		}
-		if = {
-			limit = { is_subject_of = root }
-			make_independent = yes
+		c:NOR = {
+			if = {
+				limit = { has_modifier = ttb_norway_autonomous_union }
+				remove_modifier = ttb_norway_autonomous_union
+			}
+			if = {
+				limit = { is_subject_of = root }
+				make_independent = yes
+			}
+			change_relations = {
+				country = root
+				value = 50
+			}
+			trigger_event = { id = norway_flavor.11 popup = yes }
 		}
-		change_relations = {
-			country = root
-			value = 50
-		}
-		trigger_event = { id = norway_flavor.11 popup = yes }
 	}
 	if = {
-		limit = { exists = c:NOR }
+		limit = {
+			exists = c:NOR
+			NOT = { c:NOR = root }
+		}
 		create_bidirectional_truce = {
 			country = c:NOR
 			months = 60
@@ -181,6 +196,7 @@ ttb_union_apply_peaceful_dissolution = {
 	if = {
 		limit = {
 			exists = c:NOR
+			NOT = { c:NOR = root }
 			is_at_war = no
 			c:NOR ?= {
 				is_at_war = no
@@ -212,8 +228,8 @@ ttb_union_apply_peaceful_dissolution = {
 }
 
 ttb_union_apply_humiliated_dissolution = {
-	set_variable = ttb_union_settled_dissolution
-	ttb_crown_lose_control = { AMOUNT = 130 }
+	set_variable = ttb_union_humiliated_dissolution
+	ttb_crown_lose_control = { AMOUNT = 100 }
 	ttb_crown_change_tension = { AMOUNT = 20 }
 	je:scandinavian_pan_nationalism ?= {
 		add_progress = { value = -15 name = scandinavism_progress_bar }
@@ -248,23 +264,33 @@ ttb_union_apply_humiliated_dissolution = {
 			is_decaying = yes
 		}
 	}
-	c:NOR ?= {
-		if = {
-			limit = { has_modifier = ttb_norway_autonomous_union }
-			remove_modifier = ttb_norway_autonomous_union
+	if = {
+		limit = {
+			exists = c:NOR
+			NOT = { c:NOR = root }
 		}
-		if = {
-			limit = { is_subject_of = root }
-			make_independent = yes
+		c:NOR = {
+			if = {
+				limit = { has_modifier = ttb_norway_autonomous_union }
+				remove_modifier = ttb_norway_autonomous_union
+			}
+			if = {
+				limit = { is_subject_of = root }
+				make_independent = yes
+			}
+			change_relations = {
+				country = root
+				value = 10
+			}
+			set_variable = ttb_norway_karlstad_standoff_won
+			trigger_event = { id = norway_flavor.11 popup = yes }
 		}
-		change_relations = {
-			country = root
-			value = 10
-		}
-		trigger_event = { id = norway_flavor.11 popup = yes }
 	}
 	if = {
-		limit = { exists = c:NOR }
+		limit = {
+			exists = c:NOR
+			NOT = { c:NOR = root }
+		}
 		create_bidirectional_truce = {
 			country = c:NOR
 			months = 60
