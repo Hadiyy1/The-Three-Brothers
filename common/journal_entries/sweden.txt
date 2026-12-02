@@ -1085,10 +1085,25 @@ swedish_folkhemmet = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_activation_swedish_folkhemmet }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	scripted_button = ttb_folkhemmet_saltsjobaden_button
+	scripted_button = ttb_folkhemmet_myrdal_housing_button
+
+	widget = {
+		gui = "gui/journal_entry_widgets/ttb_je_widgets.gui"
+		name = "widget_ttb_folkhemmet_pillars"
+		container = "custom_widget_container_3"
+	}
 
 	is_shown_when_inactive = {
+		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_SVEALAND
-		country_has_primary_culture = cu:swedish
+		NOT = { has_variable = ttb_folkhemmet_completed }
+		OR = {
+			has_technology_researched = socialism
+			game_date >= 1895.1.1
+		}
 	}
 
 	possible = {
@@ -1097,6 +1112,26 @@ swedish_folkhemmet = {
 		OR = {
 			has_law_or_variant = law_type:law_wage_subsidies
 			has_law_or_variant = law_type:law_old_age_pension
+			has_law_or_variant = law_type:law_public_health_insurance
+			has_law_or_variant = law_type:law_worker_protections
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = swedish_folkhemmet_status_royal
+				trigger = {
+					ttb_crown_is_royal_folkhemmet = yes
+				}
+			}
+			triggered_desc = {
+				desc = swedish_folkhemmet_status_republic
+				trigger = {
+					country_has_monarchy_law = no
+				}
+			}
+			desc = swedish_folkhemmet_status_democratic
 		}
 	}
 
@@ -1106,16 +1141,372 @@ swedish_folkhemmet = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			institution_investment_level = {
-				institution = institution_social_security
-				value >= 4
+			custom_tooltip = {
+				text = ttb_folkhemmet_welfare_pillar_tt
+				ttb_folkhemmet_pillar_welfare = yes
+			}
+			custom_tooltip = {
+				text = ttb_folkhemmet_labor_pillar_tt
+				ttb_folkhemmet_pillar_labor = yes
+			}
+			custom_tooltip = {
+				text = ttb_folkhemmet_health_pillar_tt
+				ttb_folkhemmet_pillar_health = yes
+			}
+			custom_tooltip = {
+				text = ttb_folkhemmet_schooling_pillar_tt
+				ttb_folkhemmet_pillar_schooling = yes
 			}
 		}
 		effect = {
+			set_variable = ttb_folkhemmet_completed
 			trigger_event = { id = sweden_flavor.12 popup = yes }
 		}
 	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				ttb_is_sweden_or_swedish_sca = no
+				NOT = { owns_entire_state_region = STATE_SVEALAND }
+			}
+		}
+		effect = { }
+	}
+
 	weight = 75
+}
+
+je_ttb_amerikafeber = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_amerikafeber }
+
+	scripted_progress_bar = ttb_amerikafeber_progress_bar
+	scripted_button = ttb_amerikafeber_egnahem_button
+	scripted_button = ttb_amerikafeber_commission_button
+
+	scaling_modifiers_while_active = {
+		modifier = ttb_amerikafeber_scaling
+		value = {
+			value = "scope:journal_entry.scripted_bar_progress(ttb_amerikafeber_progress_bar)"
+			divide = 100
+			min = 0
+			max = 1
+		}
+	}
+
+	is_shown_when_inactive = {
+		ttb_is_sweden_or_swedish_sca = yes
+		NOT = { has_variable = ttb_amerikafeber_completed }
+		OR = {
+			has_variable = ttb_storsvagaret_fired
+			AND = {
+				game_date >= 1867.1.1
+				game_date < 1905.1.1
+				OR = {
+					owns_entire_state_region = STATE_NORRLAND
+					average_sol_for_primary_cultures < 12
+				}
+			}
+		}
+	}
+
+	possible = {
+		OR = {
+			has_variable = ttb_storsvagaret_fired
+			AND = {
+				game_date >= 1870.1.1
+				average_sol_for_primary_cultures < 11
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = ttb_amerikafeber_months value = 0 }
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ttb_amerikafeber_status_famine
+				trigger = {
+					any_scope_state = {
+						state_region = {
+							has_harvest_condition = ttb_northern_frost_famine
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_ttb_amerikafeber_status_ebbing
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(ttb_amerikafeber_progress_bar)" <= 25
+					}
+				}
+			}
+			desc = je_ttb_amerikafeber_status_surge
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			change_variable = { name = ttb_amerikafeber_months add = 1 }
+			if = {
+				limit = {
+					NOT = { has_variable = ttb_ticket_agents_fired }
+					scope:journal_entry ?= {
+						"scripted_bar_progress(ttb_amerikafeber_progress_bar)" >= 65
+					}
+				}
+				set_variable = ttb_ticket_agents_fired
+				trigger_event = { id = sweden_flavor.49 popup = yes }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_amerikafeber_overcome_conclusion
+		trigger = {
+			OR = {
+				custom_tooltip = {
+					text = ttb_amerikafeber_bar_low_tt
+					scope:journal_entry ?= {
+						"scripted_bar_progress(ttb_amerikafeber_progress_bar)" <= 5
+					}
+				}
+				AND = {
+					custom_tooltip = {
+						text = ttb_amerikafeber_ten_years_tt
+						has_variable = ttb_amerikafeber_months
+						var:ttb_amerikafeber_months >= 120
+					}
+					average_sol_for_primary_cultures >= 16
+				}
+			}
+		}
+		effect = {
+			set_variable = ttb_amerikafeber_completed
+			ttb_amerikafeber_cleanup = yes
+			trigger_event = { id = sweden_flavor.50 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = ttb_amerikafeber_exodus_header
+		effect_header = je_standard_on_completion_header
+		color = "red_negative"
+		conclusion_desc = ttb_amerikafeber_exodus_conclusion
+		trigger = {
+			OR = {
+				custom_tooltip = {
+					text = ttb_amerikafeber_thirty_years_tt
+					has_variable = ttb_amerikafeber_months
+					var:ttb_amerikafeber_months >= 360
+				}
+				AND = {
+					custom_tooltip = {
+						text = ttb_amerikafeber_bar_maxed_tt
+						scope:journal_entry ?= {
+							"scripted_bar_progress(ttb_amerikafeber_progress_bar)" >= 98
+						}
+					}
+					custom_tooltip = {
+						text = ttb_amerikafeber_five_years_tt
+						has_variable = ttb_amerikafeber_months
+						var:ttb_amerikafeber_months >= 60
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ttb_amerikafeber_completed
+			ttb_amerikafeber_cleanup = yes
+			add_modifier = {
+				name = ttb_amerikafeber_demographic_scar
+				years = 10
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			ttb_is_sweden_or_swedish_sca = no
+		}
+		effect = {
+			ttb_amerikafeber_cleanup = yes
+		}
+	}
+
+	weight = 85
+}
+
+je_ttb_storstrejken = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_internal_affairs
+	activation_description = { custom_tooltip = ttb_je_activation_storstrejken }
+
+	scripted_progress_bar = ttb_storstrejken_leverage_bar
+	scripted_button = ttb_storstrejken_mediate_button
+	scripted_button = ttb_storstrejken_civic_guard_button
+
+	scaling_modifiers_while_active = {
+		modifier = ttb_storstrejken_disruption
+		value = {
+			value = 1
+			subtract = {
+				value = "scope:journal_entry.scripted_bar_progress(ttb_storstrejken_leverage_bar)"
+				subtract = 50
+				abs = yes
+				divide = 50
+			}
+			min = 0.25
+			max = 1
+		}
+	}
+
+	immediate = {
+		set_variable = { name = ttb_storstrejken_months value = 0 }
+		set_variable = { name = ttb_storstrejken_mediation_count value = 0 }
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_ttb_storstrejken_status_lo
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(ttb_storstrejken_leverage_bar)" >= 70
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_ttb_storstrejken_status_saf
+				trigger = {
+					scope:journal_entry ?= {
+						"scripted_bar_progress(ttb_storstrejken_leverage_bar)" <= 30
+					}
+				}
+			}
+			desc = je_ttb_storstrejken_status_deadlock
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			change_variable = { name = ttb_storstrejken_months add = 1 }
+		}
+	}
+
+	outcome = {
+		header = ttb_storstrejken_compact_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_storstrejken_compact_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = ttb_storstrejken_balanced_bar_tt
+				scope:journal_entry ?= {
+					"scripted_bar_progress(ttb_storstrejken_leverage_bar)" >= 25
+					"scripted_bar_progress(ttb_storstrejken_leverage_bar)" <= 75
+				}
+			}
+			OR = {
+				AND = {
+					custom_tooltip = {
+						text = ttb_storstrejken_2_mediations_tt
+						has_variable = ttb_storstrejken_mediation_count
+						var:ttb_storstrejken_mediation_count >= 2
+					}
+					custom_tooltip = {
+						text = ttb_storstrejken_18_months_tt
+						has_variable = ttb_storstrejken_months
+						var:ttb_storstrejken_months >= 18
+					}
+				}
+				custom_tooltip = {
+					text = ttb_storstrejken_3_years_tt
+					has_variable = ttb_storstrejken_months
+					var:ttb_storstrejken_months >= 36
+				}
+			}
+		}
+		effect = {
+			set_variable = ttb_folkhemmet_labor_peace
+			ttb_storstrejken_cleanup = yes
+			trigger_event = { id = sweden_flavor.53 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = ttb_storstrejken_lo_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ttb_storstrejken_lo_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = ttb_storstrejken_lo_bar_90_tt
+				scope:journal_entry ?= {
+					"scripted_bar_progress(ttb_storstrejken_leverage_bar)" >= 90
+				}
+			}
+		}
+		effect = {
+			set_variable = ttb_folkhemmet_labor_peace
+			ttb_storstrejken_cleanup = yes
+			add_modifier = {
+				name = ttb_lo_strike_victory
+				years = 8
+			}
+		}
+	}
+
+	outcome = {
+		header = ttb_storstrejken_saf_header
+		effect_header = je_standard_on_completion_header
+		color = "red_negative"
+		conclusion_desc = ttb_storstrejken_saf_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = ttb_storstrejken_saf_bar_10_tt
+				scope:journal_entry ?= {
+					"scripted_bar_progress(ttb_storstrejken_leverage_bar)" <= 10
+				}
+			}
+		}
+		effect = {
+			ttb_storstrejken_cleanup = yes
+			add_modifier = {
+				name = ttb_saf_lockout_victory
+				years = 8
+			}
+			add_radicals = {
+				value = 0.08
+				pop_type = laborers
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			ttb_is_sweden_or_swedish_sca = no
+		}
+		effect = {
+			ttb_storstrejken_cleanup = yes
+		}
+	}
+
+	weight = 90
 }
 
 swedish_iron_industry = {

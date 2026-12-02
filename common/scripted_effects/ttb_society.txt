@@ -1,0 +1,70 @@
+﻿# Scripted effects for Sweden Vertical 4 (Amerikafeber, Storstrejken, Saltsjöbaden)
+
+ttb_apply_saltsjobadsavtalet_amendment = {
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_right_to_associate
+				has_law = law_type:law_corporatized_unions
+				has_law = law_type:law_factory_councils
+			}
+			ttb_has_saltsjobadsavtalet = no
+		}
+		if = {
+			limit = { exists = ig:ig_trade_unions }
+			ig:ig_trade_unions = { save_scope_as = ttb_saltsjobadsavtalet_sponsor }
+		}
+		else_if = {
+			limit = { exists = ig:ig_industrialists }
+			ig:ig_industrialists = { save_scope_as = ttb_saltsjobadsavtalet_sponsor }
+		}
+		else = {
+			ordered_interest_group = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = ttb_saltsjobadsavtalet_sponsor
+			}
+		}
+		if = {
+			limit = { exists = scope:ttb_saltsjobadsavtalet_sponsor }
+			active_law:lawgroup_labour_associations ?= {
+				add_amendment = {
+					type = ttb_amendment_saltsjobadsavtalet
+					sponsor = scope:ttb_saltsjobadsavtalet_sponsor
+					cooldown = 60
+				}
+			}
+		}
+	}
+}
+
+ttb_amerikafeber_cleanup = {
+	if = {
+		limit = { has_variable = ttb_amerikafeber_months }
+		remove_variable = ttb_amerikafeber_months
+	}
+	if = {
+		limit = { has_variable = ttb_ticket_agents_fired }
+		remove_variable = ttb_ticket_agents_fired
+	}
+	if = {
+		limit = { has_variable = ttb_egnahem_enacted }
+		remove_variable = ttb_egnahem_enacted
+	}
+	if = {
+		limit = { has_variable = ttb_emigration_commission_done }
+		remove_variable = ttb_emigration_commission_done
+	}
+}
+
+ttb_storstrejken_cleanup = {
+	if = {
+		limit = { has_variable = ttb_storstrejken_months }
+		remove_variable = ttb_storstrejken_months
+	}
+	if = {
+		limit = { has_variable = ttb_storstrejken_mediation_count }
+		remove_variable = ttb_storstrejken_mediation_count
+	}
+}

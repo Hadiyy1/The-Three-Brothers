@@ -1518,4 +1518,235 @@ ttb_tullstriden_progress_bar = {
 	max_value = 100
 }
 
+# Vertical 4: Amerikafeber (Great Emigration Pressure)
+ttb_amerikafeber_progress_bar = {
+	name = "ttb_amerikafeber_progress_bar"
+	desc = "ttb_amerikafeber_progress_bar_desc"
+
+	default_bad = yes
+	is_inverted = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					state_region = {
+						has_harvest_condition = ttb_northern_frost_famine
+					}
+				}
+			}
+			add = {
+				desc = "ttb_amerikafeber_bar_famine_tt"
+				value = 1.5
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				average_sol_for_primary_cultures < 11
+			}
+			add = {
+				desc = "ttb_amerikafeber_bar_low_sol_tt"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law = law_type:law_tenant_farmers
+					has_law = law_type:law_serfdom
+				}
+			}
+			add = {
+				desc = "ttb_amerikafeber_bar_tenancy_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					ttb_has_estates_riksdag = yes
+					has_law = law_type:law_autocracy
+				}
+			}
+			add = {
+				desc = "ttb_amerikafeber_bar_closed_politics_tt"
+				value = 0.5
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				average_sol_for_primary_cultures >= 13
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_rising_sol_tt"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				average_sol_for_primary_cultures >= 15
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_high_sol_tt"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law = law_type:law_homesteading
+					has_law = law_type:law_commercialized_agriculture
+				}
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_land_reform_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ttb_has_competitive_franchise = yes
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_franchise_tt"
+				value = 0.5
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_variable = ttb_egnahem_enacted
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_egnahem_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_variable = ttb_stambanorna_completed
+			}
+			subtract = {
+				desc = "ttb_amerikafeber_bar_railways_tt"
+				value = 0.5
+			}
+		}
+	}
+
+	start_value = 40
+	min_value = 0
+	max_value = 100
+}
+
+# Vertical 4: Storstrejken (1909 General Strike — SAF Employers vs. LO Trade Unions)
+ttb_storstrejken_leverage_bar = {
+	name = "ttb_storstrejken_leverage_bar"
+	desc = "ttb_storstrejken_bar_left_desc"
+	second_desc = "ttb_storstrejken_bar_right_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_gold_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_gold_glow_line.dds"
+	marker = yes
+	left_icon = "gfx/interface/icons/law_icons/right_to_associate.dds"
+	right_icon = "gfx/interface/icons/law_icons/laissez_faire.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				ig:ig_trade_unions ?= { is_in_government = yes }
+			}
+			add = {
+				desc = "ttb_storstrejken_unions_gov_tt"
+				value = 1.25
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law = law_type:law_right_to_associate
+					has_law = law_type:law_factory_councils
+				}
+			}
+			add = {
+				desc = "ttb_storstrejken_right_to_associate_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				any_political_movement = {
+					OR = {
+						is_political_movement_type = movement_labor
+						is_political_movement_type = movement_socialist
+					}
+					political_movement_support >= 0.08
+				}
+			}
+			add = {
+				desc = "ttb_storstrejken_labor_movement_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ig:ig_industrialists ?= { is_in_government = yes }
+			}
+			subtract = {
+				desc = "ttb_storstrejken_industrialists_gov_tt"
+				value = 1.25
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law = law_type:law_anti_strike_laws
+					has_law = law_type:law_combination_acts
+				}
+			}
+			subtract = {
+				desc = "ttb_storstrejken_anti_strike_law_tt"
+				value = 0.75
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				has_modifier = ttb_storstrejken_civic_guard
+			}
+			subtract = {
+				desc = "ttb_storstrejken_civic_guard_tt"
+				value = 1.0
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				ttb_has_forsta_kammaren = yes
+			}
+			subtract = {
+				desc = "ttb_storstrejken_forsta_kammaren_tt"
+				value = 0.5
+			}
+		}
+	}
+
+	start_value = 50
+	min_value = 0
+	max_value = 100
+}
+
 

@@ -96,3 +96,35 @@ ttb_snille_pillar_elec_sgui = {
 		has_technology_researched = electrical_generation
 	}
 }
+
+ttb_folkhemmet_pillar_welfare_sgui = {
+	scope = country
+
+	is_valid = {
+		ttb_folkhemmet_pillar_welfare = yes
+	}
+}
+
+ttb_folkhemmet_pillar_labor_sgui = {
+	scope = country
+
+	is_valid = {
+		ttb_folkhemmet_pillar_labor = yes
+	}
+}
+
+ttb_folkhemmet_pillar_health_sgui = {
+	scope = country
+
+	is_valid = {
+		ttb_folkhemmet_pillar_health = yes
+	}
+}
+
+ttb_folkhemmet_pillar_schooling_sgui = {
+	scope = country
+
+	is_valid = {
+		ttb_folkhemmet_pillar_schooling = yes
+	}
+}

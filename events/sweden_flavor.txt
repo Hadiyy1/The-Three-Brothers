@@ -1384,8 +1384,28 @@ sweden_flavor.12 = {
 	type = country_event
 
 	title = sweden_flavor.12.t
-	desc = sweden_flavor.12.d
-	flavor = sweden_flavor.12.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_flavor.12.d_royal
+				trigger = { ttb_crown_is_royal_folkhemmet = yes }
+			}
+			triggered_desc = {
+				desc = sweden_flavor.12.d_republic
+				trigger = { country_has_monarchy_law = no }
+			}
+			desc = sweden_flavor.12.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_flavor.12.f_kohandeln
+				trigger = { has_variable = ttb_kohandeln_enacted }
+			}
+			desc = sweden_flavor.12.f
+		}
+	}
 
 	event_image = {
 		video = "europenorthamerica_london_center"
@@ -1396,18 +1416,70 @@ sweden_flavor.12 = {
 	duration = 3
 
 	trigger = {
-		
 	}
 
 	immediate = {
 	}
 
 	option = {
-		name = sweden_flavor.12.a
+		name = sweden_flavor.12.a_royal
+		trigger = {
+			ttb_crown_is_royal_folkhemmet = yes
+		}
 		default_option = yes
-		add_modifier = sweden_folkhemmet
+		ai_chance = { base = 10 }
+		add_modifier = ttb_folkhemmet_royal_paternalism
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_motala_labor_backlash
+				years = 4
+				is_decaying = yes
+			}
+		}
 		add_loyalists = {
 			value = 0.05
+			strata = lower
+		}
+	}
+
+	option = {
+		name = sweden_flavor.12.a_republic
+		trigger = {
+			ttb_crown_is_royal_folkhemmet = no
+			country_has_monarchy_law = no
+		}
+		default_option = yes
+		ai_chance = { base = 10 }
+		add_modifier = ttb_folkhemmet_republican_commonwealth
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_motala_employer_friction
+				years = 4
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
+		}
+	}
+
+	option = {
+		name = sweden_flavor.12.a
+		trigger = {
+			ttb_crown_is_royal_folkhemmet = no
+			country_has_monarchy_law = yes
+		}
+		default_option = yes
+		ai_chance = { base = 10 }
+		add_modifier = sweden_folkhemmet
+		add_loyalists = {
+			value = 0.03
+			pop_type = farmers
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
 		}
 	}
 }
@@ -2115,10 +2187,15 @@ sweden_flavor.22 = {
 	duration = 3
 
 	trigger = {
-		ttb_is_sweden_or_swedish_sca = yes
-		has_technology_researched = fractional_distillation
-		NOT = {
-			has_variable = ttb_swe_var_event_4
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				has_technology_researched = fractional_distillation
+				NOT = {
+					has_variable = ttb_swe_var_event_4
+				}
+			}
 		}
 	}
 
@@ -2129,7 +2206,35 @@ sweden_flavor.22 = {
 	option = {
 		name = sweden_flavor.22.a
 		default_option = yes
-		ai_chance = { base = 6 }
+		ai_chance = { base = 5 }
+		set_variable = ttb_folkrorelser_temperance
+		add_modifier = {
+			name = ttb_gothenburg_system_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 120
+				max = 1500
+			}
+		}
+		add_modifier = {
+			name = ttb_gothenburg_system
+			years = 6
+		}
+		add_loyalists = {
+			pop_type = laborers
+			value = 0.03
+		}
+		add_radicals = {
+			pop_type = shopkeepers
+			value = 0.03
+		}
+	}
+	option = {
+		name = sweden_flavor.22.b
+		ai_chance = { base = 3 }
+		set_variable = ttb_folkrorelser_temperance
 		add_modifier = {
 			name = sweden_temperance_revival
 			years = 5
@@ -2144,8 +2249,8 @@ sweden_flavor.22 = {
 		}
 	}
 	option = {
-		name = sweden_flavor.22.b
-		ai_chance = { base = 4 }
+		name = sweden_flavor.22.c
+		ai_chance = { base = 2 }
 		add_modifier = {
 			name = ttb_temperance_liberties
 			years = 5
@@ -2174,13 +2279,21 @@ sweden_flavor.23 = {
 	duration = 3
 
 	trigger = {
-		ttb_is_sweden_or_swedish_sca = yes
-		NOT = {
-			has_law = law_type:law_religious_schools
-		}
-		has_technology_researched = corporatism
-		NOT = {
-			has_variable = ttb_swe_var_event_5
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				NOT = {
+					has_law = law_type:law_religious_schools
+				}
+				OR = {
+					has_technology_researched = egalitarianism
+					game_date >= 1855.1.1
+				}
+				NOT = {
+					has_variable = ttb_swe_var_event_5
+				}
+			}
 		}
 	}
 
@@ -2191,18 +2304,38 @@ sweden_flavor.23 = {
 	option = {
 		name = sweden_flavor.23.a
 		default_option = yes
+		ai_chance = { base = 7 }
+		set_variable = ttb_folkrorelser_free_churches
 		add_modifier = {
 			name = sweden_lasare_movement
-			years = 4
-	    }
+			years = 5
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.04
+		}
+		ig:ig_devout ?= {
+			add_modifier = {
+				name = ttb_parish_school_autonomy
+				years = 3
+				is_decaying = yes
+			}
+		}
 	}
 	option = {
 		name = sweden_flavor.23.b
-			add_modifier = {
+		ai_chance = { base = 3 }
+		add_modifier = {
 			name = sweden_church_support
 			years = 4
-	    }
-
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.05
+		}
+		je:je_ttb_amerikafeber ?= {
+			add_progress = { value = 10 name = ttb_amerikafeber_progress_bar }
+		}
 	}
 }
 
@@ -2414,6 +2547,7 @@ sweden_flavor.26 = {
 		name = sweden_flavor.26.a
 		default_option = yes
 		ai_chance = { base = 7 }
+		set_variable = ttb_folkrorelser_education
 		add_modifier = {
 			name = ttb_parish_school_expenses
 			years = 5
@@ -2680,6 +2814,7 @@ sweden_flavor.31 = {
 		name = sweden_flavor.31.a
 		default_option = yes
 		ai_chance = { base = 7 }
+		set_variable = ttb_folkrorelser_labor
 		add_modifier = {
 			name = ttb_unions_recognized
 			years = 5
@@ -2741,6 +2876,7 @@ sweden_flavor.34 = {
 		name = sweden_flavor.34.a
 		default_option = yes
 		ai_chance = { base = 7 }
+		set_variable = ttb_folkrorelser_labor
 		add_modifier = {
 			name = ttb_strike_lockout_compact
 			years = 5
@@ -2798,6 +2934,7 @@ sweden_flavor.35 = {
 		name = sweden_flavor.35.a
 		default_option = yes
 		ai_chance = { base = 7 }
+		set_variable = ttb_folkrorelser_education
 		add_modifier = {
 			name = ttb_folkskola_modernized
 			years = 5
@@ -3831,6 +3968,620 @@ sweden_flavor.46 = {
 		add_radicals = {
 			pop_type = farmers
 			value = 0.04
+		}
+	}
+}
+
+# ==============================================================================
+# Vertical 4: Storsvagåret, Amerikafeber, Labor Wars & Kreuger Crash (.47-.54)
+# ==============================================================================
+
+# Storsvagåret: Bark Bread in the North (1867-1869)
+sweden_flavor.47 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.47.t
+	desc = sweden_flavor.47.d
+	flavor = sweden_flavor.47.f
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	trigger = {
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				game_date >= 1867.1.1
+				game_date <= 1875.1.1
+				owns_entire_state_region = STATE_NORRLAND
+				NOT = { has_variable = ttb_storsvagaret_fired }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = je_ttb_amerikafeber
+					has_inactive_journal_entry = je_ttb_amerikafeber
+					has_variable = ttb_amerikafeber_completed
+				}
+			}
+			add_journal_entry = { type = je_ttb_amerikafeber }
+		}
+		set_variable = ttb_storsvagaret_fired
+		s:STATE_NORRLAND ?= {
+			start_harvest_condition_with_params = {
+				type = ttb_northern_frost_famine
+				intensity = 4
+				duration = 730
+			}
+		}
+		if = {
+			limit = { owns_entire_state_region = STATE_SVEALAND }
+			s:STATE_SVEALAND ?= {
+				start_harvest_condition_with_params = {
+					type = ttb_northern_frost_famine
+					intensity = 3
+					duration = 540
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.47.a
+		default_option = yes
+		ai_chance = { base = 60 }
+		add_modifier = {
+			name = ttb_storsvagaret_relief_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 180
+				max = 2000
+			}
+		}
+		add_modifier = {
+			name = ttb_storsvagaret_relief_works
+			years = 3
+		}
+		je:je_ttb_amerikafeber ?= {
+			add_progress = { value = -5 name = ttb_amerikafeber_progress_bar }
+		}
+	}
+
+	option = {
+		name = sweden_flavor.47.b
+		ai_chance = { base = 25 }
+		add_modifier = {
+			name = ttb_storsvagaret_austerity
+			years = 4
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = peasants
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = farmers
+		}
+		je:je_ttb_amerikafeber ?= {
+			add_progress = { value = 15 name = ttb_amerikafeber_progress_bar }
+		}
+	}
+
+	option = {
+		name = sweden_flavor.47.c
+		ai_chance = { base = 15 }
+		add_modifier = {
+			name = ttb_storsvagaret_grain_requisition
+			years = 3
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = aristocrats
+		}
+	}
+}
+
+# Emigrationsutredningen: Gustav Sundbärg's Report
+sweden_flavor.48 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.48.t
+	desc = sweden_flavor.48.d
+	flavor = sweden_flavor.48.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = sweden_flavor.48.a
+		default_option = yes
+		ai_chance = { base = 55 }
+		add_modifier = {
+			name = ttb_emigration_report_agrarian
+			years = 6
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = farmers
+		}
+	}
+
+	option = {
+		name = sweden_flavor.48.b
+		ai_chance = { base = 45 }
+		add_modifier = {
+			name = ttb_emigration_report_industrial
+			years = 6
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = machinists
+		}
+	}
+}
+
+# Ticket Agents in Gothenburg
+sweden_flavor.49 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.49.t
+	desc = sweden_flavor.49.d
+	flavor = sweden_flavor.49.f
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		save_scope_as = migration_origin_country
+		c:USA ?= {
+			save_scope_as = usa_scope
+			if = {
+				limit = {
+					scope:migration_origin_country = {
+						any_primary_culture = {
+							culture_can_have_mass_migration_to_country = scope:usa_scope
+						}
+					}
+				}
+				random_scope_state = {
+					limit = {
+						OR = {
+							state_region = s:STATE_MINNESOTA
+							state_region = s:STATE_NEW_YORK
+							state_region = s:STATE_ILLINOIS
+						}
+						state_is_eligible_as_mass_migration_target = yes
+					}
+					save_scope_as = migration_target_state
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.49.a
+		default_option = yes
+		ai_chance = { base = 60 }
+		if = {
+			limit = { exists = scope:migration_target_state }
+			scope:migration_target_state = {
+				create_mass_migration = {
+					origin = scope:migration_origin_country
+					culture = cu:swedish
+				}
+			}
+		}
+		add_loyalists = {
+			value = 0.03
+			pop_type = shopkeepers
+		}
+		je:je_ttb_amerikafeber ?= {
+			add_progress = { value = 10 name = ttb_amerikafeber_progress_bar }
+		}
+	}
+
+	option = {
+		name = sweden_flavor.49.b
+		ai_chance = { base = 40 }
+		add_modifier = {
+			name = ttb_emigration_agents_curbed
+			years = 4
+		}
+		add_radicals = {
+			value = 0.06
+			strata = lower
+		}
+		je:je_ttb_amerikafeber ?= {
+			add_progress = { value = -10 name = ttb_amerikafeber_progress_bar }
+		}
+	}
+}
+
+# Homeward Bound: Amerikafeber Overcome
+sweden_flavor.50 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.50.t
+	desc = sweden_flavor.50.d
+	flavor = sweden_flavor.50.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	trigger = {
+	}
+
+	option = {
+		name = sweden_flavor.50.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_amerikafeber_overcome
+			years = 10
+		}
+		add_loyalists = {
+			value = 0.05
+			strata = lower
+		}
+	}
+}
+
+# The Sundsvall Sawmill Strike (1879)
+sweden_flavor.51 = {
+	type = country_event
+	placement = scope:norrland_strike_state
+
+	title = sweden_flavor.51.t
+	desc = sweden_flavor.51.d
+	flavor = sweden_flavor.51.f
+
+	event_image = {
+		video = "europenorthamerica_rich_and_poor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				NOT = { has_variable = ttb_swe_sundsvall_strike_fired }
+				s:STATE_NORRLAND ?= {
+					any_scope_state = {
+						owner = root
+						any_scope_building = {
+							is_building_type = building_logging_camp
+							level >= 5
+						}
+						OR = {
+							any_scope_pop = {
+								pop_employment_building = building_logging_camp
+								OR = {
+									pop_radical_fraction >= 0.12
+									standard_of_living < 11
+								}
+							}
+							ROOT = {
+								game_date >= 1879.1.1
+								has_variable = ttb_snilleindustri_timber
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = ttb_swe_sundsvall_strike_fired
+		s:STATE_NORRLAND ?= {
+			random_scope_state = {
+				limit = { owner = root }
+				save_scope_as = norrland_strike_state
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.51.a
+		default_option = yes
+		ai_chance = { base = 60 }
+		add_modifier = {
+			name = ttb_sundsvall_gunboats
+			years = 4
+		}
+		scope:norrland_strike_state ?= {
+			add_radicals_in_state = {
+				value = 0.10
+				pop_type = laborers
+			}
+		}
+		if = {
+			limit = { has_journal_entry = swedish_nordic_monarchy }
+			ttb_crown_gain_control = { AMOUNT = 10 }
+			ttb_crown_change_tension = { AMOUNT = 5 }
+		}
+	}
+
+	option = {
+		name = sweden_flavor.51.b
+		ai_chance = { base = 40 }
+		set_variable = ttb_labor_conciliation_precedent
+		add_modifier = {
+			name = ttb_sundsvall_mediation_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 120
+				max = 1600
+			}
+		}
+		add_modifier = {
+			name = ttb_sundsvall_strike_mediation
+			years = 4
+		}
+		scope:norrland_strike_state ?= {
+			add_loyalists_in_state = {
+				value = 0.06
+				pop_type = laborers
+			}
+		}
+	}
+}
+
+# Storstrejken: The Great General Strike (1909)
+sweden_flavor.52 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.52.t
+	desc = sweden_flavor.52.d
+	flavor = sweden_flavor.52.f
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				has_technology_researched = labor_movement
+				NOT = { has_variable = ttb_swe_storstrejken_fired }
+				OR = {
+					game_date >= 1909.1.1
+					AND = {
+						game_date >= 1900.1.1
+						any_scope_pop = {
+							pop_employment_building_group = bg_manufacturing
+							pop_radical_fraction >= 0.15
+						}
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = ttb_swe_storstrejken_fired
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = je_ttb_storstrejken
+					has_inactive_journal_entry = je_ttb_storstrejken
+				}
+			}
+			add_journal_entry = { type = je_ttb_storstrejken }
+		}
+	}
+
+	option = {
+		name = sweden_flavor.52.a
+		default_option = yes
+		ai_chance = { base = 60 }
+		if = {
+			limit = { has_variable = ttb_labor_conciliation_precedent }
+			je:je_ttb_storstrejken ?= {
+				add_progress = { value = 5 name = ttb_storstrejken_leverage_bar }
+			}
+		}
+		add_loyalists = {
+			value = 0.03
+			pop_type = machinists
+		}
+	}
+
+	option = {
+		name = sweden_flavor.52.b
+		ai_chance = { base = 40 }
+		je:je_ttb_storstrejken ?= {
+			add_progress = { value = -15 name = ttb_storstrejken_leverage_bar }
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = laborers
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_motala_employer_friction
+				years = 2
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# The Saltsjöbaden Accord (Negotiated End to Storstrejken)
+sweden_flavor.53 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.53.t
+	desc = sweden_flavor.53.d
+	flavor = sweden_flavor.53.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	trigger = {
+	}
+
+	option = {
+		name = sweden_flavor.53.a
+		default_option = yes
+		add_modifier = {
+			name = ttb_conciliation_compact
+			years = 8
+		}
+		add_loyalists = {
+			value = 0.05
+			pop_type = laborers
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = machinists
+		}
+	}
+}
+
+# The Kreuger Crash & Kohandeln Crossroads (1929-1934)
+sweden_flavor.54 = {
+	type = country_event
+	placement = root
+
+	title = sweden_flavor.54.t
+	desc = sweden_flavor.54.d
+	flavor = sweden_flavor.54.f
+
+	event_image = {
+		video = "unspecific_vandalized_storefront"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	duration = 3
+
+	trigger = {
+		OR = {
+			has_variable = ttb_debug_bypass_trigger
+			AND = {
+				ttb_is_sweden_or_swedish_sca = yes
+				has_technology_researched = macroeconomics
+				game_date >= 1929.1.1
+				NOT = { has_variable = ttb_swe_kreuger_crash_fired }
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = ttb_swe_kreuger_crash_fired
+	}
+
+	option = {
+		name = sweden_flavor.54.a
+		default_option = yes
+		ai_chance = { base = 60 }
+		set_variable = ttb_kohandeln_enacted
+		add_modifier = {
+			name = ttb_kohandeln_stimulus_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 250
+				max = 3000
+			}
+		}
+		add_modifier = {
+			name = ttb_kohandeln_crisis_pact
+			years = 6
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = farmers
+		}
+		add_loyalists = {
+			value = 0.04
+			pop_type = laborers
+		}
+	}
+
+	option = {
+		name = sweden_flavor.54.b
+		ai_chance = { base = 25 }
+		add_modifier = {
+			name = ttb_kreuger_austerity_slump
+			years = 5
+		}
+		add_radicals = {
+			value = 0.07
+			strata = lower
+		}
+	}
+
+	option = {
+		name = sweden_flavor.54.c
+		ai_chance = { base = 15 }
+		add_modifier = {
+			name = ttb_kreuger_state_receivership
+			years = 5
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = capitalists
 		}
 	}
 }

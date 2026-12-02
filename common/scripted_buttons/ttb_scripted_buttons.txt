@@ -1676,5 +1676,320 @@ ttb_stambanorna_charter_button = {
 	}
 }
 
+# Vertical 4: Amerikafeber — Egnahemsrörelsen (Own-Your-Home Smallholder Loans)
+ttb_amerikafeber_egnahem_button = {
+	name = "ttb_amerikafeber_egnahem_button"
+	desc = "ttb_amerikafeber_egnahem_button_desc"
+
+	visible = { always = yes }
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				ig:ig_rural_folk ?= { is_in_government = yes }
+			}
+			add = 10
+		}
+	}
+
+	possible = {
+		NOT = { has_variable = ttb_egnahem_enacted }
+		OR = {
+			game_date >= 1890.1.1
+			has_technology_researched = modern_sewerage
+			has_technology_researched = mutual_funds
+		}
+		is_at_war = no
+		in_default = no
+	}
+
+	effect = {
+		set_variable = ttb_egnahem_enacted
+		add_modifier = {
+			name = ttb_egnahem_loan_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2200
+			}
+		}
+		add_modifier = {
+			name = ttb_egnahem_homesteads
+			years = 8
+		}
+		custom_tooltip = {
+			text = ttb_amerikafeber_reduce_15_tt
+			scope:journal_entry ?= {
+				add_progress = { value = -15 name = ttb_amerikafeber_progress_bar }
+			}
+		}
+	}
+}
+
+# Vertical 4: Amerikafeber — Emigrationsutredningen (Sundbärg Emigration Commission)
+ttb_amerikafeber_commission_button = {
+	name = "ttb_amerikafeber_commission_button"
+	desc = "ttb_amerikafeber_commission_button_desc"
+
+	visible = { always = yes }
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				has_technology_researched = political_agitation
+			}
+			add = 10
+		}
+	}
+
+	possible = {
+		NOT = { has_variable = ttb_emigration_commission_done }
+		OR = {
+			game_date >= 1904.1.1
+			has_technology_researched = political_agitation
+		}
+	}
+
+	effect = {
+		set_variable = ttb_emigration_commission_done
+		add_modifier = {
+			name = ttb_emigration_commission
+			years = 5
+		}
+		custom_tooltip = {
+			text = ttb_amerikafeber_reduce_15_tt
+			scope:journal_entry ?= {
+				add_progress = { value = -15 name = ttb_amerikafeber_progress_bar }
+			}
+		}
+		trigger_event = { id = sweden_flavor.48 popup = yes }
+	}
+}
+
+# Vertical 4: Storstrejken — Royal Conciliation Board
+ttb_storstrejken_mediate_button = {
+	name = "ttb_storstrejken_mediate_button"
+	desc = "ttb_storstrejken_mediate_button_desc"
+
+	visible = { always = yes }
+	cooldown = { months = 6 }
+
+	ai_chance = {
+		value = 6
+		if = {
+			limit = { has_variable = ttb_labor_conciliation_precedent }
+			add = 8
+		}
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = ttb_storstrejken_below_2_mediations_tt
+			has_variable = ttb_storstrejken_mediation_count
+			var:ttb_storstrejken_mediation_count < 2
+		}
+	}
+
+	effect = {
+		change_variable = { name = ttb_storstrejken_mediation_count add = 1 }
+		if = {
+			limit = { has_variable = ttb_labor_conciliation_precedent }
+			add_modifier = {
+				name = ttb_storstrejken_conciliation_expenses
+				years = 2
+				multiplier = {
+					value = gdp
+					divide = 22000
+					min = 150
+					max = 1800
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = ttb_storstrejken_conciliation_expenses
+				years = 2
+				multiplier = {
+					value = gdp
+					divide = 15000
+					min = 250
+					max = 2600
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ttb_storstrejken_nudge_center_tt
+			scope:journal_entry ?= {
+				if = {
+					limit = { "scripted_bar_progress(ttb_storstrejken_leverage_bar)" > 50 }
+					add_progress = { value = -10 name = ttb_storstrejken_leverage_bar }
+				}
+				else = {
+					add_progress = { value = 10 name = ttb_storstrejken_leverage_bar }
+				}
+			}
+		}
+	}
+}
+
+# Vertical 4: Storstrejken — Mobilize Civic Guard (Frivilliga Skyddskårer)
+ttb_storstrejken_civic_guard_button = {
+	name = "ttb_storstrejken_civic_guard_button"
+	desc = "ttb_storstrejken_civic_guard_button_desc"
+
+	visible = { always = yes }
+	cooldown = { years = 1 }
+
+	ai_chance = {
+		value = 2
+		if = {
+			limit = {
+				OR = {
+					ig:ig_industrialists ?= { is_in_government = yes }
+					ttb_has_forsta_kammaren = yes
+				}
+			}
+			add = 6
+		}
+		if = {
+			limit = {
+				ig:ig_trade_unions ?= { is_in_government = yes }
+			}
+			add = -10
+		}
+	}
+
+	possible = {
+		authority >= 50
+		NOT = { has_modifier = ttb_storstrejken_civic_guard }
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ttb_storstrejken_shift_saf_20_tt
+			scope:journal_entry ?= {
+				add_progress = { value = -20 name = ttb_storstrejken_leverage_bar }
+			}
+		}
+		add_modifier = {
+			name = ttb_storstrejken_civic_guard
+			years = 3
+		}
+		add_radicals = {
+			value = 0.08
+			pop_type = laborers
+		}
+		if = {
+			limit = { has_journal_entry = swedish_nordic_monarchy }
+			ttb_crown_gain_control = { AMOUNT = 10 }
+			ttb_crown_change_tension = { AMOUNT = 5 }
+		}
+	}
+}
+
+# Vertical 4: Folkhemmet — Open Saltsjöbaden Conference
+ttb_folkhemmet_saltsjobaden_button = {
+	name = "ttb_folkhemmet_saltsjobaden_button"
+	desc = "ttb_folkhemmet_saltsjobaden_button_desc"
+
+	visible = {
+		ttb_has_saltsjobadsavtalet = no
+	}
+
+	ai_chance = {
+		value = 10
+	}
+
+	possible = {
+		is_at_war = no
+		in_default = no
+		has_technology_researched = labor_movement
+		OR = {
+			has_law = law_type:law_right_to_associate
+			has_law = law_type:law_corporatized_unions
+			has_law = law_type:law_factory_councils
+		}
+		OR = {
+			ig:ig_trade_unions ?= { is_in_government = yes }
+			ig:ig_industrialists ?= { is_in_government = yes }
+		}
+	}
+
+	effect = {
+		ttb_apply_saltsjobadsavtalet_amendment = yes
+		add_modifier = {
+			name = ttb_saltsjobaden_talks_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 150
+				max = 1800
+			}
+		}
+	}
+}
+
+# Vertical 4: Folkhemmet — Barnrikehus & Myrdal Housing Program
+ttb_folkhemmet_myrdal_housing_button = {
+	name = "ttb_folkhemmet_myrdal_housing_button"
+	desc = "ttb_folkhemmet_myrdal_housing_button_desc"
+
+	visible = {
+		NOT = { has_variable = ttb_barnrikehus_enacted }
+	}
+
+	ai_chance = {
+		value = 10
+	}
+
+	possible = {
+		is_at_war = no
+		in_default = no
+		OR = {
+			has_technology_researched = modern_sewerage
+			has_technology_researched = socialism
+		}
+	}
+
+	effect = {
+		set_variable = ttb_barnrikehus_enacted
+		if = {
+			limit = { has_variable = ttb_kohandeln_enacted }
+			add_modifier = {
+				name = ttb_barnrikehus_expenses
+				years = 5
+				multiplier = {
+					value = gdp
+					divide = 24000
+					min = 150
+					max = 1800
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = ttb_barnrikehus_expenses
+				years = 5
+				multiplier = {
+					value = gdp
+					divide = 18000
+					min = 200
+					max = 2400
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_folkhemmet_barnrikehus
+			years = 10
+		}
+	}
+}
+
 
 

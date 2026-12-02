@@ -53,6 +53,10 @@ sweden_monthly_pulse = {
         sweden_flavor.34
         sweden_flavor.35
         sweden_flavor.36
+        sweden_flavor.47
+        sweden_flavor.51
+        sweden_flavor.52
+        sweden_flavor.54
 	}
 }
 
@@ -187,6 +191,7 @@ on_law_activated = {
 		ttb_on_law_activated_lika_arvsratt
 		ttb_on_law_activated_lika_arvsratt_reverted
 		ttb_on_law_activated_forsta_kammaren
+		ttb_on_law_activated_saltsjobadsavtalet
 	}
 }
 
@@ -337,6 +342,7 @@ on_amendment_repealed = {
 		ttb_on_amendment_repealed_kalmar
 		ttb_on_amendment_repealed_lika_arvsratt
 		ttb_on_amendment_repealed_forsta_kammaren
+		ttb_on_amendment_repealed_saltsjobadsavtalet
 	}
 }
 
@@ -396,6 +402,84 @@ ttb_on_amendment_repealed_forsta_kammaren = {
 		add_radicals = {
 			value = 0.08
 			pop_type = aristocrats
+		}
+	}
+}
+
+ttb_on_law_activated_saltsjobadsavtalet = {
+	trigger = {
+		OR = {
+			type = law_type:law_right_to_associate
+			type = law_type:law_corporatized_unions
+			type = law_type:law_factory_councils
+			type = law_type:law_anti_strike_laws
+			type = law_type:law_combination_acts
+			type = law_type:law_guild_system
+		}
+		owner ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			has_variable = ttb_saltsjobadsavtalet_enacted
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					type = law_type:law_right_to_associate
+					type = law_type:law_corporatized_unions
+					type = law_type:law_factory_councils
+				}
+			}
+			owner = {
+				ttb_apply_saltsjobadsavtalet_amendment = yes
+			}
+		}
+		else = {
+			owner = {
+				remove_variable = ttb_saltsjobadsavtalet_enacted
+				if = {
+					limit = { has_variable = ttb_folkhemmet_labor_peace }
+					remove_variable = ttb_folkhemmet_labor_peace
+				}
+				ig:ig_trade_unions ?= {
+					add_modifier = {
+						name = ttb_saltsjobaden_broken_backlash
+						years = 5
+						is_decaying = yes
+					}
+				}
+				add_radicals = {
+					value = 0.08
+					pop_type = laborers
+				}
+			}
+		}
+	}
+}
+
+ttb_on_amendment_repealed_saltsjobadsavtalet = {
+	trigger = {
+		has_variable = ttb_saltsjobadsavtalet_enacted
+		scope:amendment ?= {
+			amendment_type:ttb_amendment_saltsjobadsavtalet ?= this.type
+		}
+	}
+	effect = {
+		remove_variable = ttb_saltsjobadsavtalet_enacted
+		if = {
+			limit = { has_variable = ttb_folkhemmet_labor_peace }
+			remove_variable = ttb_folkhemmet_labor_peace
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_saltsjobaden_broken_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			value = 0.06
+			pop_type = laborers
 		}
 	}
 }

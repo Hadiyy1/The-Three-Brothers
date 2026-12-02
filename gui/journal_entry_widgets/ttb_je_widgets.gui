@@ -543,3 +543,98 @@ flowcontainer = {
 		}
 	}
 }
+
+### WIDGET: Folkhemmet 4-Pillar Live Checklist
+flowcontainer = {
+	name = "widget_ttb_folkhemmet_pillars"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	spacing = 3
+	margin = { 0 6 }
+
+	divider_clean = {}
+
+	widget = {
+		size = { @ttb_widget_width 24 }
+
+		textbox = {
+			size = { 100% 100% }
+			align = nobaseline
+			fontsize = 16
+			text = "ttb_widget_folkhemmet_pillars_header"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_folkhemmet_welfare_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_folkhemmet_pillar_welfare_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_folkhemmet_pillar_welfare_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/institution_icons/social_security.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_folkhemmet_welfare"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_folkhemmet_labor_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_folkhemmet_pillar_labor_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_folkhemmet_pillar_labor_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/institution_icons/workplace_safety.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_folkhemmet_labor"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_folkhemmet_health_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_folkhemmet_pillar_health_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_folkhemmet_pillar_health_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/institution_icons/health_service.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_folkhemmet_health"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_folkhemmet_schooling_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_folkhemmet_pillar_schooling_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_folkhemmet_pillar_schooling_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/institution_icons/schools.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_folkhemmet_schooling"
+		}
+	}
+}

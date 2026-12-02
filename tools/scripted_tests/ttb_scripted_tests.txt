@@ -148,4 +148,34 @@ tests = {
 			game_date > "1910.1.1"
 		}
 	}
+
+	SWE_amerikafeber_not_stuck_at_end = {
+		acceptable_fail_rate = 0.15
+		success = {
+			game_date >= "1915.1.1"
+			OR = {
+				c:SWE ?= {
+					NOT = { has_journal_entry = je_ttb_amerikafeber }
+					OR = {
+						has_variable = ttb_amerikafeber_completed
+						average_sol_for_primary_cultures >= 14
+					}
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						NOT = { has_journal_entry = je_ttb_amerikafeber }
+						OR = {
+							has_variable = ttb_amerikafeber_completed
+							average_sol_for_primary_cultures >= 14
+						}
+					}
+				}
+			}
+		}
+		fail = {
+			game_date > "1920.1.1"
+		}
+	}
 }

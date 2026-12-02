@@ -2048,3 +2048,230 @@ ttb_lika_arvsratt_repealed_backlash = {
 	interest_group_approval_add = -3
 }
 
+# ==============================================================================
+# Vertical 4: Storsvagåret, Amerikafeber, Labor Wars, Kreuger & Folkhemmet
+# ==============================================================================
+
+ttb_storsvagaret_relief_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_storsvagaret_relief_works = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_mortality_mult = -0.02
+	state_construction_mult = 0.05
+}
+
+ttb_storsvagaret_austerity = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_radicals_from_political_movements_mult = 0.10
+	state_migration_pull_mult = -0.15
+}
+
+ttb_storsvagaret_grain_requisition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_rural_folk_approval_add = -3
+	interest_group_ig_landowners_approval_add = -2
+	state_peasants_consumption_multiplier_add = -0.02
+}
+
+ttb_amerikafeber_scaling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_migration_pull_mult = -0.35
+	state_birth_rate_mult = -0.05
+	state_radicals_from_political_movements_mult = 0.10
+}
+
+ttb_egnahem_loan_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_egnahem_homesteads = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_lower_strata_standard_of_living_add = 0.5
+	state_migration_pull_mult = 0.15
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+ttb_emigration_commission = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_society_tech_spread_mult = 0.05
+	state_pop_qualifications_mult = 0.05
+}
+
+ttb_emigration_report_agrarian = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_landowners_approval_add = -2
+}
+
+ttb_emigration_report_industrial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -2
+}
+
+ttb_emigration_agents_curbed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -25
+	state_radicals_from_political_movements_mult = 0.05
+}
+
+ttb_amerikafeber_overcome = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_standard_of_living_add = 0.5
+	country_loyalists_from_legitimacy_mult = 0.10
+}
+
+ttb_amerikafeber_demographic_scar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_birth_rate_mult = -0.04
+	state_migration_pull_mult = -0.10
+}
+
+ttb_gothenburg_system_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_gothenburg_system = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.03
+	state_lower_strata_standard_of_living_add = 0.4
+	interest_group_ig_devout_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+ttb_sundsvall_gunboats = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_group_bg_logging_throughput_add = -0.10
+	state_pop_support_movement_labor_mult = 0.15
+}
+
+ttb_sundsvall_mediation_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_sundsvall_strike_mediation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_logging_throughput_add = 0.05
+	interest_group_ig_trade_unions_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -2
+}
+
+ttb_storstrejken_disruption = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.18
+	state_construction_mult = -0.12
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+ttb_storstrejken_conciliation_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_storstrejken_civic_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_add = -25
+	state_pop_support_movement_socialist_mult = 0.15
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_industrialists_approval_add = 2
+}
+
+ttb_saf_lockout_victory = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.10
+	interest_group_ig_industrialists_approval_add = 3
+	interest_group_ig_trade_unions_approval_add = -3
+	state_pop_support_movement_socialist_mult = 0.10
+}
+
+ttb_lo_strike_victory = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_lower_strata_standard_of_living_add = 0.5
+	interest_group_ig_trade_unions_approval_add = 3
+	interest_group_ig_trade_unions_pol_str_mult = 0.10
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+ttb_saltsjobaden_broken_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -4
+}
+
+ttb_conciliation_compact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.04
+	state_radicals_from_political_movements_mult = -0.05
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+ttb_kohandeln_stimulus_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_kohandeln_crisis_pact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.08
+	building_group_bg_agriculture_throughput_add = 0.05
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = 2
+}
+
+ttb_kreuger_austerity_slump = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_loan_interest_rate_mult = -0.05
+	building_group_bg_manufacturing_throughput_add = -0.08
+	state_radicals_from_political_movements_mult = 0.10
+}
+
+ttb_kreuger_state_receivership = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+	country_authority_mult = 0.05
+	interest_group_ig_industrialists_approval_add = -2
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+ttb_saltsjobaden_talks_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_barnrikehus_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_folkhemmet_barnrikehus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_birth_rate_mult = 0.05
+	state_mortality_mult = -0.03
+	state_lower_strata_standard_of_living_add = 0.4
+}
+
+ttb_folkhemmet_royal_paternalism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_lower_strata_standard_of_living_add = 0.5
+	country_legitimacy_headofstate_add = 5
+	country_authority_mult = 0.05
+	country_institution_size_change_speed_mult = 0.10
+}
+
+ttb_folkhemmet_republican_commonwealth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_lower_strata_standard_of_living_add = 0.5
+	country_legitimacy_base_add = 5
+	state_education_access_add = 0.05
+	country_institution_size_change_speed_mult = 0.10
+}
+

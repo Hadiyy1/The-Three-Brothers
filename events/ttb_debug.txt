@@ -1464,4 +1464,183 @@ ttb_debug.45 = {
 	}
 }
 
+# Vertical 4: Storsvagåret Frost Harvest Condition & Amerikafeber JE Showcase
+ttb_debug.46 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = { name = ttb_debug_bypass_trigger days = 5 }
+		if = {
+			limit = { has_variable = ttb_storsvagaret_fired }
+			remove_variable = ttb_storsvagaret_fired
+		}
+		if = {
+			limit = { has_variable = ttb_amerikafeber_completed }
+			remove_variable = ttb_amerikafeber_completed
+		}
+		trigger_event = { id = sweden_flavor.47 popup = yes }
+	}
+}
+
+# Vertical 4: Sundsvall Sawmill Strike & Storstrejken Leverage Bar Showcase
+ttb_debug.47 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = { name = ttb_debug_bypass_trigger days = 5 }
+		if = {
+			limit = { NOT = { has_technology_researched = labor_movement } }
+			add_technology_researched = labor_movement
+		}
+		if = {
+			limit = { has_variable = ttb_swe_sundsvall_strike_fired }
+			remove_variable = ttb_swe_sundsvall_strike_fired
+		}
+		if = {
+			limit = { has_variable = ttb_swe_storstrejken_fired }
+			remove_variable = ttb_swe_storstrejken_fired
+		}
+		trigger_event = { id = sweden_flavor.51 popup = yes }
+		trigger_event = { id = sweden_flavor.52 days = 1 popup = yes }
+	}
+}
+
+# Vertical 4: Kreuger Crash & Folkrörelserna Showcase
+ttb_debug.48 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = { name = ttb_debug_bypass_trigger days = 5 }
+		if = {
+			limit = { NOT = { has_technology_researched = macroeconomics } }
+			add_technology_researched = macroeconomics
+		}
+		if = {
+			limit = { has_variable = ttb_swe_kreuger_crash_fired }
+			remove_variable = ttb_swe_kreuger_crash_fired
+		}
+		if = {
+			limit = { has_variable = ttb_swe_var_event_4 }
+			remove_variable = ttb_swe_var_event_4
+		}
+		if = {
+			limit = { has_variable = ttb_swe_var_event_5 }
+			remove_variable = ttb_swe_var_event_5
+		}
+		trigger_event = { id = sweden_flavor.54 popup = yes }
+		trigger_event = { id = sweden_flavor.22 days = 1 popup = yes }
+		trigger_event = { id = sweden_flavor.23 days = 2 popup = yes }
+	}
+}
+
+# Vertical 4: Unlock Folkhemmet JE with 4-Pillar Custom Widget & Saltsjöbaden Button
+ttb_debug.49 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_folkhemmet_completed }
+			remove_variable = ttb_folkhemmet_completed
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = swedish_folkhemmet
+					has_inactive_journal_entry = swedish_folkhemmet
+				}
+			}
+			add_journal_entry = { type = swedish_folkhemmet }
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = socialism } }
+			add_technology_researched = socialism
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = human_rights } }
+			add_technology_researched = human_rights
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = labor_movement } }
+			add_technology_researched = labor_movement
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = modern_sewerage } }
+			add_technology_researched = modern_sewerage
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = dialectics } }
+			add_technology_researched = dialectics
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_wage_subsidies
+					has_law = law_type:law_old_age_pension
+				}
+			}
+			activate_law = law_type:law_old_age_pension
+		}
+		if = {
+			limit = { NOT = { has_law = law_type:law_worker_protections } }
+			activate_law = law_type:law_worker_protections
+		}
+		if = {
+			limit = { NOT = { has_law = law_type:law_public_schools } }
+			activate_law = law_type:law_public_schools
+		}
+		if = {
+			limit = { NOT = { has_law = law_type:law_compulsory_primary_school } }
+			activate_law = law_type:law_compulsory_primary_school
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_right_to_associate
+					has_law = law_type:law_corporatized_unions
+					has_law = law_type:law_factory_councils
+				}
+			}
+			activate_law = law_type:law_right_to_associate
+		}
+		if = {
+			limit = {
+				NOR = {
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					ig:ig_industrialists ?= { is_in_government = yes }
+				}
+			}
+			ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		}
+		set_variable = ttb_folkrorelser_temperance
+		set_variable = ttb_folkrorelser_labor
+		set_institution_investment_level = {
+			institution = institution_social_security
+			level = 4
+		}
+		set_institution_investment_level = {
+			institution = institution_schools
+			level = 4
+		}
+	}
+}
+
+# Vertical 4: Crown-Reactive Folkhemmet Finale Showcase (sweden_flavor.12)
+ttb_debug.50 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		trigger_event = { id = sweden_flavor.12 popup = yes }
+	}
+}
+
 

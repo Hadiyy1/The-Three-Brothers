@@ -1,0 +1,78 @@
+﻿# Scripted triggers for Sweden Vertical 4 (Folkrörelser, Labor, Folkhemmet & Saltsjöbaden)
+
+ttb_has_saltsjobadsavtalet = {
+	active_law:lawgroup_labour_associations ?= {
+		has_amendment = amendment_type:ttb_amendment_saltsjobadsavtalet
+	}
+}
+
+ttb_has_folkrorelser_foundation = {
+	OR = {
+		has_variable = ttb_folkrorelser_temperance
+		has_variable = ttb_folkrorelser_free_churches
+		has_variable = ttb_folkrorelser_education
+		has_variable = ttb_folkrorelser_labor
+	}
+}
+
+ttb_folkhemmet_pillar_welfare = {
+	OR = {
+		has_law_or_variant = law_type:law_wage_subsidies
+		has_law_or_variant = law_type:law_old_age_pension
+	}
+	institution_investment_level = {
+		institution = institution_social_security
+		value >= 4
+	}
+}
+
+ttb_folkhemmet_pillar_labor = {
+	OR = {
+		ttb_has_saltsjobadsavtalet = yes
+		AND = {
+			has_law_or_variant = law_type:law_worker_protections
+			institution_investment_level = {
+				institution = institution_workplace_safety
+				value >= 3
+			}
+			OR = {
+				has_variable = ttb_folkhemmet_labor_peace
+				has_variable = ttb_folkrorelser_labor
+			}
+		}
+	}
+}
+
+ttb_folkhemmet_pillar_health = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_public_health_insurance
+			institution_investment_level = {
+				institution = institution_health_system
+				value >= 3
+			}
+		}
+		AND = {
+			has_variable = ttb_barnrikehus_enacted
+			average_sol_for_primary_cultures >= 15
+		}
+	}
+}
+
+ttb_folkhemmet_pillar_schooling = {
+	has_law_or_variant = law_type:law_public_schools
+	institution_investment_level = {
+		institution = institution_schools
+		value >= 4
+	}
+	ttb_has_folkrorelser_foundation = yes
+}
+
+ttb_crown_is_royal_folkhemmet = {
+	country_has_monarchy_law = yes
+	OR = {
+		has_modifier = ttb_bernadotte_sovereign_crown
+		has_modifier = ttb_bernadotte_martial_crown
+		has_law = law_type:law_social_monarchy
+	}
+}

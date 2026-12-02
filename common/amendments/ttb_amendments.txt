@@ -433,3 +433,58 @@ ttb_amendment_forsta_kammaren = {
 	amendment_activism_multiplier = 0.75
 }
 
+# The 1938 Saltsjöbaden Agreement (Saltsjöbadsavtalet): basic labor-market compact
+# establishing collective bargaining, industrial peace, and bipartisan wage mediation.
+ttb_amendment_saltsjobadsavtalet = {
+
+	parent = law_right_to_associate
+
+	allowed_laws = {
+		law_right_to_associate
+		law_corporatized_unions
+		law_factory_councils
+	}
+
+	modifier = {
+		building_group_bg_manufacturing_throughput_add = 0.08
+		state_radicals_from_political_movements_mult = -0.10
+		state_lower_strata_standard_of_living_add = 0.5
+		country_loyalists_from_legitimacy_mult = 0.10
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+		has_technology_researched = labor_movement
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_industrialists
+		}
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_activate = {
+		set_variable = ttb_saltsjobadsavtalet_enacted
+		set_variable = ttb_folkhemmet_labor_peace
+	}
+
+	amendment_activism_multiplier = 0.25
+}
+

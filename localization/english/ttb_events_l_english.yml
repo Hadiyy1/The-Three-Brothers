@@ -181,9 +181,14 @@
  sweden_flavor.11.c: "Grant Bergslagen and Norrland leases to private mining syndicates."
 
  sweden_flavor.12.t: "The Vision of Folkhemmet"
- sweden_flavor.12.d: "As Sweden rapidly modernizes, a profound new vision is gaining traction: the #yellow Folkhemmet – The People's Home#!. This concept transcends mere political rhetoric; it is a pledge to forge a society founded on collective solidarity, robust social equality, and shared welfare. It promises that every citizen, regardless of their origin or standing, will live in security and contribute meaningfully to the common good, creating a truly unified and prosperous nation."
- sweden_flavor.12.f: "The foundation for a truly just and prosperous society is being laid, brick by brick, by the collective will and shared purpose of our people."
+ sweden_flavor.12.d: "From the floor of the Riksdag, Sweden's social compact reaches maturity under #yellow Folkhemmet#!—the People's Home. Old-age pensions, sunlit #yellow barnrikehus#! apartments, collective wage boards from #yellow Saltsjöbaden#!, and universal #yellow Folkskola#! education weave former rivals of farm, factory, and crown into one shared household."
+ sweden_flavor.12.d_royal: "Guided from Stockholm Palace rather than party caucuses, the King's ministers proclaim a conservative, paternalist #yellow Folkhemmet#!. Rather than surrender the realm to class war, the Bernadotte Crown binds royal prestige directly to worker pensions, housing, and industrial peace."
+ sweden_flavor.12.d_republic: "Without crown or upper-house veto, the #yellow Swedish Republic#! inaugurates #yellow Folkhemmet#! as an egalitarian citizen commonwealth—pairing trade-union collective bargaining with universal pensions, public clinics, and free mass schooling."
+ sweden_flavor.12.f: "\"The good home knows no privileged or stepchildren, no favorites and no outcasts.\""
+ sweden_flavor.12.f_kohandeln: "Built atop the 1933 #yellow Kohandeln#! red-green crisis pact between smallholders and labor, the People's Home endures the storms of the twentieth century."
  sweden_flavor.12.a: "Commit to Building the People's Home!"
+ sweden_flavor.12.a_royal: "Proclaim the Royal Welfare Commonwealth!"
+ sweden_flavor.12.a_republic: "Inaugurate the Citizen Commonwealth!"
 
  sweden_flavor.14.t: "The Green Gold Reckoning"
  sweden_flavor.14.d: "From the Gulf of Bothnia to London's Thames docks, #yellow Norrland#! timber commands premium prices—yet farsighted industrialists warn that shipping rough-sawn deals leaves the richest profit abroad. Joinery works demand fine furniture capacity, while chemists point to a bold new frontier: #blue chemical wood-pulp and sulfite paper mills#! fed by Sweden's spruce forests and roaring rivers."
@@ -231,8 +236,9 @@
  sweden_flavor.22.t: "The Sober Call: A Nation's Conscience Stirred"
  sweden_flavor.22.d: "From the pulpits to the public squares, a powerful movement is sweeping across #yellow Sweden#!: the call for #yellow temperance#!. Advocates decry the devastating effects of alcohol on families, productivity, and moral fiber, urging for strict regulation or even prohibition. This moral crusade is particularly strong among the #light_green rural populace#! and the devout, but faces opposition from those who see it as an infringement on personal liberties or a threat to state revenue. The nation faces a choice between social reform and individual freedom."
  sweden_flavor.22.f: "A sober gaze turns upon a society grappling with its vices, seeking a path to national betterment."
- sweden_flavor.22.a: "Embrace the Temperance Cause!"
- sweden_flavor.22.b: "Uphold Personal Liberties!"
+ sweden_flavor.22.a: "Establish the Gothenburg System (municipal alcohol trusts)."
+ sweden_flavor.22.b: "Embrace the IOGT Temperance Societies!"
+ sweden_flavor.22.c: "Defend Tavern Liberties & Crown Liquor Excise!"
 
  sweden_flavor.23.t: "The Fires of Faith: Läsare Movement Resurgence"
  sweden_flavor.23.d: "A wave of #white spiritual fervor#! is once again sweeping through parts of #yellow Sweden#!, particularly in #light_green rural#! and #blue northern regions#!. The #yellow Läsare (Reader)#! Movement, with its emphasis on personal piety, direct interpretation of scripture, and lay preaching, is seeing a significant resurgence. This renewed religious zeal challenges the established authority of the #white State Church#! and can lead to the formation of new free churches or an increased focus on moralistic values. While it may strengthen the Devout, it could also cause friction within communities and pose questions about religious freedom and state control over faith."
@@ -867,5 +873,53 @@
  sweden_flavor.46.f: "\"Before the iron road, Uppsala and Malmö lived in different seasons,\" wrote an essayist on the Stockholm-Malmö express. \"Tonight the morning newspaper crosses two hundred miles before supper.\""
  sweden_flavor.46.a: "Anchor the rail network under Statens Järnvägar's public stewardship."
  sweden_flavor.46.b: "Charter private branch-line syndicates to knit the rural provinces."
+
+ sweden_flavor.47.t: "Storsvagåret: Bark Bread in the North"
+ sweden_flavor.47.d: "June sleet never gave way to summer across Norrland, and August frost blackened the potato fields before harvest. Up and down the river valleys, rural parishes are grinding pine inner-bark into #yellow barkbröd#! while emigrant brochures for Minnesota pass from cottage to cottage."
+ sweden_flavor.47.f: "\"First the lake stayed frozen past midsummer; then the rye stood white and hollow in September,\" a Västerbotten bailiff reported to Stockholm. \"Every parish road leads south toward the steamship quays.\""
+ sweden_flavor.47.a: "Fund emergency Nödhjälpsarbeten road and rail relief works."
+ sweden_flavor.47.b: "Leave parishes to austere poor relief and balanced budgets."
+ sweden_flavor.47.c: "Requisition southern manor grain reserves for northern relief."
+
+ sweden_flavor.48.t: "Emigrationsutredningen: Sundbärg's Inquiry"
+ sweden_flavor.48.d: "Statistician Gustav Sundbärg lays volumes of parish demographic tables before the Riksdag. Rural youth, his commission finds, do not flee Swedish soil out of wanderlust—they flee subdivided crofts, rigid tenancy, and low factory wages."
+ sweden_flavor.48.f: "\"Give a young cottar either twenty hectares of his own or an honest urban living, and the steamship lines will lose their best passengers,\" Sundbärg concluded."
+ sweden_flavor.48.a: "Prioritize rural land access and smallholder agricultural credit."
+ sweden_flavor.48.b: "Prioritize urban industrial growth and higher factory wages."
+
+ sweden_flavor.49.t: "Ticket Agents in Gothenburg"
+ sweden_flavor.49.d: "At Gothenburg's Masthugget quay, Allan and Cunard steamship agents hand prepaid American rail tickets straight to farmers stepping off the rural trains. Police prefects ask whether Stockholm should let the restless wave depart peacefully or clamp down on emigration recruiters."
+ sweden_flavor.49.f: "\"My brother cleared eighty acres near Red Wing in three years,\" a Småland carpenter told his neighbors outside the booking hall. \"What awaits my sons here but day-labor?\""
+ sweden_flavor.49.a: "Let the emigrant ships sail freely to Minnesota and New York."
+ sweden_flavor.49.b: "Crack down on foreign emigration agents and tighten passport checks."
+
+ sweden_flavor.50.t: "Homeward Bound: Amerikafeber Ebbs"
+ sweden_flavor.50.d: "For the first time in decades, passenger ledgers at Gothenburg and Malmö show seasoned mechanics and smallholders returning across the Atlantic. Rising wages, railways, and expanded homesteads have finally made Sweden a land worth staying to build."
+ sweden_flavor.50.f: "\"The letters home still speak of Minnesota harvests,\" observed Aftonbladet, \"but today their sons find work right here in Västerås, Kiruna, and Norrköping.\""
+ sweden_flavor.50.a: "Welcome Sweden's sons and daughters home."
+
+ sweden_flavor.51.t: "The Sundsvall Sawmill Strike"
+ sweden_flavor.51.d: "Along the timber booms of Sundsvall, five thousand sawmill hands and loggers have walked off the yards after timber barons cut wages at the height of the export season. Strike leaders camp peacefully on Åkroken meadow—demanding arbitration while mill owners telegraph Stockholm for warships."
+ sweden_flavor.51.f: "\"We ask neither charity nor revolution—only the pay promised when the ice broke,\" declared the strike committee before dragoons encircled the timber yards."
+ sweden_flavor.51.a: "Dispatch gunboats and dragoons to reopen the Sundsvall mills."
+ sweden_flavor.51.b: "Send a Royal Mediator to arbitrate wage floors with the strikers."
+
+ sweden_flavor.52.t: "Storstrejken: The Great General Strike"
+ sweden_flavor.52.d: "Following months of rolling employer lockouts led by SAF across pulp mills and machine shops, LO has called three hundred thousand Swedish workers out on a general strike. Rail yards, tramways, bakeries, and foundries stand silent from Malmö to Kiruna as capital and labor square off for supremacy."
+ sweden_flavor.52.f: "\"Not a wheel turns without our hands,\" read the LO manifesto posted beside closed factory gates—answered the same afternoon by SAF notices locking out every union hall in Stockholm."
+ sweden_flavor.52.a: "Hold the state neutral and urge negotiated conciliation."
+ sweden_flavor.52.b: "Back SAF's lockouts and warn strikers against disrupting public order."
+
+ sweden_flavor.53.t: "The Conciliation Compact"
+ sweden_flavor.53.d: "Exhausted by protracted deadlock, delegates of LO and SAF have met with the Royal Conciliation Board and signed a negotiated return-to-work compact. Both confederations preserve their bargaining rights, laying an early precedent for the later Saltsjöbaden settlement."
+ sweden_flavor.53.f: "\"Neither class broke the other; instead both sides stepped back from the brink to keep the mills turning,\" a union negotiator remarked as the ink dried."
+ sweden_flavor.53.a: "Ratify the Conciliation Compact!"
+
+ sweden_flavor.54.t: "The Kreuger Crash & Kohandeln Crossroads"
+ sweden_flavor.54.d: "Match-king Ivar Kreuger's financial empire has imploded in Paris, wiping out Stockholm bank reserves just as farm prices collapse and labor pickets clash at Ådalen. Agrarian deputies and Social-Democrats approach the podium with an unprecedented bargain—#yellow Kohandeln#!—trading farm price supports for public relief works."
+ sweden_flavor.54.f: "\"Let peasants sell their butter and workers earn a day's wage—that is the only budget that balances a nation,\" argued Per Albin Hansson across the committee table."
+ sweden_flavor.54.a: "Forge the Red-Green Kohandeln Pact: fund public works and farm supports."
+ sweden_flavor.54.b: "Defend gold-standard austerity and cut public relief."
+ sweden_flavor.54.c: "Impose Crown receivership on collapsed Kreuger syndicates."
 
 
