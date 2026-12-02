@@ -104,11 +104,13 @@ sweden_no_compromise_for_army = {
 sweden_mortala_verkstad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_manufacturing_throughput_add = 0.1
+	building_tooling_workshop_throughput_add = 0.05
 }
 
 sweden_good_glass_quality = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_glassworks_throughput_add = 0.1
+	state_export_advantage_mult = 0.05
 }
 
 sweden_sundsvall_timber = {
@@ -131,6 +133,7 @@ sweden_iron_production = {
 sweden_nobel_dynamite = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	building_explosives_factory_throughput_add = 0.1
+	building_group_bg_mining_throughput_add = 0.05
 	country_prestige_add = 20
 }
 
@@ -143,8 +146,9 @@ sweden_folkhemmet = {
 
 sweden_stockholm_exhibition = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	country_prestige_add = 30
+	country_prestige_add = 35
 	state_capitalists_investment_pool_efficiency_mult = 0.05
+	state_trade_advantage_mult = 0.05
 }
 
 sweden_railway_development = {
@@ -155,30 +159,37 @@ sweden_railway_development = {
 sweden_timber_export = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	building_group_bg_logging_throughput_add = 0.1
+	state_export_advantage_mult = 0.10
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -2
 }
 
 sweden_increased_furniture_manufactories = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_furniture_manufactory_throughput_add = 0.1
+	building_furniture_manufactory_throughput_add = 0.15
+	building_group_bg_light_industry_throughput_add = 0.05
 }
 
 sweden_trapatron = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_logging_throughput_add = 0.1
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -2
 }
 
 sweden_gothenburg = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	building_port_throughput_add = 0.1
 	building_shipyard_throughput_add = 0.05
+	state_trade_advantage_mult = 0.05
 }
 
 sweden_malmo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	building_group_bg_manufacturing_throughput_add = 0.05
 	building_port_throughput_add = 0.05
-	building_livestock_ranch_throughput_add = 0.05
-	building_rye_farm_throughput_add = 0.05
+	building_shipyard_throughput_add = 0.05
+	state_infrastructure_mult = 0.05
 }
 
 sweden_stockholm = {
@@ -216,6 +227,8 @@ sweden_church_support = {
 sweden_matchstick_boom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_manufacturing_throughput_add = 0.05
+	state_export_advantage_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 1
 }
 
 sweden_sundsvall_fire_modi = {
@@ -1690,6 +1703,276 @@ ttb_parliamentary_defense_act = {
 	unit_army_defense_mult = 0.05
 	country_legitimacy_base_add = 5
 	country_military_wages_mult = -0.05
+}
+
+# === Vertical 3: Industry, Cities & Snilleindustri ===
+
+ttb_norrland_log_driving_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_timber_upgrade_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_forestry_board_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_stambanorna_loan_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_city_gothenburg_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_city_malmo_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_city_stockholm_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_motala_expansion_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_glasriket_patronage_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_malmbanan_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_snilleindustri_grant_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_stockholm_expo_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_norrland_log_driving = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_logging_throughput_add = 0.10
+	state_infrastructure_mult = 0.10
+}
+
+ttb_sundsvall_sawmill_boom = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_logging_throughput_add = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -1
+}
+
+ttb_sundsvall_smallholder_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -2
+	state_radicals_from_political_movements_mult = -0.05
+}
+
+ttb_swedish_pulp_revolution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_paper_mill_throughput_add = 0.15
+	building_chemical_plant_throughput_add = 0.05
+}
+
+ttb_forestry_conservation_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_stambanorna_construction_push = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.05
+	building_railway_throughput_add = 0.15
+	interest_group_ig_industrialists_approval_add = 2
+}
+
+ttb_stambanorna_debt_grumbling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_urban_industrial_landowner_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_gothenburg_rail_workshops = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_motor_industry_throughput_add = 0.05
+	building_tooling_workshop_throughput_add = 0.05
+	state_infrastructure_mult = 0.10
+}
+
+ttb_malmo_agrarian_entrepot = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_rye_farm_throughput_add = 0.10
+	building_livestock_ranch_throughput_add = 0.10
+	building_port_throughput_add = 0.05
+}
+
+ttb_city_labor_grumbling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_stockholm_civic_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.10
+	state_pollution_reduction_health_mult = -0.10
+	state_infrastructure_mult = 0.10
+}
+
+ttb_statens_jarnvagar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_railway_throughput_add = 0.10
+	country_bureaucracy_mult = 0.05
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+ttb_private_branch_lines = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_infrastructure_mult = 0.05
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = -1
+}
+
+ttb_motala_steam_engines = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_shipyard_throughput_add = 0.10
+	building_motor_industry_throughput_add = 0.10
+	building_railway_throughput_add = 0.10
+}
+
+ttb_glasriket_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 15
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+}
+
+ttb_glasriket_industrial_kilns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_glassworks_throughput_add = 0.15
+	state_construction_mult = 0.05
+}
+
+ttb_malmbanan_narvik_line = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_infrastructure_mult = 0.15
+	state_export_advantage_mult = 0.15
+}
+
+ttb_malmbanan_lulea_line = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_steel_mill_throughput_add = 0.10
+	state_infrastructure_mult = 0.10
+}
+
+ttb_malmbanan_strategic_worry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_bergslagen_syndicate_lease = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = -2
+}
+
+ttb_snilleindustri_electrification = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_power_plant_throughput_add = 0.15
+	building_electrics_industry_throughput_add = 0.10
+}
+
+ttb_snilleindustri_export_trusts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_export_advantage_mult = 0.15
+	country_company_throughput_bonus_add = 0.05
+	country_prestige_mult = 0.10
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = -2
+}
+
+ttb_snilleindustri_kth_model = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.15
+	country_production_tech_spread_mult = 0.10
+	state_pop_qualifications_mult = 0.10
+	interest_group_ig_intelligentsia_approval_add = 2
+}
+
+ttb_snilleindustri_rail_synergy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 25
+	state_infrastructure_mult = 0.05
+}
+
+ttb_nobel_ordnance_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_explosives_factory_throughput_add = 0.05
+	building_munition_plant_throughput_add = 0.10
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+ttb_motala_employer_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_motala_labor_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_norrland_land_act = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_logging_throughput_add = -0.05
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -3
+	state_radicals_from_political_movements_mult = -0.05
+}
+
+ttb_stockholm_expo_snille_triumph = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_prestige_mult = 0.05
+	country_production_tech_spread_mult = 0.05
+}
+
+ttb_stockholm_trade_fair = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_add = 15
+	state_export_advantage_mult = 0.05
+	interest_group_ig_rural_folk_approval_add = 1
+}
+
+ttb_matchstick_safety_code = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_light_industry_throughput_add = 0.05
+	state_pollution_reduction_health_mult = -0.05
+	interest_group_ig_trade_unions_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -1
 }
 
 

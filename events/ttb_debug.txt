@@ -1301,4 +1301,114 @@ ttb_debug.39 = {
 	}
 }
 
+# Vertical 3 Debug Helper: Jernkontoret Foreign Boiler Host + Popup (ttb_jernkontoret.1)
+ttb_debug.40 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		c:GBR ?= {
+			if = {
+				limit = { NOT = { has_technology_researched = watertube_boiler } }
+				add_technology_researched = watertube_boiler
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_jk_foreign_offer_fired }
+			remove_variable = ttb_jk_foreign_offer_fired
+		}
+		if = {
+			limit = { has_variable = ttb_jk_offer_pending }
+			remove_variable = ttb_jk_offer_pending
+		}
+		trigger_event = { id = ttb_jernkontoret.1 popup = yes }
+	}
+}
+
+# Vertical 3 Debug Helper: Stambanorna & Cities (sweden_flavor.46)
+ttb_debug.41 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = railways } }
+			add_technology_researched = railways
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = swedish_stambanorna_cities
+					has_inactive_journal_entry = swedish_stambanorna_cities
+				}
+			}
+			add_journal_entry = { type = swedish_stambanorna_cities }
+		}
+		trigger_event = { id = sweden_flavor.46 popup = yes }
+	}
+}
+
+# Vertical 3 Debug Helper: Iron Heart & Malmbanan (sweden_flavor.11)
+ttb_debug.42 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = ttb_jernkontoret_trials_completed
+		trigger_event = { id = sweden_flavor.11 popup = yes }
+	}
+}
+
+# Vertical 3 Debug Helper: Snilleindustri Finale with Stambanorna Synergy (sweden_flavor.38)
+ttb_debug.43 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = ttb_stambanorna_completed
+		trigger_event = { id = sweden_flavor.38 popup = yes }
+	}
+}
+
+# Vertical 3 Debug Helper: Prime Industrial Pulse Events (.19/.20/.21/.24/.25)
+ttb_debug.44 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = dynamite } }
+			add_technology_researched = dynamite
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = labor_movement } }
+			add_technology_researched = labor_movement
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = mutual_funds } }
+			add_technology_researched = mutual_funds
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = electrical_generation } }
+			add_technology_researched = electrical_generation
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = improved_fertilizer } }
+			add_technology_researched = improved_fertilizer
+		}
+		set_variable = mortala_verkstad
+		set_variable = ttb_snilleindustri_completed
+		if = { limit = { has_variable = ttb_swe_var_event_1 } remove_variable = ttb_swe_var_event_1 }
+		if = { limit = { has_variable = ttb_swe_var_event_2 } remove_variable = ttb_swe_var_event_2 }
+		if = { limit = { has_variable = ttb_swe_var_event_3 } remove_variable = ttb_swe_var_event_3 }
+		if = { limit = { has_variable = ttb_swe_var_event_6 } remove_variable = ttb_swe_var_event_6 }
+		if = { limit = { has_variable = ttb_swe_var_event_7 } remove_variable = ttb_swe_var_event_7 }
+	}
+}
+
 

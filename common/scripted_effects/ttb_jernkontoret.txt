@@ -2,6 +2,7 @@
 ttb_jk_start_inquiry = {
 	if = {
 		limit = { $ELIGIBLE$ = yes }
+		set_variable = ttb_jk_inquiry_done
 		set_variable = { name = ttb_jk_phase value = $PHASE$ }
 		add_modifier = {
 			name = ttb_jk_inquiry_expenses
@@ -21,6 +22,8 @@ ttb_jk_clear_project = {
 	remove_variable = ttb_jk_phase
 	remove_variable = ttb_jk_months
 	if = { limit = { has_variable = ttb_jk_offer_pending } remove_variable = ttb_jk_offer_pending }
+	if = { limit = { has_variable = ttb_jk_foreign_offer_fired } remove_variable = ttb_jk_foreign_offer_fired }
+	if = { limit = { has_variable = ttb_jk_inquiry_done } remove_variable = ttb_jk_inquiry_done }
 	if = { limit = { has_variable = ttb_jk_report } remove_variable = ttb_jk_report }
 	if = { limit = { has_modifier = ttb_jk_inquiry_expenses } remove_modifier = ttb_jk_inquiry_expenses }
 	if = { limit = { has_modifier = ttb_jk_trial_expenses } remove_modifier = ttb_jk_trial_expenses }

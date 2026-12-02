@@ -14,8 +14,6 @@ ttb_jernkontoret = {
 		remove_variable = ttb_jk_1836_commission
 		set_variable = { name = ttb_jk_phase value = 0 }
 		set_variable = { name = ttb_jk_months value = 0 }
-		set_variable = ttb_jk_offer_pending
-		trigger_event = { id = ttb_jernkontoret.1 days = 1 popup = yes }
 	}
 
 	scripted_button = ttb_jk_consider
@@ -34,6 +32,26 @@ ttb_jernkontoret = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = { trigger = { NOT = { ttb_jk_has_site = yes } } desc = ttb_jk_status_lost }
+			triggered_desc = {
+				trigger = {
+					has_variable = ttb_jk_phase
+					OR = {
+						var:ttb_jk_phase = 0
+						var:ttb_jk_phase = 4
+					}
+					NOT = { has_technology_researched = watertube_boiler }
+					NOT = { has_variable = ttb_jk_inquiry_done }
+					any_country = { ttb_jk_accessible_host = yes }
+				}
+				desc = ttb_jk_status_host_ready
+			}
+			triggered_desc = {
+				trigger = {
+					var:ttb_jk_phase = 0
+					has_technology_researched = watertube_boiler
+				}
+				desc = ttb_jk_status_boiler_known
+			}
 			triggered_desc = { trigger = { var:ttb_jk_phase = 0 } desc = ttb_jk_status_open }
 			triggered_desc = { trigger = { var:ttb_jk_phase <= 3 } desc = ttb_jk_status_inquiry }
 			triggered_desc = { trigger = { var:ttb_jk_phase = 4 } desc = ttb_jk_status_prepare }
@@ -43,6 +61,24 @@ ttb_jernkontoret = {
 
 	on_monthly_pulse = {
 		effect = {
+			if = {
+				limit = {
+					has_variable = ttb_jk_phase
+					OR = {
+						var:ttb_jk_phase = 0
+						var:ttb_jk_phase = 4
+					}
+					ttb_jk_has_site = yes
+					NOT = { has_technology_researched = watertube_boiler }
+					NOT = { has_variable = ttb_jk_foreign_offer_fired }
+					NOT = { has_variable = ttb_jk_inquiry_done }
+					NOT = { has_variable = ttb_jk_offer_pending }
+					any_country = { ttb_jk_accessible_host = yes }
+				}
+				set_variable = ttb_jk_foreign_offer_fired
+				set_variable = ttb_jk_offer_pending
+				trigger_event = { id = ttb_jernkontoret.1 popup = yes }
+			}
 			if = {
 				limit = { var:ttb_jk_phase = 5 }
 				if = {
@@ -79,6 +115,8 @@ ttb_jernkontoret = {
 		effect = {
 			if = {
 				limit = { var:ttb_jk_phase = 5 }
+				set_variable = ttb_jernkontoret_trials_completed
+				custom_tooltip = ttb_jk_iron_heart_link_tt
 				s:STATE_SVEALAND = {
 					random_scope_state = {
 						limit = { owner = root has_building = building_iron_mine }

@@ -6,15 +6,37 @@ ttb_jernkontoret.1 = {
 	event_image = { video = "europenorthamerica_capitalists_meeting" }
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	duration = 3
-	desc = ttb_jernkontoret.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:ttb_jk_host }
+				desc = ttb_jernkontoret.1.d
+			}
+			triggered_desc = {
+				trigger = { has_technology_researched = watertube_boiler }
+				desc = ttb_jernkontoret.1.d_known
+			}
+			desc = ttb_jernkontoret.1.d_no_host
+		}
+	}
 	flavor = ttb_jernkontoret.1.f
-	trigger = { has_variable = ttb_jk_phase var:ttb_jk_phase = 0 }
+	trigger = {
+		has_variable = ttb_jk_phase
+		OR = {
+			var:ttb_jk_phase = 0
+			var:ttb_jk_phase = 4
+		}
+	}
 	immediate = {
 		if = {
 			limit = { NOT = { has_technology_researched = watertube_boiler } }
 			random_country = {
 				limit = { ttb_jk_accessible_host = yes }
 				save_scope_as = ttb_jk_host
+			}
+			if = {
+				limit = { exists = scope:ttb_jk_host }
+				set_variable = ttb_jk_foreign_offer_fired
 			}
 		}
 	}

@@ -1467,5 +1467,113 @@ ttb_fin_enforce_language_rescript_button = {
 	}
 }
 
+# === Vertical 3: Industry, Cities & Snilleindustri ===
+
+ttb_norrland_log_driving_button = {
+	name = "ttb_norrland_log_driving_button"
+	desc = "ttb_norrland_log_driving_button_desc"
+
+	visible = {
+		owns_entire_state_region = STATE_NORRLAND
+		NOT = { has_variable = ttb_norrland_log_driving_done }
+	}
+
+	possible = {
+		owns_entire_state_region = STATE_NORRLAND
+		NOT = { has_variable = ttb_norrland_log_driving_done }
+		s:STATE_NORRLAND = {
+			any_scope_state = {
+				owner = root
+				any_scope_building = {
+					is_building_type = building_logging_camp
+					level >= 4
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = { in_default = yes }
+			add = -100
+		}
+	}
+
+	effect = {
+		set_variable = ttb_norrland_log_driving_done
+		add_modifier = {
+			name = ttb_norrland_log_driving_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 150
+				max = 1800
+			}
+		}
+		s:STATE_NORRLAND = {
+			random_scope_state = {
+				limit = { owner = root }
+				add_modifier = {
+					name = ttb_norrland_log_driving
+					years = 5
+				}
+				add_radicals_in_state = {
+					value = 0.03
+					pop_type = farmers
+				}
+			}
+		}
+	}
+}
+
+ttb_stambanorna_charter_button = {
+	name = "ttb_stambanorna_charter_button"
+	desc = "ttb_stambanorna_charter_button_desc"
+
+	visible = {
+		NOT = { has_variable = ttb_stambanorna_chartered }
+	}
+
+	possible = {
+		has_technology_researched = railways
+		NOT = { has_variable = ttb_stambanorna_chartered }
+	}
+
+	ai_chance = {
+		value = 25
+		if = {
+			limit = { in_default = yes }
+			add = -100
+		}
+	}
+
+	effect = {
+		set_variable = ttb_stambanorna_chartered
+		add_modifier = {
+			name = ttb_stambanorna_construction_push
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_stambanorna_loan_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 16000
+				min = 250
+				max = 3000
+			}
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_stambanorna_debt_grumbling
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+}
+
 
 

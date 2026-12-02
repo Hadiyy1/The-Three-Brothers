@@ -16,3 +16,26 @@
 		remove_variable = ttb_tullstriden_election_fired
 	}
 }
+
+ttb_stambanorna_cleanup = {
+	if = {
+		limit = { has_variable = ttb_cities_completed_count }
+		remove_variable = ttb_cities_completed_count
+	}
+	if = {
+		limit = { has_variable = ttb_stambanorna_chartered }
+		remove_variable = ttb_stambanorna_chartered
+	}
+	if = {
+		limit = { has_variable = ttb_city_gothenburg_done }
+		remove_variable = ttb_city_gothenburg_done
+	}
+	if = {
+		limit = { has_variable = ttb_city_malmo_done }
+		remove_variable = ttb_city_malmo_done
+	}
+	if = {
+		limit = { has_variable = ttb_city_stockholm_done }
+		remove_variable = ttb_city_stockholm_done
+	}
+}

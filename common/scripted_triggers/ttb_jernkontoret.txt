@@ -33,7 +33,11 @@ ttb_jk_accessible_host = {
 
 ttb_jk_can_commission = {
 	has_variable = ttb_jk_phase
-	var:ttb_jk_phase = 0
+	OR = {
+		var:ttb_jk_phase = 0
+		var:ttb_jk_phase = 4
+	}
+	NOT = { has_variable = ttb_jk_inquiry_done }
 	ttb_jk_has_site = yes
 	NOT = { has_technology_researched = watertube_boiler }
 	NOT = { has_modifier = ttb_jk_inquiry_expenses }

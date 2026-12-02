@@ -723,11 +723,9 @@ sweden_flavor.7 = {
 		texture = "gfx/event_pictures/ttb_motala_verkstad.dds"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
-
 
 	trigger = {
 		s:STATE_SVEALAND = {
@@ -754,6 +752,9 @@ sweden_flavor.7 = {
 	option = {
 		name = sweden_flavor.7.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		if = {
 			limit = {
 				exists = scope:svea_state
@@ -767,7 +768,64 @@ sweden_flavor.7 = {
 						name = sweden_mortala_verkstad
 						years = 20
 					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = engineers
+					}
 				}
+			}
+		}
+		add_modifier = {
+			name = ttb_motala_expansion_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 150
+				max = 1800
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.7.b
+		ai_chance = {
+			base = 40
+		}
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = ttb_motala_steam_engines
+						years = 20
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_motala_expansion_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 22000
+				min = 150
+				max = 1800
+			}
+		}
+		if = {
+			limit = {
+				can_research = railways
+				NOT = { has_technology_researched = railways }
+			}
+			add_technology_progress = {
+				technology = railways
+				progress = 1500
 			}
 		}
 	}
@@ -782,7 +840,7 @@ sweden_flavor.8 = {
 	flavor = sweden_flavor.8.f
 
 	event_image = {
-		video = "europenorthamerica_capitalists_meeting"
+		video = "southamerica_factory_opening"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -813,6 +871,9 @@ sweden_flavor.8 = {
 	option = {
 		name = sweden_flavor.8.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+		}
 		if = {
 			limit = {
 				exists = scope:gotaland_state
@@ -825,6 +886,47 @@ sweden_flavor.8 = {
 					add_modifier = {
 						name = sweden_good_glass_quality
 						years = 20
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_glasriket_prestige
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_glasriket_patronage_expenses
+			years = 2
+			multiplier = {
+				value = gdp
+				divide = 25000
+				min = 100
+				max = 1200
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.8.b
+		ai_chance = {
+			base = 45
+		}
+		if = {
+			limit = {
+				exists = scope:gotaland_state
+			}
+			scope:gotaland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					add_modifier = {
+						name = ttb_glasriket_industrial_kilns
+						years = 20
+					}
+					add_radicals_in_state = {
+						value = 0.04
+						pop_type = shopkeepers
 					}
 				}
 			}
@@ -872,6 +974,9 @@ sweden_flavor.9 = {
 	option = {
 		name = sweden_flavor.9.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		if = {
 			limit = {
 				exists = scope:norrland_state
@@ -881,9 +986,51 @@ sweden_flavor.9 = {
 					limit = {
 						owner = root
 					}
-					add_modifier = sweden_sundsvall_timber
+					if = {
+						limit = { NOT = { has_modifier = sweden_sundsvall_timber } }
+						add_modifier = sweden_sundsvall_timber
+					}
+					add_radicals_in_state = {
+						value = 0.04
+						pop_type = laborers
+					}
 				}
 			}
+		}
+		add_modifier = {
+			name = ttb_sundsvall_sawmill_boom
+			years = 5
+		}
+	}
+
+	option = {
+		name = sweden_flavor.9.b
+		ai_chance = {
+			base = 40
+		}
+		if = {
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					if = {
+						limit = { NOT = { has_modifier = sweden_sundsvall_timber } }
+						add_modifier = sweden_sundsvall_timber
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = farmers
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_sundsvall_smallholder_charter
+			years = 5
 		}
 	}
 }
@@ -926,16 +1073,24 @@ sweden_flavor.10 = {
 	}
 }
 
-# Forging the Future of Mining
+# Forging the Future of Mining (Bergslagen & Malmbanan)
 sweden_flavor.11 = {
 	type = country_event
 
 	title = sweden_flavor.11.t
-	desc = sweden_flavor.11.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = ttb_jernkontoret_trials_completed }
+				desc = sweden_flavor.11.d_jernkontoret
+			}
+			desc = sweden_flavor.11.d
+		}
+	}
 	flavor = sweden_flavor.11.f
 
 	event_image = {
-		video = "europenorthamerica_capitalists_meeting"
+		video = "unspecific_trains"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -974,23 +1129,32 @@ sweden_flavor.11 = {
 		}
 	}
 
-	placement = scope:svea_state
+	placement = scope:norrland_state
 
 	option = {
 		name = sweden_flavor.11.a
-		default_option = yes
+		trigger = {
+			OR = {
+				owns_entire_state_region = STATE_NORTHERN_NORWAY
+				AND = {
+					exists = c:NOR
+					c:NOR ?= { NOT = { has_war_with = root } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
 		if = {
 			limit = {
 				exists = scope:svea_state
 			}
 			scope:svea_state = {
 				if = {
-					limit = {
-						owner = root
-					}
+					limit = { owner = root }
 					add_modifier = {
 						name = sweden_iron_production
-						years = 10
+						years = 15
 					}
 				}
 			}
@@ -1001,25 +1165,194 @@ sweden_flavor.11 = {
 			}
 			scope:norrland_state = {
 				if = {
-					limit = {
-						owner = root
-					}
+					limit = { owner = root }
 					add_modifier = {
 						name = sweden_iron_production
-						years = 5
+						years = 15
 					}
 					add_modifier = {
-						name = sweden_railway_development
-						years = 3
+						name = ttb_malmbanan_narvik_line
+						years = 15
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_malmbanan_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 250
+				max = 3000
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_malmbanan_strategic_worry
+				years = 5
+				is_decaying = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= { is_subject_of = root }
+			}
+			ttb_union_change_cohesion = { AMOUNT = 5 }
+			change_relations = {
+				country = c:NOR
+				value = 15
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= { NOT = { has_war_with = root } }
+			}
+			change_relations = {
+				country = c:NOR
+				value = 20
+			}
+		}
+		if = {
+			limit = {
+				can_research = open_hearth_process
+				NOT = { has_technology_researched = open_hearth_process }
+			}
+			add_technology_progress = {
+				technology = open_hearth_process
+				progress = 4500
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.11.b
+		default_option = yes
+		ai_chance = {
+			base = 40
+		}
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = { owner = root }
+					add_modifier = {
+						name = sweden_iron_production
+						years = 15
 					}
 				}
 			}
 		}
 		if = {
-			limit = { NOT = {has_technology_researched = open_hearth_process} }
-			add_technology_researched = open_hearth_process
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = { owner = root }
+					add_modifier = {
+						name = sweden_iron_production
+						years = 10
+					}
+					add_modifier = {
+						name = ttb_malmbanan_lulea_line
+						years = 15
+					}
+				}
+			}
 		}
+		add_modifier = {
+			name = ttb_malmbanan_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2500
+			}
+		}
+		add_loyalists = {
+			pop_type = officers
+			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = engineers
+			value = 0.05
+		}
+		if = {
+			limit = {
+				exists = c:NOR
+				c:NOR ?= { is_subject_of = root }
+			}
+			ttb_union_change_cohesion = { AMOUNT = -5 }
+			change_relations = {
+				country = c:NOR
+				value = -10
+			}
+		}
+		if = {
+			limit = {
+				can_research = open_hearth_process
+				NOT = { has_technology_researched = open_hearth_process }
+			}
+			add_technology_progress = {
+				technology = open_hearth_process
+				progress = 4500
+			}
+		}
+	}
 
+	option = {
+		name = sweden_flavor.11.c
+		ai_chance = {
+			base = 15
+		}
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = { owner = root }
+					add_modifier = {
+						name = sweden_iron_production
+						years = 20
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_bergslagen_syndicate_lease
+			years = 10
+		}
+		if = {
+			limit = {
+				exists = scope:norrland_state
+			}
+			scope:norrland_state = {
+				if = {
+					limit = { owner = root }
+					add_radicals_in_state = {
+						value = 0.04
+						pop_type = laborers
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				can_research = open_hearth_process
+				NOT = { has_technology_researched = open_hearth_process }
+			}
+			add_technology_progress = {
+				technology = open_hearth_process
+				progress = 4500
+			}
+		}
 	}
 }
 
@@ -1057,7 +1390,7 @@ sweden_flavor.12 = {
 }
 
 
-# The Timber Dilemma
+# The Timber Dilemma (Green Gold Reckoning)
 sweden_flavor.14 = {
 	type = country_event
 
@@ -1083,17 +1416,64 @@ sweden_flavor.14 = {
 	option = {
 		name = sweden_flavor.14.a
 		default_option = yes
+		ai_chance = {
+			base = 35
+		}
 		add_modifier = {
 			name = sweden_timber_export
-			years = 3
+			years = 10
 		}
 	}
 
 	option = {
 		name = sweden_flavor.14.b
+		ai_chance = {
+			base = 30
+		}
 		add_modifier = {
 			name = sweden_increased_furniture_manufactories
+			years = 10
+		}
+		add_modifier = {
+			name = ttb_timber_upgrade_expenses
 			years = 3
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 150
+				max = 2000
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.14.c
+		ai_chance = {
+			base = 35
+		}
+		add_modifier = {
+			name = ttb_swedish_pulp_revolution
+			years = 10
+		}
+		add_modifier = {
+			name = ttb_timber_upgrade_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 150
+				max = 2000
+			}
+		}
+		if = {
+			limit = {
+				can_research = chemical_bleaching
+				NOT = { has_technology_researched = chemical_bleaching }
+			}
+			add_technology_progress = {
+				technology = chemical_bleaching
+				progress = 2500
+			}
 		}
 	}
 }
@@ -1108,10 +1488,10 @@ sweden_flavor.16 = {
 	flavor = sweden_flavor.16.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		video = "unspecific_steam_ship"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
 	duration = 3
 
@@ -1139,6 +1519,9 @@ sweden_flavor.16 = {
 	option = {
 		name = sweden_flavor.16.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+		}
 		if = {
 			limit = {
 				exists = scope:gotaland_state
@@ -1148,8 +1531,62 @@ sweden_flavor.16 = {
 					limit = {
 						owner = root
 					}
-					add_modifier = sweden_gothenburg
+					if = {
+						limit = { NOT = { has_modifier = sweden_gothenburg } }
+						add_modifier = sweden_gothenburg
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = shopkeepers
+					}
 				}
+			}
+		}
+		add_modifier = {
+			name = ttb_city_gothenburg_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 150
+				max = 2000
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.16.b
+		ai_chance = {
+			base = 45
+		}
+		if = {
+			limit = {
+				exists = scope:gotaland_state
+			}
+			scope:gotaland_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					if = {
+						limit = { NOT = { has_modifier = ttb_gothenburg_rail_workshops } }
+						add_modifier = ttb_gothenburg_rail_workshops
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = engineers
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_city_gothenburg_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 150
+				max = 2000
 			}
 		}
 	}
@@ -1164,10 +1601,10 @@ sweden_flavor.17 = {
 	flavor = sweden_flavor.17.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		video = "unspecific_trains"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
 
@@ -1195,6 +1632,9 @@ sweden_flavor.17 = {
 	option = {
 		name = sweden_flavor.17.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		if = {
 			limit = {
 				exists = scope:scania_state
@@ -1204,8 +1644,62 @@ sweden_flavor.17 = {
 					limit = {
 						owner = root
 					}
-					add_modifier = sweden_malmo
+					if = {
+						limit = { NOT = { has_modifier = sweden_malmo } }
+						add_modifier = sweden_malmo
+					}
 				}
+			}
+		}
+		add_modifier = {
+			name = ttb_city_malmo_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 20000
+				min = 150
+				max = 2000
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_urban_industrial_landowner_friction
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.17.b
+		ai_chance = {
+			base = 40
+		}
+		if = {
+			limit = {
+				exists = scope:scania_state
+			}
+			scope:scania_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					if = {
+						limit = { NOT = { has_modifier = ttb_malmo_agrarian_entrepot } }
+						add_modifier = ttb_malmo_agrarian_entrepot
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = farmers
+					}
+				}
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_city_labor_grumbling
+				years = 3
+				is_decaying = yes
 			}
 		}
 	}
@@ -1223,7 +1717,7 @@ sweden_flavor.18 = {
 		video = "europenorthamerica_london_center"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
 
@@ -1251,6 +1745,9 @@ sweden_flavor.18 = {
 	option = {
 		name = sweden_flavor.18.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+		}
 		if = {
 			limit = {
 				exists = scope:svea_state
@@ -1260,8 +1757,74 @@ sweden_flavor.18 = {
 					limit = {
 						owner = root
 					}
-					add_modifier = sweden_stockholm
+					if = {
+						limit = { NOT = { has_modifier = sweden_stockholm } }
+						add_modifier = sweden_stockholm
+					}
+					add_radicals_in_state = {
+						value = 0.04
+						pop_type = laborers
+					}
 				}
+			}
+		}
+		add_modifier = {
+			name = ttb_city_stockholm_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2500
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 15 }
+	}
+
+	option = {
+		name = sweden_flavor.18.b
+		ai_chance = {
+			base = 45
+		}
+		if = {
+			limit = {
+				exists = scope:svea_state
+			}
+			scope:svea_state = {
+				if = {
+					limit = {
+						owner = root
+					}
+					if = {
+						limit = { NOT = { has_modifier = ttb_stockholm_civic_plan } }
+						add_modifier = ttb_stockholm_civic_plan
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = laborers
+					}
+					add_loyalists_in_state = {
+						value = 0.05
+						pop_type = clerks
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = ttb_city_stockholm_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2500
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_urban_industrial_landowner_friction
+				years = 3
+				is_decaying = yes
 			}
 		}
 	}
@@ -1276,10 +1839,10 @@ sweden_flavor.19 = {
 	flavor = sweden_flavor.19.f
 
 	event_image = {
-		video = "europenorthamerica_art_gallery"
+		video = "unspecific_gears_pistons"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
 
@@ -1298,10 +1861,32 @@ sweden_flavor.19 = {
 	option = {
 		name = sweden_flavor.19.a
 		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		add_modifier = {
 			name = sweden_nobel_dynamite
 			years = 10
+		}
+		add_radicals = {
+			value = 0.03
+			pop_type = laborers
+		}
 	}
+
+	option = {
+		name = sweden_flavor.19.b
+		ai_chance = {
+			base = 40
+		}
+		add_modifier = {
+			name = ttb_nobel_ordnance_charter
+			years = 10
+		}
+		add_loyalists = {
+			value = 0.03
+			pop_type = laborers
+		}
 	}
 }
 
@@ -1349,30 +1934,61 @@ sweden_flavor.20 = {
 	option = {
 		name = sweden_flavor.20.a
 		default_option = yes
-		scope:svea_state = {
-		    add_modifier = {
+		ai_chance = {
+			base = 55
+		}
+		scope:svea_state ?= {
+			add_modifier = {
 				name = sweden_motala_strike
 				months = 6
 			}
 			add_loyalists_in_state = {
-				value = 0.05
+				value = 0.06
 				pop_type = laborers
 			}
+			add_loyalists_in_state = {
+				value = 0.06
+				pop_type = machinists
+			}
 		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_motala_employer_friction
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 10 }
 	}
 
 	option = {
 		name = sweden_flavor.20.b
-		scope:svea_state = {
-		    add_modifier = {
+		ai_chance = {
+			base = 45
+		}
+		scope:svea_state ?= {
+			add_modifier = {
 				name = sweden_motala_strike
 				months = 3
 			}
 			add_radicals_in_state = {
-				value = 0.05
+				value = 0.08
 				pop_type = laborers
 			}
+			add_radicals_in_state = {
+				value = 0.08
+				pop_type = machinists
+			}
 		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_motala_labor_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 10 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 	}
 }
 
@@ -1402,27 +2018,60 @@ sweden_flavor.21 = {
 	}
 
 	immediate = {
+		s:STATE_NORRLAND = {
+			random_scope_state = {
+				limit = {
+					owner = root
+				}
+				save_scope_as = norrland_state
+			}
+		}
 		set_variable = ttb_swe_var_event_3
 	}
+
+	placement = scope:norrland_state
 
 	option = {
 		name = sweden_flavor.21.a
 		default_option = yes
-		add_radicals = {
-			value = 0.05
-			pop_type = laborers
+		ai_chance = {
+			base = 50
+		}
+		scope:norrland_state ?= {
+			add_radicals_in_state = {
+				value = 0.06
+				pop_type = laborers
+			}
+			add_radicals_in_state = {
+				value = 0.05
+				pop_type = farmers
+			}
 		}
 		add_modifier = {
 			name = sweden_trapatron
 			years = 10
 		}
 	}
+
 	option = {
 		name = sweden_flavor.21.b
-		add_loyalists = {
-			value = 0.10
-			pop_type = laborers
-		}	
+		ai_chance = {
+			base = 50
+		}
+		scope:norrland_state ?= {
+			add_loyalists_in_state = {
+				value = 0.08
+				pop_type = farmers
+			}
+			add_loyalists_in_state = {
+				value = 0.05
+				pop_type = laborers
+			}
+		}
+		add_modifier = {
+			name = ttb_norrland_land_act
+			years = 10
+		}
 	}
 }
 
@@ -1539,7 +2188,15 @@ sweden_flavor.24 = {
 	type = country_event
 
 	title = sweden_flavor.24.t
-	desc = sweden_flavor.24.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = ttb_snilleindustri_completed }
+				desc = sweden_flavor.24.d_snilleindustri
+			}
+			desc = sweden_flavor.24.d
+		}
+	}
 	flavor = sweden_flavor.24.f
 
 	event_image = {
@@ -1552,7 +2209,11 @@ sweden_flavor.24 = {
 
 	trigger = {
 		ttb_is_sweden_or_swedish_sca = yes
-		has_technology_researched = film
+		owns_entire_state_region = STATE_SVEALAND
+		OR = {
+			has_technology_researched = electrical_generation
+			has_technology_researched = film
+		}
 		NOT = {
 			has_variable = ttb_swe_var_event_6
 		}
@@ -1565,8 +2226,39 @@ sweden_flavor.24 = {
 	option = {
 		name = sweden_flavor.24.a
 		default_option = yes
+		ai_chance = {
+			base = 65
+		}
 		add_modifier = {
 			name = sweden_stockholm_exhibition
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_stockholm_expo_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 16000
+				min = 200
+				max = 2500
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_snilleindustri_completed }
+			add_modifier = {
+				name = ttb_stockholm_expo_snille_triumph
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.24.b
+		ai_chance = {
+			base = 35
+		}
+		add_modifier = {
+			name = ttb_stockholm_trade_fair
 			years = 5
 		}
 	}
@@ -1598,14 +2290,71 @@ sweden_flavor.25 = {
 
 	immediate = {
 		set_variable = ttb_swe_var_event_7
+		if = {
+			limit = {
+				s:STATE_GOTALAND = {
+					any_scope_state = { owner = root }
+				}
+			}
+			s:STATE_GOTALAND = {
+				random_scope_state = {
+					limit = { owner = root }
+					save_scope_as = gotaland_state
+				}
+			}
+		}
 	}
 
 	option = {
 		name = sweden_flavor.25.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+		}
 		add_modifier = {
 			name = sweden_matchstick_boom
 			years = 10
+		}
+		if = {
+			limit = { exists = scope:gotaland_state }
+			scope:gotaland_state = {
+				add_radicals_in_state = {
+					value = 0.03
+					pop_type = laborers
+				}
+			}
+		}
+		else = {
+			add_radicals = {
+				value = 0.02
+				pop_type = laborers
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.25.b
+		ai_chance = {
+			base = 45
+		}
+		add_modifier = {
+			name = ttb_matchstick_safety_code
+			years = 10
+		}
+		if = {
+			limit = { exists = scope:gotaland_state }
+			scope:gotaland_state = {
+				add_loyalists_in_state = {
+					value = 0.04
+					pop_type = laborers
+				}
+			}
+		}
+		else = {
+			add_loyalists = {
+				value = 0.03
+				pop_type = laborers
+			}
 		}
 	}
 }
@@ -2353,31 +3102,105 @@ sweden_flavor.38 = {
 	type = country_event
 
 	title = sweden_flavor.38.t
-	desc = sweden_flavor.38.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = ttb_stambanorna_completed }
+				desc = sweden_flavor.38.d_stambanorna
+			}
+			desc = sweden_flavor.38.d
+		}
+	}
 	flavor = sweden_flavor.38.f
 
 	event_image = {
-		video = "europenorthamerica_capitalists_meeting"
+		video = "middleeast_engineer_blueprint"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
-
-	trigger = {
-		
-	}
-
-	immediate = {
-
-	}
 
 	option = {
 		name = sweden_flavor.38.a
 		default_option = yes
+		ai_chance = {
+			base = 40
+		}
 		add_modifier = {
 			name = sweden_snilleindustri
-			years = 15
+			years = 20
+		}
+		add_modifier = {
+			name = ttb_snilleindustri_electrification
+			years = 10
+		}
+		add_modifier = {
+			name = ttb_snilleindustri_grant_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3500
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_stambanorna_completed }
+			add_modifier = {
+				name = ttb_snilleindustri_rail_synergy
+				years = 10
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.38.b
+		ai_chance = {
+			base = 30
+		}
+		add_modifier = {
+			name = ttb_snilleindustri_export_trusts
+			years = 20
+		}
+		add_radicals = {
+			value = 0.04
+			pop_type = laborers
+		}
+		if = {
+			limit = { has_variable = ttb_stambanorna_completed }
+			add_modifier = {
+				name = ttb_snilleindustri_rail_synergy
+				years = 10
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.38.c
+		ai_chance = {
+			base = 30
+		}
+		add_modifier = {
+			name = ttb_snilleindustri_kth_model
+			years = 20
+		}
+		add_modifier = {
+			name = ttb_snilleindustri_grant_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 15000
+				min = 300
+				max = 3500
+			}
+		}
+		if = {
+			limit = { has_variable = ttb_stambanorna_completed }
+			add_modifier = {
+				name = ttb_snilleindustri_rail_synergy
+				years = 10
+			}
 		}
 	}
 }
@@ -2631,7 +3454,20 @@ sweden_flavor.42 = {
 		name = sweden_flavor.42.a
 		default_option = yes
 		ai_chance = { base = 6 }
-		add_modifier = ttb_forestry_national_parks
+		if = {
+			limit = { NOT = { has_modifier = ttb_forestry_national_parks } }
+			add_modifier = ttb_forestry_national_parks
+		}
+		add_modifier = {
+			name = ttb_forestry_board_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 25000
+				min = 100
+				max = 1200
+			}
+		}
 		ig:ig_industrialists ?= {
 			add_modifier = {
 				name = ttb_forestry_industry_friction
@@ -2644,7 +3480,17 @@ sweden_flavor.42 = {
 	option = {
 		name = sweden_flavor.42.b
 		ai_chance = { base = 4 }
-		add_modifier = sweden_forestry_act
+		if = {
+			limit = { NOT = { has_modifier = sweden_forestry_act } }
+			add_modifier = sweden_forestry_act
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_forestry_conservation_friction
+				years = 5
+				is_decaying = yes
+			}
+		}
 	}
 }
 
@@ -2900,6 +3746,59 @@ sweden_flavor.45 = {
 			years = 8
 		}
 		ttb_crown_lose_control = { AMOUNT = 15 }
+	}
+}
+
+# The Kingdom Bound in Iron (Stambanorna Completed)
+sweden_flavor.46 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_flavor.46.t
+	desc = sweden_flavor.46.d
+	flavor = sweden_flavor.46.f
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.46.a
+		default_option = yes
+		ai_chance = {
+			base = 55
+		}
+		add_modifier = {
+			name = ttb_statens_jarnvagar
+			years = 15
+		}
+		add_loyalists = {
+			pop_type = clerks
+			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = engineers
+			value = 0.05
+		}
+	}
+
+	option = {
+		name = sweden_flavor.46.b
+		ai_chance = {
+			base = 45
+		}
+		add_modifier = {
+			name = ttb_private_branch_lines
+			years = 15
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.04
+		}
 	}
 }
 

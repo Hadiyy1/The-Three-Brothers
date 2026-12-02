@@ -1,12 +1,34 @@
 ﻿ttb_jk_consider = {
 	name = ttb_jk_consider
 	desc = ttb_jk_consider_desc
-	visible = { var:ttb_jk_phase = 0 }
+	visible = {
+		has_variable = ttb_jk_phase
+		OR = {
+			var:ttb_jk_phase = 0
+			AND = {
+				var:ttb_jk_phase = 4
+				NOT = { has_technology_researched = watertube_boiler }
+				NOT = { has_variable = ttb_jk_inquiry_done }
+			}
+		}
+	}
 	possible = { NOT = { has_variable = ttb_jk_offer_pending } ttb_jk_has_site = yes }
 	ai_chance = { value = 1 }
 	effect = {
 		if = {
-			limit = { var:ttb_jk_phase = 0 NOT = { has_variable = ttb_jk_offer_pending } ttb_jk_has_site = yes }
+			limit = {
+				has_variable = ttb_jk_phase
+				OR = {
+					var:ttb_jk_phase = 0
+					AND = {
+						var:ttb_jk_phase = 4
+						NOT = { has_technology_researched = watertube_boiler }
+						NOT = { has_variable = ttb_jk_inquiry_done }
+					}
+				}
+				NOT = { has_variable = ttb_jk_offer_pending }
+				ttb_jk_has_site = yes
+			}
 			set_variable = ttb_jk_offer_pending
 			trigger_event = { id = ttb_jernkontoret.1 popup = yes }
 		}
