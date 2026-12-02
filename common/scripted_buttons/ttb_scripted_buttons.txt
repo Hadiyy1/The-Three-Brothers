@@ -446,10 +446,7 @@ ttb_retake_finland_renounce_button = {
 			text = ttb_retake_finland_no_finnish_states_tt
 			NOT = {
 				any_scope_state = {
-					OR = {
-						state_region = s:STATE_ALAND
-						ttb_is_mainland_finnish_state = yes
-					}
+					ttb_is_mainland_finnish_state = yes
 				}
 			}
 			NOT = {

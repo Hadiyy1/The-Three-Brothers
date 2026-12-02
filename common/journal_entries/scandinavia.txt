@@ -46,6 +46,7 @@ scandinavian_pan_nationalism = {
 			}
 			if = {
 				limit = {
+					country_has_monarchy_law = yes
 					scope:journal_entry = {
 						"scripted_bar_progress(scandinavism_progress_bar)" >= 300
 					}
@@ -400,18 +401,7 @@ scandinavia_kalmar_constitution = {
 
 	immediate = {
 		ttb_union_cleanup = yes
-		if = {
-			limit = { has_modifier = ttb_karlstad_equal_union }
-			remove_modifier = ttb_karlstad_equal_union
-		}
-		if = {
-			limit = { has_modifier = ttb_union_dual_monarchy_accord }
-			remove_modifier = ttb_union_dual_monarchy_accord
-		}
-		if = {
-			limit = { has_modifier = ttb_union_amalgamated_realm }
-			remove_modifier = ttb_union_amalgamated_realm
-		}
+		ttb_sca_convert_union_legacy = yes
 	}
 
 	on_monthly_pulse = {
@@ -623,7 +613,6 @@ je_ttb_osterland = {
 							"scripted_bar_progress(ttb_osterland_agitation_bar)" >= 50
 						}
 						NOT = { has_variable = ttb_osterland_saima_fired }
-						game_date < 1882.1.1
 					}
 					set_variable = ttb_osterland_saima_fired
 					trigger_event = { id = ttb_osterland.5 popup = yes }

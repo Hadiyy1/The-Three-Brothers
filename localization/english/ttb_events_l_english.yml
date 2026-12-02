@@ -89,7 +89,7 @@
  scandinavia_flavor.15.t: "The Northern Compact Signed!"
  scandinavia_flavor.15.d: "In solemn ceremony, the envoys of our sister realms have placed their seals beside ours upon the #yellow Treaty of Union#!. Without a shot fired between brothers, the northern crowns dissolve into one #yellow Scandinavia#!—though the treasury and traditionalists already tally the price of unifying ministries and debts."
  scandinavia_flavor.15.f: "\"Let Europe look northward in wonder: no conquered provinces here, but free kingdoms choosing one banner.\""
- scandinavia_flavor.15.a: "Proclaim the Kingdom of Scandinavia!"
+ scandinavia_flavor.15.a: "Proclaim the Union of Scandinavia!"
 
  scandinavia_flavor.16.t: "The Union Summit Breaks Down"
  scandinavia_flavor.16.d: "After days of tense parleys behind closed doors, our sister realm's plenipotentiaries have packed their dispatches and returned home, refusing to merge their crown into #yellow Scandinavia#! by treaty. Our chancellery suffers a stinging diplomatic rebuff."
@@ -505,6 +505,22 @@
  sweden_crown.30.a: "Confirm the verdicts—cashier the ringleaders and purge the General Staff."
  sweden_crown.30.b: "Grant quiet royal clemency; let the colonels resign into country exile."
 
+ sweden_crown.31.t: "The Promise of Ulriksdal"
+ sweden_crown.31.d: "Over summer parleys beneath the lime trees of Ulriksdal Palace, [SCOPE.sCharacter('swedish_king').GetFullName] let enthusiasm outrun statecraft—pledging Swedish and Norwegian bayonets to Denmark should Prussia and Austria move upon Schleswig-Holstein. In Stockholm, Justice Minister Louis De Geer and Finance Minister Johan August Gripenstedt demand an audience: an isolated kingdom with unready brigades cannot gamble with war on a monarch's private word."
+ sweden_crown.31.f: "\"Twenty thousand men across the Sound, Your Majesty?\" Gripenstedt asked softly beside the maps at Ulriksdal. \"Show me the transports, the rifled batteries, and the Western Powers' ink—for rhetoric will not stop Prussian needles at Dybbøl.\""
+ sweden_crown.31.a: "Stand by the King's word—mobilize an expeditionary pledge."
+ sweden_crown.31.b: "Submit the Ulriksdal promise to the Council and stand down."
+ sweden_crown.31.c: "Hold to conditional mediation—promise steel only if London and Paris march."
+
+ sweden_crown.32.t: "The Courtyard Crisis"
+ sweden_crown.32.d: "Thirty thousand yeoman farmers from every province have marched in column—the Bondetåget—into the outer courtyard of the Royal Palace to petition for armored ships and stronger defense. Standing before them beneath winter banners, [SCOPE.sCharacter('swedish_king').GetFullName] has read an address drafted outside cabinet knowledge by explorer Sven Hedin, declaring that the King's duty to national defense comes before parliamentary orthodoxy. Furious Liberal ministers under Karl Staaff demand a retraction, while fifty thousand Stockholm workers gather for an Arbetartåget counter-march."
+ sweden_crown.32.d_sca: "Thirty thousand provincial freeholders and maritime reservists have filled the Royal Palace courtyard to petition the throne directly for strengthened northern defenses. Standing before them beneath winter banners, [SCOPE.sCharacter('swedish_king').GetFullName] delivered an unapproved speech asserting that the monarch's duty to imperial defense stands above shifting party cabinets—prompting an immediate constitutional clash with parliamentary leaders and mass counter-demonstrations across [ROOT.GetCountry.GetCapital.GetName]."
+ sweden_crown.32.f: "\"My will to protect this kingdom's freedom cannot yield to shifting party calculations,\" rang across the cobblestones of Borggården. Outside Norrbro, printers hurried out extra editions of Social-Demokraten answering with a single cry: \"Only the cabinet answers to the Riksdag!\""
+ sweden_crown.32.f_sca: "\"The Crown's obligation to defend the northern realm cannot depend on partisan majorities,\" declared [SCOPE.sCharacter('swedish_king').GetFullName] from the courtyard steps. Within hours, opposition dailies ran the same headline across every capital of the Union: \"Only responsible ministers speak for the state!\""
+ sweden_crown.32.a: "Hold the Courtyard ground—the Crown's command over defense stands above cabinet."
+ sweden_crown.32.b: "Disavow the courtyard address and affirm that the Crown speaks only through its ministers."
+ sweden_crown.32.c: "Appoint a non-partisan caretaker ministry and table the constitutional dispute."
+
 # Denmark
  denmark_flavor.1.t: "Failure of Our Nation"
  denmark_flavor.1.d: "The loss of Scania, Norway and Schelswig-Holstein has caused a heavy blow to the Danish identity and now people are looking at all the territorial losses and wanting to look inwards on what should be done now. What should be done now is up to the government."
@@ -672,15 +688,15 @@
  # Åland
  aland_question.1.t: "Åland Voices Rise"
  aland_question.1.d: "Now that Finnish independence is a reality, the predominantly Swedish-speaking population of the Åland Islands are making their desires known. Citing deep historical and cultural ties, prominent voices in Mariehamn are openly calling for reunification with Sweden. Stockholm watches with keen interest, while Finnish nationalists view the islands as an integral part of our sovereign territory. Our initial response will set the tone."
- aland_question.1.f: "'Our hearts beat in time with Stockholm!'' proclaims an Åland community leader. Meanwhile, a Helsinki editorial thunders: 'Åland is Finnish soil! To cede it now would be to betray the sacrifices made for our independence!'"
+ aland_question.1.f: "\"Our hearts beat in time with Stockholm!\" proclaims an Åland community leader. Meanwhile, a Helsinki editorial thunders: \"Åland is Finnish soil! To cede it now would be to betray the sacrifices made for our independence!\""
  aland_question.1.a: "Approach Stockholm and Mariehamn for dialogue. Nordic fraternity matters."
  aland_question.1.b: "Start negotiation but make our position clear: Åland is, and will remain, Finnish sovereign territory."
 
  aland_question.2.t: "A Call Across the Baltic: The Åland Islands"
- aland_question.2.d: "With #yellow Finland's#! newfound independence, the predominantly #yellow Swedish-speaking#! populace of the #light_green Åland Islands#! are making their voices heard, calling for reunification with #yellow Sweden#!. News of their appeals has reached #yellow Stockholm#!, stirring debate. Supporting their claim aligns with nationalist sentiment and offers a chance to peacefully expand our influence, yet it risks severely damaging relations with our newly independent neighbor and potentially upsetting the fragile balance in the Baltic."
- aland_question.2.f: "A Riksdag member argues passionately: 'Åland is Swedish by blood, language, and history! To turn our backs now would be an unforgivable betrayal!' countered by a foreign ministry advisor: 'A stable, independent Finland is crucial for Nordic security. Antagonizing them over these islands could unravel years of careful diplomacy and invite unwanted attention from larger powers.'"
+ aland_question.2.d: "With Finland's newfound independence, the predominantly Swedish-speaking populace of the Åland Islands are making their voices heard, calling for reunification with #yellow [ROOT.GetCountry.GetName]#!. News of their appeals has reached the capital, stirring debate. Supporting their claim aligns with nationalist sentiment and offers a chance to peacefully restore kindred islands, yet it risks severely damaging relations with our newly independent neighbor and upsetting the fragile balance in the Baltic."
+ aland_question.2.f: "A parliamentarian argues passionately: \"Åland is Swedish by speech, custom, and history! To turn our backs now would be an unforgivable betrayal!\" countered by a foreign ministry advisor: \"A stable, independent Finland is crucial for Nordic security. Antagonizing them over these islands could unravel years of careful diplomacy.\""
  aland_question.2.a: "Support Åland's call for reunification!"
- aland_question.2.b: "lets not be hasty lets negotiate with Helsinki"
+ aland_question.2.b: "Caution against haste—seek measured talks with Helsinki."
 
  aland_question.3.t: "Provocation at the Diet Steps"
  aland_question.3.d: "In a highly controversial act, a Member of Parliament known for fervent nationalist views has publicly burned a Swedish flag on the steps of the Diet building in Helsinki. While the stunt has been lauded by radical Finnish nationalist circles, moderate politicians and Finland-Swedes have condemned the act as vile and deeply damaging to national unity. The reaction from Åland and amongst the Swedish-speaking populace on the mainland has been furious, with immediate calls for the MP's censure and a formal apology from the government to Sweden and its own Swedish-speaking citizens."
@@ -730,7 +746,7 @@
  aland_question.10.a: "A reasonable settlement for peace."
 
  aland_question.11.t: "Finland Cedes Åland"
- aland_question.11.d: "In a historic gesture of friendship that will echo through the ages, the government of #yellow Finland#! has agreed to transfer full sovereignty of the #yellow Åland Islands#! back to #yellow Sweden#!. Recognizing the undeniable cultural ties and the will of the islanders, they have chosen to correct the historical wrong of 1809. The Swedish flag once again flies over #yellow Mariehamn#!."
+ aland_question.11.d: "In a historic gesture of friendship that will echo through the ages, the government of Finland has agreed to transfer full sovereignty of the Åland Islands to #yellow [ROOT.GetCountry.GetName]#!. Recognizing the enduring cultural ties and the will of the islanders, Helsinki has chosen reconciliation over bitter border rivalry. Northern banners now fly over Mariehamn."
  aland_question.11.f: "\"The wound is healed. After a century of separation, the family is whole again. Let this day be remembered not for conquest, but for the triumph of kinship.\""
  aland_question.11.a: "Welcome them home!"
 
@@ -760,7 +776,10 @@
  ttb_osterland.5.t: "Snellman and the Saima Press"
  ttb_osterland.5.d: "Across eastern and central Finland, sheets from #yellow Johan Vilhelm Snellman#!'s circle pass from parsonage to tavern, arguing boldly that neither Russian bayonets nor the royal bureaucracy may extinguish a Finnish national awakening. The Governor's office in Helsingfors asks whether the Crown should tolerate legal agitation or seize the presses before the movement spreads to the countryside."
  ttb_osterland.5.f: "\"One nation, one spirit,\" ran the lead column in #yellow Saima#!. \"To keep silent while our language is relegated to the kitchen is to sign our own epitaph.\""
- ttb_osterland.5.a: "Tolerate Snellman's press within the bounds of law."
+ ttb_osterland.5.t_late: "The Young Fennomans and Päivälehti"
+ ttb_osterland.5.d_late: "In the bustling coffeehouses of #yellow Helsingfors#!, a new generation of Young Fennoman journalists around the daily paper #yellow Päivälehti#! has carried national agitation beyond gentle philology into open political mobilization, organizing Finnish-language town meetings and demanding equal parliamentary standing across the eastern provinces. The provincial governor asks whether to leave their presses open under ordinary law or shut down the editorial rooms."
+ ttb_osterland.5.f_late: "\"The old pioneers forged an alphabet and a grammar,\" wrote the editors of #yellow Päivälehti#!. \"Now our generation demands the civic keys of Finland in our own name.\""
+ ttb_osterland.5.a: "Tolerate the Fennoman press within the bounds of law."
  ttb_osterland.5.b: "Seize the presses and silence the Fennoman editors."
  ttb_osterland.6.t: "The Helsingfors Crisis"
  ttb_osterland.6.d: "Patience has snapped on Senate Square in #yellow Helsingfors#!. University students, artisan guilds, and parish delegates have staged coordinated boycotts of Swedish tax rolls and royal ordinances, while banners demanding full Finnish self-government hang across the Esplanade. Without decisive action from the capital, provincial administration risks grinding to a halt."

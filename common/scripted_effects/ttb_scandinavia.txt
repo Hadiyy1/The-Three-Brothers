@@ -135,9 +135,25 @@ ttb_apply_kalmar_constitution_amendment = {
 	}
 }
 
-ttb_sca_post_formation_effect = {
-	set_global_variable = has_formed_sca
-	ttb_union_cleanup = yes
+ttb_sca_convert_union_legacy = {
+	if = {
+		limit = {
+			OR = {
+				has_modifier = ttb_union_dual_monarchy_accord
+				has_modifier = ttb_union_amalgamated_realm
+				has_variable = ttb_union_subsumed_into_sca
+			}
+			NOT = { has_modifier = ttb_union_nordic_crown_legacy }
+		}
+		add_modifier = {
+			name = ttb_union_nordic_crown_legacy
+			years = 10
+		}
+	}
+	if = {
+		limit = { has_variable = ttb_union_subsumed_into_sca }
+		remove_variable = ttb_union_subsumed_into_sca
+	}
 	if = {
 		limit = { has_modifier = ttb_karlstad_equal_union }
 		remove_modifier = ttb_karlstad_equal_union
@@ -150,6 +166,12 @@ ttb_sca_post_formation_effect = {
 		limit = { has_modifier = ttb_union_amalgamated_realm }
 		remove_modifier = ttb_union_amalgamated_realm
 	}
+}
+
+ttb_sca_post_formation_effect = {
+	set_global_variable = has_formed_sca
+	ttb_union_cleanup = yes
+	ttb_sca_convert_union_legacy = yes
 	if = {
 		limit = { has_modifier = military_scandinavism }
 		remove_modifier = military_scandinavism

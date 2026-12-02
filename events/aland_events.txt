@@ -40,14 +40,11 @@ aland_question.1 = {
 		scope:ttb_aland_nordic_crown ?= {
 			trigger_event = { id = aland_question.2 popup = yes days = 30 }
 		}
-		custom_tooltip = {
-			text = ttb_add_swedish_finnish_antagonism
 		je:finland_aland_question ?= {
 			add_progress = {
 				name = ttb_swedish_finnish_antagonism_progress_bar
 				value = 25
 			}
-		}
 		}
 	}
 	option = {
@@ -86,6 +83,29 @@ aland_question.2 = {
 	option = {
 		name = aland_question.2.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					c:FIN ?= { relations:root < 0 }
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					ig:ig_armed_forces ?= { is_in_government = yes }
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					c:FIN ?= { relations:root >= 25 }
+				}
+				add = -25
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 		add_loyalists = {
 			value = 0.03
 		}
@@ -94,14 +114,50 @@ aland_question.2 = {
 				country = root
 				value = -20
 			}
+			set_variable = ttb_aland_sweden_pressed
+			je:finland_aland_question ?= {
+				add_progress = {
+					name = ttb_swedish_finnish_antagonism_progress_bar
+					value = 15
+				}
+			}
 		}
 	}
 	option = {
 		name = aland_question.2.b
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					c:FIN ?= { relations:root >= 25 }
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia ?= { is_in_government = yes }
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					c:FIN ?= { relations:root < 0 }
+				}
+				add = -20
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 15 }
 		c:FIN ?= {
 			change_relations = {
 				country = root
 				value = 20
+			}
+			set_variable = ttb_aland_sweden_conciliatory
+			je:finland_aland_question ?= {
+				add_progress = {
+					name = ttb_swedish_finnish_antagonism_progress_bar
+					value = -15
+				}
 			}
 		}
 	}
@@ -146,14 +202,11 @@ aland_question.3 = {
 	}
 	option = {
 		name = aland_question.3.b
-		custom_tooltip = {
-			text = ttb_add_swedish_finnish_antagonism
 		je:finland_aland_question ?= {
 			add_progress = {
 				name = ttb_swedish_finnish_antagonism_progress_bar
 				value = 25
 			}
-		}
 		}
 		add_loyalists = {
 			culture = cu:finnish
@@ -196,14 +249,11 @@ aland_question.4 = {
 	option = {
 		name = aland_question.4.a
 		default_option = yes
-		custom_tooltip = {
-			text = ttb_add_swedish_finnish_antagonism
 		je:finland_aland_question ?= {
 			add_progress = {
 				name = ttb_swedish_finnish_antagonism_progress_bar
 				value = 25
 			}
-		}
 		}
 		add_loyalists = {
 			culture = cu:finnish
@@ -268,14 +318,11 @@ aland_question.5 = {
 	}
 	option = {
 		name = aland_question.5.b
-		custom_tooltip = {
-			text = ttb_add_swedish_finnish_antagonism
 		je:finland_aland_question ?= {
 			add_progress = {
 				name = ttb_swedish_finnish_antagonism_progress_bar
 				value = 25
 			}
-		}
 		}
 		add_radicals = {
 			culture = cu:swedish
@@ -331,14 +378,11 @@ aland_question.6 = {
 	}
 	option = {
 		name = aland_question.6.b
-		custom_tooltip = {
-			text = ttb_add_swedish_finnish_antagonism
 		je:finland_aland_question ?= {
 			add_progress = {
 				name = ttb_swedish_finnish_antagonism_progress_bar
 				value = 25
 			}
-		}
 		}
 		scope:ttb_aland_nordic_crown ?= {
 			change_relations = {
@@ -390,6 +434,32 @@ aland_question.7 = {
 	option = {
 		name = aland_question.7.a
 		default_option = yes
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_variable = ttb_aland_swedish_purged }
+				add = 40
+			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_aland_final_antagonism
+					var:ttb_aland_final_antagonism >= 60
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = { has_variable = ttb_aland_sweden_pressed }
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					scope:ttb_aland_nordic_crown ?= {
+						relations:root < 0
+					}
+				}
+				add = 15
+			}
+		}
 		scope:ttb_aland_nordic_crown ?= {
 			change_relations = {
 				country = root
@@ -401,6 +471,17 @@ aland_question.7 = {
 	}
 	option = {
 		name = aland_question.7.b
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_variable = ttb_aland_sweden_conciliatory }
+				add = 20
+			}
+			modifier = {
+				trigger = { has_variable = ttb_aland_swedish_purged }
+				add = -20
+			}
+		}
 		add_modifier = {
 			name = finland_aland_autonomy
 			years = 5
@@ -411,10 +492,36 @@ aland_question.7 = {
 	}
 	option = {
 		name = aland_question.7.c
-		trigger = { ttb_can_cede_aland_to_sweden = yes }
+		trigger = {
+			ttb_can_cede_aland_to_sweden = yes
+			NOT = { has_variable = ttb_aland_swedish_purged }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					scope:ttb_aland_nordic_crown ?= {
+						relations:root >= 40
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = { has_variable = ttb_aland_sweden_conciliatory }
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_aland_final_antagonism
+					var:ttb_aland_final_antagonism >= 50
+				}
+				add = -20
+			}
+		}
 		if = {
 			limit = {
 				ttb_can_cede_aland_to_sweden = yes
+				NOT = { has_variable = ttb_aland_swedish_purged }
 				exists = scope:ttb_aland_nordic_crown
 			}
 			scope:aland_scope = {
@@ -429,7 +536,15 @@ aland_question.7 = {
 			}
 		}
 	}
-	
+
+	after = {
+		hidden_effect = {
+			if = { limit = { has_variable = ttb_aland_sweden_pressed } remove_variable = ttb_aland_sweden_pressed }
+			if = { limit = { has_variable = ttb_aland_sweden_conciliatory } remove_variable = ttb_aland_sweden_conciliatory }
+			if = { limit = { has_variable = ttb_aland_swedish_purged } remove_variable = ttb_aland_swedish_purged }
+			if = { limit = { has_variable = ttb_aland_final_antagonism } remove_variable = ttb_aland_final_antagonism }
+		}
+	}
 }
 # The Final Straw
 aland_question.8 = {
@@ -492,6 +607,7 @@ aland_question.8 = {
 	option = {
 		name = aland_question.8.b
 		default_option = yes
+		set_variable = ttb_aland_swedish_purged
 		if = {
 			limit = { country_has_primary_culture = cu:swedish }
 			remove_primary_culture = cu:swedish

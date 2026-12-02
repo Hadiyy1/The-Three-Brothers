@@ -147,6 +147,17 @@ ttb_crown_strip_monarchy_modifiers = {
 		if = { limit = { has_modifier = ttb_praetorian_crown } remove_modifier = ttb_praetorian_crown }
 		if = { limit = { has_modifier = ttb_praetorian_expenses } remove_modifier = ttb_praetorian_expenses }
 		if = { limit = { has_modifier = ttb_crown_clemency_scandal } remove_modifier = ttb_crown_clemency_scandal }
+		if = { limit = { has_modifier = ttb_karl_xv_ulriksdal_pledge } remove_modifier = ttb_karl_xv_ulriksdal_pledge }
+		if = { limit = { has_modifier = ttb_karl_xv_cabinet_bypassed } remove_modifier = ttb_karl_xv_cabinet_bypassed }
+		if = { limit = { has_modifier = ttb_karl_xv_cabinet_restraint } remove_modifier = ttb_karl_xv_cabinet_restraint }
+		if = { limit = { has_modifier = ttb_karl_xv_scandinavian_disillusion } remove_modifier = ttb_karl_xv_scandinavian_disillusion }
+		if = { limit = { has_modifier = ttb_karl_xv_cautious_mediation } remove_modifier = ttb_karl_xv_cautious_mediation }
+		if = { limit = { has_modifier = ttb_borggard_royal_stand } remove_modifier = ttb_borggard_royal_stand }
+		if = { limit = { has_modifier = ttb_borggard_workers_march } remove_modifier = ttb_borggard_workers_march }
+		if = { limit = { has_modifier = ttb_borggard_parliamentary_triumph } remove_modifier = ttb_borggard_parliamentary_triumph }
+		if = { limit = { has_modifier = ttb_borggard_peasant_outrage } remove_modifier = ttb_borggard_peasant_outrage }
+		if = { limit = { has_modifier = ttb_borggard_caretaker_truce } remove_modifier = ttb_borggard_caretaker_truce }
+		if = { limit = { has_modifier = ttb_borggard_defense_levy } remove_modifier = ttb_borggard_defense_levy }
 		every_scope_character = {
 			limit = { has_modifier = sweden_strong_king }
 			remove_modifier = sweden_strong_king
@@ -154,6 +165,14 @@ ttb_crown_strip_monarchy_modifiers = {
 		every_scope_character = {
 			limit = { has_modifier = sweden_rally_around_the_king }
 			remove_modifier = sweden_rally_around_the_king
+		}
+		every_scope_character = {
+			limit = { has_modifier = ttb_karl_xv_soldier_king }
+			remove_modifier = ttb_karl_xv_soldier_king
+		}
+		every_scope_character = {
+			limit = { has_modifier = ttb_borggard_king_voice }
+			remove_modifier = ttb_borggard_king_voice
 		}
 	}
 }
@@ -230,6 +249,8 @@ ttb_ensure_bernadotte_line = {
 				NOT = { has_variable = ttb_spawned_karl_xv }
 			}
 			set_variable = ttb_spawned_karl_xv
+			if = { limit = { has_variable = ttb_oscar_karl_xv_wait_started } remove_variable = ttb_oscar_karl_xv_wait_started }
+			if = { limit = { has_variable = ttb_oscar_karl_xv_wait } remove_variable = ttb_oscar_karl_xv_wait }
 		}
 		if = {
 			limit = {
@@ -258,12 +279,26 @@ ttb_ensure_bernadotte_line = {
 				game_date >= 1844.1.1
 				game_date < 1872.9.18
 				NOT = { has_variable = ttb_spawned_karl_xv }
+				NOT = { any_scope_character = { has_template = swe_charles_bernadotte_template } }
 			}
-			set_variable = ttb_spawned_karl_xv
-			ttb_retire_non_historical_heir = yes
-			create_character = {
-				template = swe_charles_bernadotte_template
-				heir = yes
+			# Wait past vanilla sweden_monarchy.1's 90-120 day on_new_ruler delay so we never spawn a duplicate Karl XV.
+			if = {
+				limit = { NOT = { has_variable = ttb_oscar_karl_xv_wait_started } }
+				set_variable = ttb_oscar_karl_xv_wait_started
+				set_variable = {
+					name = ttb_oscar_karl_xv_wait
+					days = 150
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_variable = ttb_oscar_karl_xv_wait } }
+				set_variable = ttb_spawned_karl_xv
+				if = { limit = { has_variable = ttb_oscar_karl_xv_wait_started } remove_variable = ttb_oscar_karl_xv_wait_started }
+				ttb_retire_non_historical_heir = yes
+				create_character = {
+					template = swe_charles_bernadotte_template
+					heir = yes
+				}
 			}
 		}
 		if = {

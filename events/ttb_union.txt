@@ -368,6 +368,92 @@ ttb_union.3 = {
 	}
 }
 
+# 4. The Morning Gift / Morgongåvan (Oscar I, 1844)
+ttb_union.4 = {
+	type = country_event
+	is_popup = yes
+
+	title = ttb_union.4.t
+	desc = ttb_union.4.d
+	flavor = ttb_union.4.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:swedish_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		c:NOR ?= {
+			save_scope_as = norway_scope
+		}
+		set_variable = ttb_union_morgongava_fired
+	}
+
+	option = {
+		name = ttb_union.4.a
+		default_option = yes
+		ai_chance = {
+			base = 75
+		}
+		ttb_crown_lose_control = { AMOUNT = 20 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		ttb_union_change_cohesion = { AMOUNT = 12 }
+		ttb_union_change_strain = { AMOUNT = -10 }
+		add_modifier = {
+			name = ttb_union_morgongava_goodwill
+			years = 5
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 20
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = -10
+			}
+			add_loyalists = {
+				value = 0.05
+			}
+		}
+	}
+
+	option = {
+		name = ttb_union.4.b
+		ai_chance = {
+			base = 25
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ttb_union_change_strain = { AMOUNT = 12 }
+		add_modifier = {
+			name = ttb_union_morgongava_resentment
+			years = 5
+		}
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = -15
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = 12
+			}
+			add_radicals = {
+				value = 0.05
+			}
+		}
+	}
+}
+
 # 5. Military Brinkmanship: Mobilization on the Frontier (Sweden)
 ttb_union.5 = {
 	type = country_event
@@ -436,6 +522,9 @@ ttb_union.5 = {
 
 	option = {
 		name = ttb_union.5.b
+		trigger = {
+			NOT = { has_variable = ttb_union_walked_out_karlstad }
+		}
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -462,6 +551,31 @@ ttb_union.5 = {
 			}
 			trigger_event = { id = norway_flavor.10 popup = yes }
 		}
+	}
+
+	option = {
+		name = ttb_union.5.c
+		trigger = {
+			has_variable = ttb_union_walked_out_karlstad
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					ttb_norway_has_gp_backer = yes
+				}
+				add = 50
+			}
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization }
+			remove_modifier = ttb_union_border_mobilization
+		}
+		if = {
+			limit = { has_modifier = ttb_union_border_mobilization_expenses }
+			remove_modifier = ttb_union_border_mobilization_expenses
+		}
+		ttb_union_apply_humiliated_dissolution = yes
 	}
 }
 
@@ -626,8 +740,15 @@ ttb_union.6 = {
 			limit = { has_variable = ttb_norway_push_for_independence }
 			remove_variable = ttb_norway_push_for_independence
 		}
-		add_radicals = {
-			value = 0.08
+		show_as_tooltip = {
+			add_modifier = {
+				name = norway_lost_the_union_crises
+				years = 10
+				is_decaying = yes
+			}
+			add_radicals = {
+				value = 0.12
+			}
 		}
 		c:SWE ?= {
 			trigger_event = { id = ttb_union.8 popup = yes }
@@ -805,6 +926,9 @@ ttb_union.9 = {
 		}
 		ttb_crown_lose_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = 25 }
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -25 name = scandinavism_progress_bar }
+		}
 		add_radicals = {
 			value = 0.15
 			pop_type = officers

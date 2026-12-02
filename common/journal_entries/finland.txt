@@ -183,7 +183,7 @@ finland_aland_question = {
 			chance_to_happen = 20
 			40 = aland_question.3
 			40 = aland_question.5
-			1 = aland_question.6
+			20 = aland_question.6
 		}
 		effect = {
 			if = {
@@ -222,6 +222,10 @@ finland_aland_question = {
 			}
 		}
 		effect = {
+			set_variable = {
+				name = ttb_aland_final_antagonism
+				value = "scope:journal_entry.scripted_bar_progress(ttb_swedish_finnish_antagonism_progress_bar)"
+			}
 			trigger_event = {
 				id = aland_question.7 popup = yes
 			}
@@ -240,7 +244,12 @@ finland_aland_question = {
 				}
 			}
 		}
-		effect = { }
+		effect = {
+			if = { limit = { has_variable = ttb_aland_sweden_pressed } remove_variable = ttb_aland_sweden_pressed }
+			if = { limit = { has_variable = ttb_aland_sweden_conciliatory } remove_variable = ttb_aland_sweden_conciliatory }
+			if = { limit = { has_variable = ttb_aland_swedish_purged } remove_variable = ttb_aland_swedish_purged }
+			if = { limit = { has_variable = ttb_aland_final_antagonism } remove_variable = ttb_aland_final_antagonism }
+		}
 	}
 	weight = 100
 }

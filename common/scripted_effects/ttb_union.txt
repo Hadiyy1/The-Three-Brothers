@@ -56,6 +56,8 @@ ttb_union_cleanup = {
 	if = { limit = { has_variable = ttb_union_war_fought } remove_variable = ttb_union_war_fought }
 	if = { limit = { has_variable = ttb_union_wargoal_enforced } remove_variable = ttb_union_wargoal_enforced }
 	if = { limit = { has_variable = ttb_union_halted_at_border } remove_variable = ttb_union_halted_at_border }
+	if = { limit = { has_variable = ttb_union_morgongava_fired } remove_variable = ttb_union_morgongava_fired }
+	if = { limit = { has_variable = ttb_union_walked_out_karlstad } remove_variable = ttb_union_walked_out_karlstad }
 	if = { limit = { has_variable = ttb_union_stattholder_fired } remove_variable = ttb_union_stattholder_fired }
 	if = { limit = { has_variable = ttb_union_mellanrikslagen_fired } remove_variable = ttb_union_mellanrikslagen_fired }
 	if = { limit = { has_variable = ttb_union_riksretten_fired } remove_variable = ttb_union_riksretten_fired }
@@ -77,6 +79,9 @@ ttb_union_apply_equal_monarchy = {
 	set_variable = ttb_union_settled_equal_union
 	ttb_crown_lose_control = { AMOUNT = 50 }
 	ttb_crown_change_tension = { AMOUNT = -10 }
+	je:scandinavian_pan_nationalism ?= {
+		add_progress = { value = 30 name = scandinavism_progress_bar }
+	}
 	add_modifier = {
 		name = ttb_karlstad_equal_union
 		years = 5
@@ -119,6 +124,9 @@ ttb_union_apply_peaceful_dissolution = {
 	set_variable = ttb_union_settled_dissolution
 	ttb_crown_lose_control = { AMOUNT = 80 }
 	ttb_crown_change_tension = { AMOUNT = 15 }
+	je:scandinavian_pan_nationalism ?= {
+		add_progress = { value = 15 name = scandinavism_progress_bar }
+	}
 	add_modifier = {
 		name = ttb_union_karlstad_goodwill
 		years = 10
@@ -203,6 +211,67 @@ ttb_union_apply_peaceful_dissolution = {
 	}
 }
 
+ttb_union_apply_humiliated_dissolution = {
+	set_variable = ttb_union_settled_dissolution
+	ttb_crown_lose_control = { AMOUNT = 130 }
+	ttb_crown_change_tension = { AMOUNT = 20 }
+	je:scandinavian_pan_nationalism ?= {
+		add_progress = { value = -15 name = scandinavism_progress_bar }
+	}
+	add_modifier = {
+		name = ttb_union_shattered_humiliation
+		years = 5
+		is_decaying = yes
+	}
+	add_radicals = {
+		value = 0.15
+		pop_type = officers
+	}
+	add_radicals = {
+		value = 0.12
+		pop_type = aristocrats
+	}
+	add_radicals = {
+		value = 0.05
+	}
+	ig:ig_armed_forces ?= {
+		add_modifier = {
+			name = ttb_union_dissolution_bitter
+			years = 5
+			is_decaying = yes
+		}
+	}
+	ig:ig_landowners ?= {
+		add_modifier = {
+			name = ttb_union_dissolution_bitter
+			years = 5
+			is_decaying = yes
+		}
+	}
+	c:NOR ?= {
+		if = {
+			limit = { has_modifier = ttb_norway_autonomous_union }
+			remove_modifier = ttb_norway_autonomous_union
+		}
+		if = {
+			limit = { is_subject_of = root }
+			make_independent = yes
+		}
+		change_relations = {
+			country = root
+			value = 10
+		}
+		trigger_event = { id = norway_flavor.11 popup = yes }
+	}
+	if = {
+		limit = { exists = c:NOR }
+		create_bidirectional_truce = {
+			country = c:NOR
+			months = 60
+		}
+	}
+}
+
 ttb_union_apply_peaceful_amalgamation = {
 	set_variable = ttb_union_settled_amalgamation
 	if = {
@@ -213,6 +282,13 @@ ttb_union_apply_peaceful_amalgamation = {
 				is_at_war = no
 				is_diplomatic_play_committed_participant = no
 			}
+		}
+		if = {
+			limit = {
+				is_player = no
+				c:NOR ?= { is_player = yes }
+			}
+			c:NOR ?= { play_as = root }
 		}
 		annex_with_incorporation = c:NOR
 	}
@@ -264,11 +340,21 @@ ttb_union_apply_forced_amalgamation = {
 				is_diplomatic_play_committed_participant = no
 			}
 		}
+		if = {
+			limit = {
+				is_player = no
+				c:NOR ?= { is_player = yes }
+			}
+			c:NOR ?= { play_as = root }
+		}
 		annex = c:NOR
 	}
 	change_infamy = 20
 	ttb_crown_gain_control = { AMOUNT = 80 }
 	ttb_crown_change_tension = { AMOUNT = 20 }
+	je:scandinavian_pan_nationalism ?= {
+		add_progress = { value = -35 name = scandinavism_progress_bar }
+	}
 	add_modifier = {
 		name = ttb_union_amalgamated_realm
 		years = 20

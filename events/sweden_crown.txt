@@ -244,6 +244,10 @@ sweden_crown.4 = {
 				max = 2500
 			}
 		}
+		add_modifier = {
+			name = ttb_crown_monument_prestige
+			years = 5
+		}
 		ttb_crown_boost_royalists = { YEARS = 2 }
 		add_loyalists = {
 			value = 0.03
@@ -354,7 +358,6 @@ sweden_crown.6 = {
 	trigger = {
 		country_has_monarchy_law = yes
 		NOT = { has_variable = A_question_of_inheritance }
-		NOT = { has_variable = ttb_crown_flavor_cooldown }
 		ruler ?= {
 			has_template = swe_oscar_bernadotte_template
 		}
@@ -366,8 +369,8 @@ sweden_crown.6 = {
 		}
 		set_variable = A_question_of_inheritance
 		set_variable = {
-			name = ttb_crown_flavor_cooldown
-			years = 3
+			name = ttb_oscar_reform_spacing
+			days = 365
 		}
 	}
 
@@ -659,7 +662,6 @@ sweden_crown.10 = {
 			has_template = swe_oscar_bernadotte_template
 		}
 		NOT = { has_variable = ttb_a_reform_from_the_crown }
-		NOT = { has_variable = ttb_crown_flavor_cooldown }
 	}
 
 	immediate = {
@@ -667,10 +669,6 @@ sweden_crown.10 = {
 			save_scope_as = swedish_king
 		}
 		set_variable = ttb_a_reform_from_the_crown
-		set_variable = {
-			name = ttb_crown_flavor_cooldown
-			years = 3
-		}
 	}
 
 	option = {
@@ -750,6 +748,21 @@ sweden_crown.11 = {
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		ttb_union_change_strain = { AMOUNT = 15 }
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_union_centralization_condemned
+				years = 3
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = academics
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clerks
+		}
 		c:NOR ?= {
 			change_relations = {
 				country = root
@@ -846,6 +859,21 @@ sweden_crown.12 = {
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 10 }
 		ttb_union_change_strain = { AMOUNT = 12 }
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_union_centralization_condemned
+				years = 3
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = academics
+		}
+		add_radicals = {
+			value = small_radicals
+			pop_type = clerks
+		}
 		c:NOR ?= {
 			set_variable = ttb_union_flag_vetoed
 			change_relations = {
@@ -1137,8 +1165,14 @@ sweden_crown.15 = {
 					attitude = domineering
 				}
 			}
+			NOT = { has_variable = ttb_union_walked_out_karlstad }
 			c:NOR ?= {
-				relations:root >= -25
+				is_subject_of = root
+				relations:root >= 20
+				liberty_desire < 60
+			}
+			je:je_ttb_united_kingdoms ?= {
+				"scripted_bar_progress(ttb_union_cohesion_bar)" >= 45
 			}
 		}
 		ai_chance = {
@@ -1146,7 +1180,7 @@ sweden_crown.15 = {
 			modifier = {
 				trigger = {
 					c:NOR ?= {
-						relations:root >= 0
+						relations:root >= 50
 					}
 				}
 				add = 30
@@ -1200,6 +1234,7 @@ sweden_crown.15 = {
 				value = 0.08
 			}
 		}
+		set_variable = { name = ttb_union_walked_out_karlstad years = 5 }
 		trigger_event = { id = ttb_union.5 popup = yes days = 7 }
 	}
 }
@@ -2589,6 +2624,334 @@ sweden_crown.30 = {
 		add_radicals = {
 			value = 0.08
 			pop_type = clerks
+		}
+	}
+}
+
+# 31. The Promise of Ulriksdal (Karl XV, 1863-1864)
+sweden_crown.31 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.31.t
+	desc = sweden_crown.31.d
+	flavor = sweden_crown.31.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:swedish_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		set_variable = ttb_ulriksdal_gamble_fired
+	}
+
+	option = {
+		name = sweden_crown.31.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					has_journal_entry = scandinavian_pan_nationalism
+				}
+				add = 25
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 80 }
+		ttb_crown_change_tension = { AMOUNT = 12 }
+		add_modifier = {
+			name = ttb_karl_xv_ulriksdal_pledge
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_karl_xv_cabinet_bypassed
+			years = 4
+			is_decaying = yes
+		}
+		ruler ?= {
+			add_modifier = {
+				name = ttb_karl_xv_soldier_king
+				years = 5
+			}
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = 15 name = scandinavism_progress_bar }
+		}
+		c:DEN ?= {
+			change_relations = {
+				country = root
+				value = 25
+			}
+		}
+		if = {
+			limit = {
+				exists = c:DEN
+				is_at_war = no
+				NOT = { has_subject_relation_with = c:DEN }
+				c:DEN ?= {
+					is_subject = no
+					is_at_war = no
+					NOT = { has_war_with = root }
+					NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+				}
+				NOT = {
+					any_scope_treaty = {
+						binds = c:DEN
+						any_scope_article = {
+							OR = {
+								has_type = defensive_pact
+								has_type = alliance
+								has_type = guarantee_independence
+							}
+						}
+					}
+				}
+			}
+			create_treaty = {
+				name = ttb_treaty_ulriksdal_pledge
+				first_country = root
+				second_country = c:DEN
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+			hidden_effect = {
+				set_mutual_secret_goal = {
+					country = c:DEN
+					secret_goal = befriend
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:DEN
+				c:DEN ?= {
+					is_subject = no
+					NOT = { has_war_with = root }
+					NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+				}
+			}
+			c:DEN = {
+				set_owes_obligation_to = {
+					country = root
+					setting = yes
+				}
+			}
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = academics
+		}
+	}
+
+	option = {
+		name = sweden_crown.31.b
+		default_option = yes
+		ai_chance = {
+			base = 55
+		}
+		ttb_crown_lose_control = { AMOUNT = 80 }
+		ttb_crown_change_tension = { AMOUNT = -8 }
+		add_modifier = {
+			name = ttb_karl_xv_cabinet_restraint
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_karl_xv_scandinavian_disillusion
+			years = 4
+			is_decaying = yes
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -10 name = scandinavism_progress_bar }
+		}
+		c:DEN ?= {
+			change_relations = {
+				country = root
+				value = -20
+			}
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = officers
+		}
+	}
+
+	option = {
+		name = sweden_crown.31.c
+		ai_chance = {
+			base = 20
+		}
+		ttb_crown_gain_control = { AMOUNT = 10 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		add_modifier = {
+			name = ttb_karl_xv_cautious_mediation
+			years = 4
+		}
+		je:scandinavian_pan_nationalism ?= {
+			add_progress = { value = -5 name = scandinavism_progress_bar }
+		}
+		c:DEN ?= {
+			change_relations = {
+				country = root
+				value = -10
+			}
+		}
+	}
+}
+
+# 32. The Courtyard Crisis / Borggårdskrisen (Gustaf V, 1913+)
+sweden_crown.32 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_crown.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.32.d_sca
+				trigger = { c:SCA ?= this }
+			}
+			desc = sweden_crown.32.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = sweden_crown.32.f_sca
+				trigger = { c:SCA ?= this }
+			}
+			desc = sweden_crown.32.f
+		}
+	}
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:swedish_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+
+	duration = 3
+
+	trigger = {
+		ttb_is_sweden_or_swedish_sca = yes
+		country_has_monarchy_law = yes
+		country_has_voting_franchise = yes
+		has_gov_regency = no
+		is_at_war = no
+		game_date >= 1913.1.1
+		NOT = { has_variable = ttb_borggard_crisis_fired }
+	}
+
+	immediate = {
+		ruler ?= {
+			save_scope_as = swedish_king
+		}
+		set_variable = ttb_borggard_crisis_fired
+	}
+
+	option = {
+		name = sweden_crown.32.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					ig:ig_landowners ?= { is_in_government = yes }
+				}
+				add = 20
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 100 }
+		ttb_crown_change_tension = { AMOUNT = 18 }
+		ruler ?= {
+			add_modifier = {
+				name = ttb_borggard_king_voice
+				years = 4
+			}
+		}
+		add_modifier = {
+			name = ttb_borggard_royal_stand
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_borggard_workers_march
+			years = 4
+			is_decaying = yes
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = laborers
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = machinists
+		}
+	}
+
+	option = {
+		name = sweden_crown.32.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia ?= { is_in_government = yes }
+				}
+				add = 20
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 100 }
+		ttb_crown_change_tension = { AMOUNT = -12 }
+		add_modifier = {
+			name = ttb_borggard_parliamentary_triumph
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_borggard_peasant_outrage
+			years = 4
+			is_decaying = yes
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = officers
+		}
+		add_radicals = {
+			value = 0.05
+			pop_type = aristocrats
+		}
+	}
+
+	option = {
+		name = sweden_crown.32.c
+		default_option = yes
+		ai_chance = {
+			base = 50
+		}
+		ttb_crown_gain_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 8 }
+		add_modifier = {
+			name = ttb_borggard_caretaker_truce
+			years = 5
+		}
+		add_modifier = {
+			name = ttb_borggard_defense_levy
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 12000
+				min = 500
+				max = 6000
+			}
 		}
 	}
 }

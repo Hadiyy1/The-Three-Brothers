@@ -59,6 +59,25 @@ ttb_on_become_independent = {
 			limit = { has_modifier = ttb_norway_war_of_independence }
 			remove_modifier = ttb_norway_war_of_independence
 		}
+		if = {
+			limit = { c:NOR ?= this }
+			every_country = {
+				limit = {
+					OR = {
+						c:SWE ?= this
+						c:SCA ?= this
+					}
+				}
+				if = {
+					limit = { has_modifier = ttb_union_dual_monarchy_accord }
+					remove_modifier = ttb_union_dual_monarchy_accord
+				}
+				if = {
+					limit = { has_modifier = ttb_karlstad_equal_union }
+					remove_modifier = ttb_karlstad_equal_union
+				}
+			}
+		}
 	}
 }
 

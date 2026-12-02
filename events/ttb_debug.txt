@@ -1191,6 +1191,48 @@ ttb_debug.32 = {
 	}
 }
 
+# Vertical 1 Debug Helper: The Morning Gift / Morgongåvan (ttb_union.4)
+ttb_debug.33 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
 
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_union_morgongava_fired }
+			remove_variable = ttb_union_morgongava_fired
+		}
+		trigger_event = { id = ttb_union.4 popup = yes }
+	}
+}
 
+# Vertical 1 Debug Helper: Karl XV - The Promise of Ulriksdal (sweden_crown.31)
+ttb_debug.34 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_ulriksdal_gamble_fired }
+			remove_variable = ttb_ulriksdal_gamble_fired
+		}
+		trigger_event = { id = sweden_crown.31 popup = yes }
+	}
+}
+
+# Vertical 1 Debug Helper: Gustaf V - The Courtyard Crisis (sweden_crown.32)
+ttb_debug.35 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_borggard_crisis_fired }
+			remove_variable = ttb_borggard_crisis_fired
+		}
+		trigger_event = { id = sweden_crown.32 popup = yes }
+	}
+}
 

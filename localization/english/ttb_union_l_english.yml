@@ -101,6 +101,8 @@
  ttb_union_dissolution_bitter: "Bitter over Loss of Norway"
  ttb_union_nordic_crown_legacy: "Union Legacy in Scandinavia"
  ttb_union_shattered_humiliation: "Humiliation of the Broken Union"
+ ttb_union_morgongava_goodwill: "Bestowed the Morning Gift"
+ ttb_union_morgongava_resentment: "Withheld the Morning Gift"
 
  ttb_union.1.t: "The Stattholder Dispute"
  ttb_union.1.d: "A fresh constitutional storm has broken over Christiania. The Norwegian Storting has voted once again to abolish the despised office of Stattholder—the King's Viceroy in Norway—which Norwegian patriots view as a badge of provincial subordination. In Stockholm, however, conservative peers in the Riksdag warn that abolishing the Viceroyalty without their consent tramples upon the Riksakt and invites Norway to drift out of the Crown's orbit."
@@ -121,6 +123,12 @@
  ttb_union.3.a: "Swallow the verdict and swear in Johan Sverdrup's ministry."
  ttb_union.3.b: "Back royal prerogative in Christiania and refuse parliamentary rule."
 
+ ttb_union.4.t: "The Morning Gift"
+ ttb_union.4.d: "Newly ascended to the dual thrones, [SCOPE.sCharacter('swedish_king').GetFullName] proposes a graceful 'Morning Gift'—Morgongåvan—to quiet Norwegian suspicion from the old reign: granting Norway a distinct merchant ensign with the shared Union canton, placing the Norwegian title ahead on Norwegian coins and decrees, and recognizing Christiania's right to its own coat of arms. In Stockholm, conservative peers grumble that symbols today become demands tomorrow."
+ ttb_union.4.f: "\"Win their hearts with heraldry and colors,\" remarked [SCOPE.sCharacter('swedish_king').GetFullName] as the naval ensign sketches were unrolled before the joint cabinet, \"and the Storting will spend less breath doubting our good faith.\""
+ ttb_union.4.a: "Bestow the Morning Gift and grant Norway's merchant flag."
+ ttb_union.4.b: "Withhold heraldic concessions—the 1814 symbols stand as written."
+
  ttb_union.5.t: "Mobilization on the Frontier"
  ttb_union.5.d_dominant: "Swedish regiments are concentrating along the road from Karlstad toward Kongsvinger while coastal ironclads raise steam off Gothenburg. Intelligence from Christiania confirms that Norway's small regular brigades stand outnumbered and isolated without Great Power guarantees. A decisive ultimatum may force the Storting to blink before a shot is fired."
  ttb_union.5.d_gp: "Regiments are entraining for Värmland, yet grave dispatches have reached Stockholm from the Great Power chancelleries. Envoys warn that a Scandinavian war will not remain local, and foreign warships are already watching the Skagerrak. If Norway receives our ultimatum under foreign shelter, Christiania may well choose steel over submission."
@@ -128,6 +136,7 @@
  ttb_union.5.f: "Along the telegraph wires between Stockholm Palace and the Värmland frontier, every regiment's readiness is tallied by the hour. The next dispatch crosses the point of no return."
  ttb_union.5.a: "Send the 48-hour ultimatum to Christiania!"
  ttb_union.5.b: "Halt at the border and propose talks at Karlstad."
+ ttb_union.5.c: "Order the regiments home—accept peaceful dissolution of the Union."
 
  ttb_union.6.t: "Stockholm's Ultimatum"
  ttb_union.6.d: "A sealed dispatch from [SCOPE.sCountry('sweden_scope').GetName] lies before the Storting. Swedish regiments have mobilized on the Värmland frontier, and [SCOPE.sCountry('sweden_scope').GetRuler.GetPrimaryRoleTitle] [SCOPE.sCountry('sweden_scope').GetRuler.GetFirstName]'s ministers demand within forty-eight hours that Christiania retract its defiance, dismiss rebellious deputies, and submit to the supremacy of the Riksakt—or face immediate armed coercion."

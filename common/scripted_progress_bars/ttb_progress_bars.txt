@@ -266,7 +266,7 @@ crowns_control_progress_bar = {
 			limit = {
 				any_interest_group = {
 					is_in_government = yes
-					leader = {
+					leader ?= {
 						OR = {
 							has_ideology = ideology:ideology_royalist
 							has_ideology = ideology:ideology_authoritarian
@@ -280,7 +280,7 @@ crowns_control_progress_bar = {
 				every_interest_group = {
 					limit = {
 						is_in_government = yes
-						leader = {
+						leader ?= {
 							OR = {
 								has_ideology = ideology:ideology_royalist
 								has_ideology = ideology:ideology_authoritarian
@@ -378,7 +378,7 @@ crowns_control_progress_bar = {
 			limit = {
 				any_interest_group = {
 					is_in_government = yes
-					leader = {
+					leader ?= {
 						OR = {
 							has_ideology = ideology:ideology_liberal_leader
 							has_ideology = ideology:ideology_market_liberal
@@ -393,7 +393,7 @@ crowns_control_progress_bar = {
 				every_interest_group = {
 					limit = {
 						is_in_government = yes
-						leader = {
+						leader ?= {
 							OR = {
 								has_ideology = ideology:ideology_liberal_leader
 								has_ideology = ideology:ideology_market_liberal
@@ -411,7 +411,7 @@ crowns_control_progress_bar = {
 			limit = {
 				any_interest_group = {
 					is_in_government = yes
-					leader = {
+					leader ?= {
 						OR = {
 							has_ideology = ideology:ideology_republican_leader
 							has_ideology = ideology:ideology_radical
@@ -430,7 +430,7 @@ crowns_control_progress_bar = {
 				every_interest_group = {
 					limit = {
 						is_in_government = yes
-						leader = {
+						leader ?= {
 							OR = {
 								has_ideology = ideology:ideology_republican_leader
 								has_ideology = ideology:ideology_radical
@@ -563,7 +563,7 @@ ttb_constitutional_tension_bar = {
 			}
 			add = {
 				desc = "ttb_tension_constitutional_crisis_extremes"
-				value = 3.0
+				value = 2.0
 			}
 			else = {
 				limit = {
@@ -576,7 +576,7 @@ ttb_constitutional_tension_bar = {
 				}
 				add = {
 					desc = "ttb_tension_constitutional_extremes"
-					value = 2.0
+					value = 1.5
 				}
 			}
 		}
@@ -676,10 +676,6 @@ ttb_constitutional_tension_bar = {
 			limit = {
 				radical_fraction = {
 					value < 0.08
-				}
-				je:swedish_nordic_monarchy ?= {
-					"scripted_bar_progress(crowns_control_progress_bar)" > 100
-					"scripted_bar_progress(crowns_control_progress_bar)" < 900
 				}
 			}
 			subtract = {
@@ -791,7 +787,15 @@ ttb_aland_negotiations_progress_bar = {
 	default = yes
 
 	monthly_progress = {
-		add = 1
+		progress_condition = {
+			limit = {
+				always = yes
+			}
+			add = {
+				desc = "ttb_aland_negotiations_monthly_tt"
+				value = 1
+			}
+		}
 	}
 
 	start_value = 0
@@ -992,7 +996,7 @@ ttb_osterland_settlement_bar = {
 			}
 			add = {
 				desc = "ttb_osterland_at_peace_tt"
-				value = 1.0
+				value = 0.65
 			}
 			else = {
 				subtract = {
@@ -1010,7 +1014,7 @@ ttb_osterland_settlement_bar = {
 			}
 			add = {
 				desc = "ttb_osterland_low_agitation_tt"
-				value = 1.0
+				value = 0.65
 			}
 			else = {
 				limit = {
@@ -1020,7 +1024,7 @@ ttb_osterland_settlement_bar = {
 				}
 				add = {
 					desc = "ttb_osterland_moderate_agitation_tt"
-					value = 0.5
+					value = 0.35
 				}
 			}
 		}
@@ -1048,7 +1052,7 @@ ttb_osterland_settlement_bar = {
 			}
 			add = {
 				desc = "ttb_osterland_stable_admin_tt"
-				value = 0.75
+				value = 0.50
 			}
 		}
 
@@ -1061,7 +1065,7 @@ ttb_osterland_settlement_bar = {
 			}
 			add = {
 				desc = "ttb_osterland_active_policy_tt"
-				value = 0.75
+				value = 0.50
 			}
 		}
 

@@ -12,7 +12,7 @@
 		has_gov_regency = no
 		is_at_war = no
 		in_default = no
-		bureaucracy >= 0
+		bureaucracy >= 30
 		custom_tooltip = {
 			text = ttb_eriksgata_once_per_monarch_tt
 			ruler ?= {
@@ -62,15 +62,23 @@ ttb_bernadotte_dictamen_button = {
 		value = 0
 		if = {
 			limit = {
-				ig:ig_landowners ?= { is_in_government = yes }
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(ttb_constitutional_tension_bar)" < 65
+					"scripted_bar_progress(crowns_control_progress_bar)" < 850
+				}
 			}
-			add = 10
-		}
-		if = {
-			limit = {
-				ig:ig_armed_forces ?= { is_in_government = yes }
+			if = {
+				limit = {
+					ig:ig_landowners ?= { is_in_government = yes }
+				}
+				add = 10
 			}
-			add = 10
+			if = {
+				limit = {
+					ig:ig_armed_forces ?= { is_in_government = yes }
+				}
+				add = 10
+			}
 		}
 	}
 
@@ -113,9 +121,15 @@ ttb_bernadotte_defer_council_button = {
 		value = 0
 		if = {
 			limit = {
+				je:swedish_nordic_monarchy ?= {
+					"scripted_bar_progress(crowns_control_progress_bar)" > 150
+				}
 				OR = {
 					government_legitimacy < 60
 					ig:ig_intelligentsia ?= { is_in_government = yes }
+					je:swedish_nordic_monarchy ?= {
+						"scripted_bar_progress(ttb_constitutional_tension_bar)" >= 60
+					}
 				}
 			}
 			add = 15
@@ -155,12 +169,26 @@ ttb_bernadotte_constitutional_settlement_button = {
 	}
 
 	ai_chance = {
-		value = 25
+		value = 0
 		if = {
 			limit = {
-				game_date >= 1905.1.1
+				OR = {
+					has_variable = ttb_borggard_crisis_fired
+					game_date >= 1915.1.1
+				}
 			}
-			add = 75
+			add = 100
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = ttb_borggard_crisis_fired }
+				game_date < 1915.1.1
+				OR = {
+					ttb_crown_can_settle_sovereign = yes
+					ttb_crown_can_settle_parliament = yes
+				}
+			}
+			add = 25
 		}
 	}
 

@@ -270,7 +270,10 @@ scandinavia_flavor.3 = {
 	
 	immediate = {
 		if = {
-			limit = { NOT = { has_variable = ttb_sca_agitator_spawned } }
+			limit = {
+				NOT = { has_variable = ttb_sca_agitator_spawned }
+				empty_agitator_slots >= 1
+			}
 			set_variable = ttb_sca_agitator_spawned
 			if = {
 				limit = {
@@ -332,6 +335,20 @@ scandinavia_flavor.3 = {
 				has_variable = sca_agitator_var
 			}
 			save_scope_as = sca_agitator
+		}
+		if = {
+			limit = { NOT = { exists = scope:sca_agitator } }
+			ig:ig_intelligentsia ?= {
+				leader ?= {
+					save_scope_as = sca_agitator
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:sca_agitator } }
+			ruler ?= {
+				save_scope_as = sca_agitator
+			}
 		}
 		if = {
 			limit = {
@@ -795,6 +812,7 @@ scandinavia_flavor.9 = {
 	duration = 3
 
 	trigger = {
+		country_has_monarchy_law = yes
 	}
 
 	immediate = {
@@ -804,6 +822,8 @@ scandinavia_flavor.9 = {
 		name = scandinavia_flavor.9.a
 		default_option = yes
 		ai_chance = { base = 6 }
+		ttb_crown_gain_control = { AMOUNT = 30 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
 		every_political_movement = {
 			limit = {
 				is_political_movement_type = movement_scandinavia_pan_national
@@ -830,6 +850,8 @@ scandinavia_flavor.9 = {
 	option = {
 		name = scandinavia_flavor.9.b
 		ai_chance = { base = 4 }
+		ttb_crown_lose_control = { AMOUNT = 20 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
 		add_modifier = {
 			name = ttb_dynastic_restraint
 			years = 5
@@ -872,6 +894,8 @@ scandinavia_flavor.10 = {
 			value = 1
 		}
 		custom_tooltip = ttb_kalmar_will_enact_unitary_tt
+		ttb_crown_gain_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
 		add_modifier = {
 			name = scandinavia_low_local_autonomy
 		}
@@ -927,6 +951,8 @@ scandinavia_flavor.10 = {
 			value = 3
 		}
 		custom_tooltip = ttb_kalmar_will_enact_confederal_tt
+		ttb_crown_lose_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
 		add_modifier = {
 			name = scandinavia_high_local_autonomy
 		}
@@ -1091,6 +1117,13 @@ scandinavia_flavor.12 = {
 		else = {
 			add_modifier = {
 				name = scandinavian_monetary_union_mod
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = ttb_monetary_union_sca_progress_granted } }
+			set_variable = ttb_monetary_union_sca_progress_granted
+			je:scandinavian_pan_nationalism ?= {
+				add_progress = { value = 15 name = scandinavism_progress_bar }
 			}
 		}
 	}

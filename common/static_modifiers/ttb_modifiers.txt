@@ -245,7 +245,7 @@ sweden_royal_support = {
 }
 
 sweden_royal_suppress = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	political_movement_pop_attraction_mult = -0.1
 }
 
@@ -427,6 +427,10 @@ ttb_republic_born_in_fury = {
 ttb_crown_monument_expenses = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+}
+
+ttb_crown_monument_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	country_prestige_mult = 0.05
 }
 
@@ -1450,5 +1454,107 @@ ttb_officers_scorned_militia_draft = {
 	interest_group_approval_add = -3
 }
 
+# === Vertical 1: Morgongåvan, Karl XV Ulriksdal & Gustaf V Borggårdskrisen ===
 
+ttb_union_morgongava_goodwill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_landowners_approval_add = -1
+}
+
+ttb_union_morgongava_resentment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = 0.05
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ttb_karl_xv_ulriksdal_pledge = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.10
+	country_military_wages_mult = 0.15
+	unit_army_defense_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+ttb_karl_xv_soldier_king = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 20
+}
+
+ttb_karl_xv_cabinet_bypassed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -3
+	interest_group_ig_industrialists_approval_add = -2
+	political_movement_radicalism_add = 0.05
+}
+
+ttb_karl_xv_cabinet_restraint = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_intelligentsia_approval_add = 2
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+ttb_karl_xv_scandinavian_disillusion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+ttb_karl_xv_cautious_mediation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+ttb_borggard_king_voice = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 15
+}
+
+ttb_borggard_royal_stand = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.10
+	unit_army_defense_mult = 0.05
+	interest_group_ig_landowners_approval_add = 3
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+ttb_borggard_workers_march = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_trade_unions_approval_add = -4
+	interest_group_ig_intelligentsia_approval_add = -3
+	state_radicals_from_political_movements_mult = 0.15
+	political_movement_radicalism_add = 0.08
+}
+
+ttb_borggard_parliamentary_triumph = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	interest_group_ig_trade_unions_approval_add = 3
+	interest_group_ig_intelligentsia_approval_add = 3
+}
+
+ttb_borggard_peasant_outrage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_rural_folk_approval_add = -3
+	interest_group_ig_landowners_approval_add = -3
+	interest_group_ig_armed_forces_approval_add = -3
+	political_movement_radicalism_add = 0.05
+}
+
+ttb_borggard_caretaker_truce = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_loss_mult = -0.10
+	unit_army_defense_mult = 0.05
+	country_legitimacy_base_add = 5
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = -2
+}
+
+ttb_borggard_defense_levy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
 

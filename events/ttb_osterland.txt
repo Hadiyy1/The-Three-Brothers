@@ -314,7 +314,7 @@ ttb_osterland.3 = {
 		}
 		je:je_ttb_osterland ?= {
 			add_progress = { value = -15 name = ttb_osterland_agitation_bar }
-			add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+			add_progress = { value = 5 name = ttb_osterland_settlement_bar }
 		}
 		add_modifier = {
 			name = ttb_osterland_bilingual_courts_cost
@@ -463,7 +463,7 @@ ttb_osterland.4 = {
 		}
 		je:je_ttb_osterland ?= {
 			add_progress = { value = -5 name = ttb_osterland_agitation_bar }
-			add_progress = { value = 10 name = ttb_osterland_settlement_bar }
+			add_progress = { value = 5 name = ttb_osterland_settlement_bar }
 		}
 		add_modifier = {
 			name = ttb_osterland_municipal_charter_expenses
@@ -636,9 +636,33 @@ ttb_osterland.4 = {
 ttb_osterland.5 = {
 	type = country_event
 
-	title = ttb_osterland.5.t
-	desc = ttb_osterland.5.d
-	flavor = ttb_osterland.5.f
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.5.t_late
+				trigger = { game_date >= 1882.1.1 }
+			}
+			desc = ttb_osterland.5.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.5.d_late
+				trigger = { game_date >= 1882.1.1 }
+			}
+			desc = ttb_osterland.5.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = ttb_osterland.5.f_late
+				trigger = { game_date >= 1882.1.1 }
+			}
+			desc = ttb_osterland.5.f
+		}
+	}
 
 	event_image = {
 		video = "votp_agitator_speaking"
@@ -669,6 +693,7 @@ ttb_osterland.5 = {
 		}
 		if = {
 			limit = {
+				game_date < 1882.1.1
 				empty_agitator_slots >= 1
 				NOT = { has_global_variable = ttb_snellman_spawned }
 				NOT = { is_template_used = fin_johan_snellman_template }
@@ -1016,6 +1041,8 @@ ttb_osterland.7 = {
 		set_variable = ttb_osterland_bilingual_settled
 		set_global_variable = ttb_osterland_bilingual_settled_global
 		set_global_variable = ttb_finland_integration_settled_global
+		ttb_crown_lose_control = { AMOUNT = 30 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
 		if = {
 			limit = {
 				exists = c:FIN
@@ -1111,6 +1138,8 @@ ttb_osterland.7 = {
 			}
 		}
 		set_global_variable = ttb_finland_integration_settled_global
+		ttb_crown_gain_control = { AMOUNT = 40 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
 		if = {
 			limit = {
 				exists = c:FIN
