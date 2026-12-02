@@ -167,6 +167,12 @@ ttb_union.2 = {
 				}
 				add = 40
 			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_tullstriden_free_trade_won
+				}
+				add = 25
+			}
 		}
 		add_modifier = {
 			name = ttb_union_mellanrikslagen_renewed
@@ -222,6 +228,12 @@ ttb_union.2 = {
 					}
 				}
 				add = 60
+			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_tullstriden_protectionism_won
+				}
+				add = 30
 			}
 		}
 		add_modifier = {

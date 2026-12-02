@@ -92,6 +92,7 @@ sweden_flavor.1 = {
 					is_interest_group_type = ig_rural_folk
 					is_interest_group_type = ig_armed_forces
 					has_ideology = ideology:ideology_nordic_particularist
+					has_ideology = ideology:ideology_ttb_swedish_freeholder
 					leader ?= { has_ideology = ideology:ideology_jingoist_leader }
 				}
 			}
@@ -105,6 +106,7 @@ sweden_flavor.1 = {
 			pop_type = farmers
 			value = 0.05
 		}
+		ttb_crown_change_tension = { AMOUNT = -10 }
 	}
 	option = {
 		name = sweden_flavor.1.b
@@ -116,6 +118,8 @@ sweden_flavor.1 = {
 			}
 		}
 		remove_modifier = sweden_land_based_taxation_policies
+		ttb_crown_gain_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
 		ig:ig_armed_forces ?= {
 			add_modifier = {
 				name = sweden_unity_behind_new_policies
@@ -138,6 +142,7 @@ sweden_flavor.1 = {
 				OR = {
 					has_ideology = ideology:ideology_particularist
 					has_ideology = ideology:ideology_nordic_particularist
+					has_ideology = ideology:ideology_ttb_swedish_freeholder
 					leader ?= { has_ideology = ideology:ideology_pacifist }
 				}
 			}
@@ -218,6 +223,7 @@ sweden_flavor.1 = {
 			pop_type = aristocrats
 			value = 0.06
 		}
+		ttb_crown_lose_control = { AMOUNT = 25 }
 	}
 	after = {
 		if = { limit = { has_variable = ttb_defense_compromise_prepared } remove_variable = ttb_defense_compromise_prepared }
@@ -239,7 +245,7 @@ sweden_flavor.2 = {
 		video = "gfx/event_pictures/southamerica_election.bk2"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -247,20 +253,82 @@ sweden_flavor.2 = {
 	duration = 3
 	
 	cooldown = { days = normal_modifier_time }
+
+	immediate = {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { has_modifier = sweden_farmers_organising }
+				remove_modifier = sweden_farmers_organising
+			}
+		}
+		set_variable = ttb_lantmanna_established
+	}
 	
 	option = {
 		name = sweden_flavor.2.a
-		ig:ig_rural_folk = {
-			remove_modifier = sweden_farmers_organising
+		default_option = yes
+		ai_chance = {
+			base = 70
+		}
+		ig:ig_rural_folk ?= {
 			add_modifier = {
 				name = sweden_lantmannapartiet
 				months = -1
 			}
 		}
+		ttb_crown_lose_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.05
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_lantmanna_first_chamber_friction
+				years = 3
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.2.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 35
+			}
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = sweden_lantmannapartiet
+				months = -1
+			}
+			add_modifier = {
+				name = ttb_lantmanna_snubbed_caucus
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 30 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_modifier = {
+			name = ttb_first_chamber_coalition
+			years = 5
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.06
+		}
+		add_loyalists = {
+			pop_type = aristocrats
+			value = 0.04
+		}
 	}
 }
 
-# Spirit of Free Trade
+# Spirit of Free Trade (Tullstriden Free Trade Victory)
 sweden_flavor.3 = {
 	type = country_event
 	
@@ -272,7 +340,7 @@ sweden_flavor.3 = {
 		video = "gfx/event_pictures/europenorthamerica_capitalists_meeting.bk2"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -283,14 +351,84 @@ sweden_flavor.3 = {
 	
 	option = {
 		name = sweden_flavor.3.a
+		default_option = yes
+		ai_chance = {
+			base = 65
+		}
 		add_modifier = {
 			name = sweden_spirit_of_free_trade
-			days = normal_modifier_time
+			years = 10
+		}
+		ttb_crown_lose_control = { AMOUNT = 25 }
+		ttb_union_change_cohesion = { AMOUNT = 8 }
+		ttb_union_change_strain = { AMOUNT = -8 }
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = 10
+			}
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_tullstriden_agrarian_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_tullstriden_agrarian_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			pop_type = capitalists
+			value = 0.04
+		}
+		add_loyalists = {
+			pop_type = laborers
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.05
+		}
+	}
+
+	option = {
+		name = sweden_flavor.3.b
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { ig:ig_rural_folk ?= { is_in_government = yes } }
+				add = 25
+			}
+		}
+		add_modifier = {
+			name = sweden_spirit_of_free_trade
+			years = 10
+		}
+		ttb_crown_lose_control = { AMOUNT = 25 }
+		ttb_union_change_cohesion = { AMOUNT = 5 }
+		add_modifier = {
+			name = ttb_tullstriden_agrarian_credit_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2500
+			}
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.03
 		}
 	}
 }
 
-# Spirit of Protectionism
+# Spirit of Protectionism (Tullstriden Protectionist Victory)
 sweden_flavor.4 = {
 	type = country_event
 	
@@ -302,7 +440,7 @@ sweden_flavor.4 = {
 		video = "gfx/event_pictures/europenorthamerica_capitalists_meeting.bk2"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -313,14 +451,98 @@ sweden_flavor.4 = {
 	
 	option = {
 		name = sweden_flavor.4.a
+		default_option = yes
+		ai_chance = {
+			base = 60
+		}
 		add_modifier = {
 			name = sweden_spirit_of_protectionism
-			days = normal_modifier_time
+			years = 10
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ttb_union_change_strain = { AMOUNT = 10 }
+		c:NOR ?= {
+			change_relations = {
+				country = root
+				value = -10
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_tullstriden_svalttullar_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_tullstriden_svalttullar_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = aristocrats
+			value = 0.05
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.06
+		}
+	}
+
+	option = {
+		name = sweden_flavor.4.b
+		trigger = {
+			exists = c:NOR
+			c:NOR ?= { is_subject_of = root }
+		}
+		ai_chance = {
+			base = 40
+		}
+		add_modifier = {
+			name = sweden_spirit_of_protectionism
+			years = 10
+		}
+		ttb_crown_gain_control = { AMOUNT = 15 }
+		ttb_union_change_cohesion = { AMOUNT = 5 }
+		add_modifier = {
+			name = ttb_tullstriden_border_rebate_expenses
+			years = 5
+			multiplier = {
+				value = gdp
+				divide = 18000
+				min = 200
+				max = 2500
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_tullstriden_svalttullar_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_lantmanna_first_chamber_friction
+				years = 3
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.04
 		}
 	}
 }
 
-# Spread of Farmer's Awareness
+# Spread of Farmer's Awareness (The Second Chamber Caucus)
 sweden_flavor.5 = {
 	type = country_event
 	
@@ -332,7 +554,7 @@ sweden_flavor.5 = {
 		video = "gfx/event_pictures/europenorthamerica_rich_and_poor.bk2"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -340,7 +562,7 @@ sweden_flavor.5 = {
 	duration = 3
 	
 	trigger = {
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			NOT = { has_modifier = sweden_rise_of_awareness }
 		}
 	}
@@ -349,16 +571,76 @@ sweden_flavor.5 = {
 	
 	option = {
 		name = sweden_flavor.5.a
-		ig:ig_rural_folk = {
+		default_option = yes
+		ai_chance = {
+			base = 70
+		}
+		ig:ig_rural_folk ?= {
 			add_modifier = {
 				name = sweden_rise_of_awareness
 				days = short_modifier_time
 			}
 		}
+		if = {
+			limit = { has_variable = lantmanna_partiet_organisation_var }
+			change_variable = {
+				name = lantmanna_partiet_organisation_var
+				add = 3
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_lantmanna_first_chamber_friction
+				years = 3
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = aristocrats
+			value = 0.03
+		}
+	}
+
+	option = {
+		name = sweden_flavor.5.b
+		ai_chance = {
+			base = 30
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_lantmanna_snubbed_caucus
+				years = 3
+				is_decaying = yes
+			}
+		}
+		if = {
+			limit = {
+				has_variable = lantmanna_partiet_organisation_var
+				var:lantmanna_partiet_organisation_var >= 4
+			}
+			change_variable = {
+				name = lantmanna_partiet_organisation_var
+				subtract = 4
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 20 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		add_loyalists = {
+			pop_type = aristocrats
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = farmers
+			value = 0.05
+		}
 	}
 }
 
-# Popularity of Farmers Plight
+# Popularity of Farmers Plight (The Parish Hustings)
 sweden_flavor.6 = {
 	type = country_event
 	
@@ -370,7 +652,7 @@ sweden_flavor.6 = {
 		video = "gfx/event_pictures/europenorthamerica_rich_and_poor.bk2"
 	}
 
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	on_opened_soundeffect = "event:/SFX/Events/asia/politician_parliament_motion"
@@ -381,7 +663,7 @@ sweden_flavor.6 = {
 	
 	trigger = {
 		in_election_campaign = yes
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			has_party = yes
 		}
 	}
@@ -392,8 +674,39 @@ sweden_flavor.6 = {
 	
 	option = {
 		name = sweden_flavor.6.a
-		ig:ig_rural_folk = {
-			party = { add_momentum = momentum_small }
+		default_option = yes
+		ai_chance = {
+			base = 70
+		}
+		ig:ig_rural_folk ?= {
+			party = { add_momentum = momentum_medium }
+		}
+		if = {
+			limit = { has_variable = lantmanna_partiet_organisation_var }
+			change_variable = {
+				name = lantmanna_partiet_organisation_var
+				add = 3
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 15 }
+	}
+
+	option = {
+		name = sweden_flavor.6.b
+		ai_chance = {
+			base = 30
+		}
+		ig:ig_rural_folk ?= {
+			party = { add_momentum = momentum_small_decrease }
+		}
+		ttb_crown_gain_control = { AMOUNT = 15 }
+		add_radicals = {
+			pop_type = farmers
+			value = 0.04
+		}
+		add_loyalists = {
+			pop_type = aristocrats
+			value = 0.03
 		}
 	}
 }
@@ -2088,10 +2401,63 @@ sweden_flavor.39 = {
 	option = {
 		name = sweden_flavor.39.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
 		add_modifier = {
 			name = ttb_modernized_swedish_army
-			years = 5
+			years = 10
 		}
+		ttb_crown_gain_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_loyalists = {
+			pop_type = officers
+			value = 0.08
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.04
+		}
+		set_variable = ttb_army_modernized_royal_doctrine
+	}
+
+	option = {
+		name = sweden_flavor.39.b
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						ig:ig_intelligentsia ?= { is_in_government = yes }
+						ig:ig_rural_folk ?= { is_in_government = yes }
+					}
+				}
+				add = 20
+			}
+		}
+		add_modifier = {
+			name = ttb_parliamentary_defense_act
+			years = 10
+		}
+		ttb_crown_lose_control = { AMOUNT = 35 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = clerks
+			value = 0.05
+		}
+		add_radicals = {
+			pop_type = officers
+			value = 0.05
+		}
+		set_variable = ttb_army_modernized_parliamentary_doctrine
 	}
 }
 
@@ -2114,6 +2480,14 @@ sweden_flavor.40 = {
 	option = {
 		name = sweden_flavor.40.a
 		default_option = yes
+		ai_chance = {
+			base = 55
+		}
+		add_modifier = {
+			name = ttb_modern_party_system
+			years = 5
+		}
+		ttb_crown_lose_control = { AMOUNT = 20 }
 		add_radicals = {
 			pop_type = farmers
 			value = 0.03
@@ -2121,6 +2495,42 @@ sweden_flavor.40 = {
 		add_loyalists = {
 			pop_type = clerks
 			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = machinists
+			value = 0.05
+		}
+	}
+
+	option = {
+		name = sweden_flavor.40.b
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
+		add_modifier = {
+			name = ttb_conservative_agrarian_merger
+			years = 5
+		}
+		ttb_crown_gain_control = { AMOUNT = 20 }
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.04
+		}
+		add_loyalists = {
+			pop_type = aristocrats
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = laborers
+			value = 0.04
+		}
+		add_radicals = {
+			pop_type = clerks
+			value = 0.04
 		}
 	}
 }
@@ -2237,3 +2647,259 @@ sweden_flavor.42 = {
 		add_modifier = sweden_forestry_act
 	}
 }
+
+# The Steam-Kitchen Election (Ångköksvalet)
+sweden_flavor.43 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_flavor.43.t
+	desc = sweden_flavor.43.d
+	flavor = sweden_flavor.43.f
+
+	event_image = {
+		video = "gfx/event_pictures/southamerica_election.bk2"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.43.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { ig:ig_landowners ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
+		je:swedish_the_trade_problems ?= {
+			add_progress = {
+				name = ttb_tullstriden_progress_bar
+				value = 25
+			}
+		}
+		ttb_crown_gain_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = 10 }
+		add_radicals = {
+			pop_type = laborers
+			value = 0.06
+		}
+		add_radicals = {
+			pop_type = clerks
+			value = 0.06
+		}
+		add_loyalists = {
+			pop_type = farmers
+			value = 0.04
+		}
+	}
+
+	option = {
+		name = sweden_flavor.43.b
+		default_option = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 20
+			}
+		}
+		je:swedish_the_trade_problems ?= {
+			add_progress = {
+				name = ttb_tullstriden_progress_bar
+				value = -25
+			}
+		}
+		ttb_crown_lose_control = { AMOUNT = 25 }
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		add_radicals = {
+			pop_type = farmers
+			value = 0.05
+		}
+		add_radicals = {
+			pop_type = aristocrats
+			value = 0.05
+		}
+		add_loyalists = {
+			pop_type = clerks
+			value = 0.04
+		}
+		add_loyalists = {
+			pop_type = laborers
+			value = 0.04
+		}
+	}
+
+	option = {
+		name = sweden_flavor.43.c
+		ai_chance = {
+			base = 25
+		}
+		add_modifier = {
+			name = ttb_tullstriden_compromise_budget
+			years = 3
+		}
+		ttb_crown_change_tension = { AMOUNT = -5 }
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_lantmanna_first_chamber_friction
+				years = 2
+				is_decaying = yes
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_lantmanna_first_chamber_friction
+				years = 2
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+# The Bofors Ordnance Trials
+sweden_flavor.44 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_flavor.44.t
+	desc = sweden_flavor.44.d
+	flavor = sweden_flavor.44.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.44.a
+		default_option = yes
+		ai_chance = {
+			base = 65
+		}
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 15
+			}
+		}
+		add_modifier = {
+			name = ttb_bofors_ordnance_expenses
+			years = 3
+			multiplier = {
+				value = gdp
+				divide = 16000
+				min = 250
+				max = 3000
+			}
+		}
+		add_modifier = {
+			name = ttb_bofors_steel_artillery
+			years = 5
+		}
+		ttb_crown_gain_control = { AMOUNT = 15 }
+	}
+
+	option = {
+		name = sweden_flavor.44.b
+		ai_chance = {
+			base = 35
+		}
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 8
+			}
+		}
+		add_modifier = {
+			name = ttb_bofors_economical_standard
+			years = 4
+		}
+	}
+}
+
+# The Fortress of Boden
+sweden_flavor.45 = {
+	type = country_event
+	is_popup = yes
+
+	title = sweden_flavor.45.t
+	desc = sweden_flavor.45.d
+	flavor = sweden_flavor.45.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = sweden_flavor.45.a
+		default_option = yes
+		ai_chance = {
+			base = 60
+		}
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 15
+			}
+		}
+		add_modifier = {
+			name = ttb_boden_fortress_expenses
+			years = 4
+			multiplier = {
+				value = gdp
+				divide = 14000
+				min = 350
+				max = 4000
+			}
+		}
+		add_modifier = {
+			name = ttb_boden_northern_lock
+			years = 10
+		}
+		ttb_crown_gain_control = { AMOUNT = 20 }
+		ttb_crown_change_tension = { AMOUNT = 5 }
+		ig:ig_rural_folk ?= {
+			add_modifier = {
+				name = ttb_boden_budget_criticism
+				years = 4
+				is_decaying = yes
+			}
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = {
+				name = ttb_boden_budget_criticism
+				years = 4
+				is_decaying = yes
+			}
+		}
+	}
+
+	option = {
+		name = sweden_flavor.45.b
+		ai_chance = {
+			base = 40
+		}
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 10
+			}
+		}
+		add_modifier = {
+			name = ttb_mobile_rail_defense
+			years = 8
+		}
+		ttb_crown_lose_control = { AMOUNT = 15 }
+	}
+}
+

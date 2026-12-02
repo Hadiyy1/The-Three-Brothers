@@ -1,0 +1,18 @@
+﻿ttb_tullstriden_cleanup = {
+	if = {
+		limit = { has_modifier = ttb_tullstriden_protectionist_push }
+		remove_modifier = ttb_tullstriden_protectionist_push
+	}
+	if = {
+		limit = { has_modifier = ttb_tullstriden_free_trade_push }
+		remove_modifier = ttb_tullstriden_free_trade_push
+	}
+	if = {
+		limit = { has_variable = ttb_tullstriden_months }
+		remove_variable = ttb_tullstriden_months
+	}
+	if = {
+		limit = { has_variable = ttb_tullstriden_election_fired }
+		remove_variable = ttb_tullstriden_election_fired
+	}
+}

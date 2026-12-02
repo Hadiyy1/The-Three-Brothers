@@ -80,8 +80,9 @@ sweden_spirit_of_free_trade = {
 }
 sweden_spirit_of_protectionism = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_authority_mult = 0.1
-	state_import_advantage_mult = 0.25
+	country_authority_mult = 0.05
+	country_minting_mult = 0.05
+	building_group_bg_agriculture_throughput_add = 0.05
 }
 
 sweden_compromise_over_army = {
@@ -1557,4 +1558,138 @@ ttb_borggard_defense_levy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
 }
+
+# === Vertical 2: Parliament, Defense & Tariffs ===
+
+ttb_lantmanna_first_chamber_friction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_lantmanna_snubbed_caucus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_first_chamber_coalition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.05
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+ttb_modern_party_system = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_intelligentsia_approval_add = 1
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+ttb_conservative_agrarian_merger = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.05
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+ttb_tullstriden_grain_shock = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_ig_rural_folk_approval_add = -1
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+ttb_tullstriden_protectionist_push = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = -50
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_industrialists_approval_add = -2
+	interest_group_ig_trade_unions_approval_add = -2
+}
+
+ttb_tullstriden_free_trade_push = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = -50
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_trade_unions_approval_add = 2
+	interest_group_ig_landowners_approval_add = -2
+	interest_group_ig_rural_folk_approval_add = -2
+}
+
+ttb_tullstriden_compromise_budget = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 5
+	country_minting_mult = 0.03
+}
+
+ttb_tullstriden_svalttullar_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_tullstriden_agrarian_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -3
+}
+
+ttb_tullstriden_agrarian_credit_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_tullstriden_border_rebate_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_bofors_ordnance_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_bofors_steel_artillery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+ttb_bofors_economical_standard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_military_goods_cost_mult = -0.05
+	interest_group_ig_rural_folk_approval_add = 1
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+ttb_boden_fortress_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ttb_boden_northern_lock = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.10
+	country_prestige_mult = 0.05
+}
+
+ttb_boden_budget_criticism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -2
+}
+
+ttb_mobile_rail_defense = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_loss_mult = -0.05
+	unit_army_defense_mult = 0.05
+	interest_group_ig_intelligentsia_approval_add = 1
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+ttb_parliamentary_defense_act = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	unit_army_defense_mult = 0.05
+	country_legitimacy_base_add = 5
+	country_military_wages_mult = -0.05
+}
+
 

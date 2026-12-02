@@ -6,7 +6,7 @@ swedish_the_rise_of_lantmanna_partiet = {
 	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_rise_of_lantmanna_partiet }
 	
 	is_shown_when_inactive = {
-		country_has_primary_culture = cu:swedish
+		ttb_is_sweden_or_swedish_sca = yes
 	}
 	
 	possible = {
@@ -62,9 +62,28 @@ swedish_the_rise_of_lantmanna_partiet = {
 			}
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.2 }
+			if = { limit = { has_variable = lantmanna_partiet_organisation_var } remove_variable = lantmanna_partiet_organisation_var }
+			trigger_event = { id = sweden_flavor.2 popup = yes }
 		}
 	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			has_law = law_type:law_autocracy
+		}
+		effect = {
+			ig:ig_rural_folk ?= {
+				if = {
+					limit = { has_modifier = sweden_farmers_organising }
+					remove_modifier = sweden_farmers_organising
+				}
+			}
+			if = { limit = { has_variable = lantmanna_partiet_organisation_var } remove_variable = lantmanna_partiet_organisation_var }
+		}
+	}
+
 	on_monthly_pulse = {
 		random_events = {
 			200 = 0
@@ -139,6 +158,7 @@ swedish_champions_of_national_defence = {
 						is_in_government = yes
 						OR = {
 							has_ideology = ideology:ideology_nordic_particularist
+							has_ideology = ideology:ideology_ttb_swedish_freeholder
 							has_ideology = ideology:ideology_jingoist
 							leader ?= { has_ideology = ideology:ideology_jingoist_leader }
 						}
@@ -155,72 +175,198 @@ swedish_champions_of_national_defence = {
 	weight = 250
 }
 
-# Protectionism vs Free Trade
+# Protectionism vs Free Trade (Tullstriden)
 swedish_the_trade_problems = {
 	icon = "gfx/interface/icons/invention_icons/macroeconomics.dds"
-	
+
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_trade_problems }
-	
+
+	scripted_button = ttb_tullstriden_back_protectionists_button
+	scripted_button = ttb_tullstriden_back_free_traders_button
+	scripted_progress_bar = ttb_tullstriden_progress_bar
+
+	modifiers_while_active = {
+		ttb_tullstriden_grain_shock
+	}
+
 	is_shown_when_inactive = {
 		ttb_is_sweden_or_swedish_sca = yes
+		ttb_has_estates_riksdag = no
+		NOT = { has_variable = ttb_tullstriden_free_trade_won }
+		NOT = { has_variable = ttb_tullstriden_protectionism_won }
 	}
-	
+
 	possible = {
-		NOR = {
+		ttb_is_sweden_or_swedish_sca = yes
+		ttb_has_estates_riksdag = no
+		NOT = { has_law = law_type:law_autocracy }
+		OR = {
+			has_law = law_type:law_mercantilism
 			has_law = law_type:law_free_trade
 			has_law = law_type:law_protectionism
 		}
+		OR = {
+			game_date >= 1875.1.1
+			AND = {
+				has_variable = ttb_lantmanna_established
+				has_technology_researched = railways
+			}
+		}
 	}
-	
+
+	immediate = {
+		set_variable = {
+			name = ttb_tullstriden_months
+			value = 0
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_free_trade }
+			scope:journal_entry ?= {
+				add_progress = {
+					name = ttb_tullstriden_progress_bar
+					value = -15
+				}
+			}
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_protectionism }
+			scope:journal_entry ?= {
+				add_progress = {
+					name = ttb_tullstriden_progress_bar
+					value = 15
+				}
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			change_variable = {
+				name = ttb_tullstriden_months
+				add = 1
+			}
+			if = {
+				limit = {
+					has_variable = ttb_tullstriden_months
+					var:ttb_tullstriden_months >= 12
+					country_has_voting_franchise = yes
+					NOT = { has_variable = ttb_tullstriden_election_fired }
+				}
+				set_variable = ttb_tullstriden_election_fired
+				trigger_event = { id = sweden_flavor.43 popup = yes }
+			}
+		}
+	}
+
 	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
+		header = ttb_tullstriden_free_trade_header
+		effect_header = ttb_tullstriden_free_trade_effect_header
 		color = "gold_positive"
-		conclusion_desc = ttb_port_je_completion_conclusion
+		conclusion_desc = ttb_tullstriden_free_trade_conclusion
 		trigger = {
-			OR = {
-				has_law = law_type:law_free_trade
-				has_law = law_type:law_protectionism
-			}
-			any_interest_group = {
+			custom_tooltip = {
+				text = ttb_tullstriden_free_trade_win_tt
 				OR = {
-					is_powerful = yes
-					is_in_government = yes
-				}
-				OR = {
-					has_ideology = ideology:ideology_laissez_faire
-					leader ?= { has_ideology = ideology:ideology_market_liberal }
-				}
-			}
-			ig:ig_rural_folk ?= {
-				OR = {
-					is_powerful = yes
-					is_in_government = yes
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 0
+					}
+					AND = {
+						has_law_or_variant = law_type:law_free_trade
+						has_variable = ttb_tullstriden_months
+						var:ttb_tullstriden_months >= 18
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" <= 25
+						}
+					}
 				}
 			}
 		}
 		effect = {
-			if = {
-				limit = { has_law = law_type:law_free_trade }
-				trigger_event = { id = sweden_flavor.3 }
-			}
-			if = {
-				limit = { has_law = law_type:law_protectionism }
-				trigger_event = { id = sweden_flavor.4 }
-			}
-			if = {	# Only for tooltip
-				limit = {
-					NOR = {
-						has_law = law_type:law_free_trade
-						has_law = law_type:law_protectionism
+			set_variable = ttb_tullstriden_free_trade_won
+			ttb_tullstriden_cleanup = yes
+			trigger_event = { id = sweden_flavor.3 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = ttb_tullstriden_protectionist_header
+		effect_header = ttb_tullstriden_protectionist_effect_header
+		color = "gold_positive"
+		conclusion_desc = ttb_tullstriden_protectionist_conclusion
+		flags = { historical }
+		trigger = {
+			custom_tooltip = {
+				text = ttb_tullstriden_protectionist_win_tt
+				OR = {
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 100
+					}
+					AND = {
+						has_law_or_variant = law_type:law_protectionism
+						has_variable = ttb_tullstriden_months
+						var:ttb_tullstriden_months >= 18
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 75
+						}
 					}
 				}
-				trigger_event = { id = sweden_flavor.4 }
+			}
+		}
+		effect = {
+			set_variable = ttb_tullstriden_protectionism_won
+			ttb_tullstriden_cleanup = yes
+			trigger_event = { id = sweden_flavor.4 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = ttb_port_je_timeout_header
+		effect_header = ttb_port_je_timeout_effect_header
+		color = "gold_positive"
+		conclusion_desc = ttb_tullstriden_timeout_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = ttb_tullstriden_timeout_tt
+				has_variable = ttb_tullstriden_months
+				var:ttb_tullstriden_months >= 60
+			}
+		}
+		effect = {
+			custom_tooltip = ttb_tullstriden_timeout_effect_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(ttb_tullstriden_progress_bar)" >= 50
+						}
+					}
+					set_variable = ttb_tullstriden_protectionism_won
+					ttb_tullstriden_cleanup = yes
+					trigger_event = { id = sweden_flavor.4 popup = yes }
+				}
+				else = {
+					set_variable = ttb_tullstriden_free_trade_won
+					ttb_tullstriden_cleanup = yes
+					trigger_event = { id = sweden_flavor.3 popup = yes }
+				}
 			}
 		}
 	}
-	
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = ttb_port_je_invalid_conclusion
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_isolationism
+				has_law_or_variant = law_type:law_command_economy
+			}
+		}
+		effect = {
+			ttb_tullstriden_cleanup = yes
+		}
+	}
 
 	weight = 250
 }
@@ -233,16 +379,16 @@ swedish_the_end_of_lantmanna_party = {
 	activation_description = { custom_tooltip = ttb_je_activation_swedish_the_end_of_lantmanna_party }
 	
 	is_shown_when_inactive = {
-		country_has_primary_culture = cu:swedish
+		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_SVEALAND
-		ig:ig_rural_folk = {
+		ig:ig_rural_folk ?= {
 			has_modifier = sweden_lantmannapartiet
 		}
 	}
 	
 	possible = {
-		ig:ig_rural_folk = {
-			ig_clout < 0.1
+		ig:ig_rural_folk ?= {
+			ig_clout < 0.15
 		}
 	}
 	
@@ -252,21 +398,27 @@ swedish_the_end_of_lantmanna_party = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			ig:ig_rural_folk = {
+			ig:ig_rural_folk ?= {
 				is_in_government = no
-				ig_clout < 0.2
+				ig_clout < 0.15
 			}
 			OR = {
-				ig:ig_rural_folk = {
+				ig:ig_rural_folk ?= {
 					is_marginal = yes
 				}
-				ig:ig_petty_bourgeoisie = {
+				ig:ig_petty_bourgeoisie ?= {
+					is_powerful = yes
+				}
+				ig:ig_trade_unions ?= {
+					is_powerful = yes
+				}
+				ig:ig_industrialists ?= {
 					is_powerful = yes
 				}
 			}
 		}
 		effect = {
-			trigger_event = { id = sweden_flavor.40 }
+			trigger_event = { id = sweden_flavor.40 popup = yes }
 			ig:ig_rural_folk ?= {
 				remove_modifier = sweden_lantmannapartiet
 			}
@@ -320,7 +472,35 @@ swedish_restoration_of_the_military = {
 				}
 				remove_modifier = sweden_army_investment
 			}
-			trigger_event = { id = sweden_flavor.39 }
+			trigger_event = { id = sweden_flavor.39 popup = yes }
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_reforming_swedish_army_progress_bar)" >= 50
+					}
+					NOT = { has_variable = ttb_bofors_trials_fired }
+				}
+				set_variable = ttb_bofors_trials_fired
+				trigger_event = { id = sweden_flavor.44 popup = yes }
+			}
+			if = {
+				limit = {
+					scope:journal_entry = {
+						"scripted_bar_progress(ttb_reforming_swedish_army_progress_bar)" >= 100
+					}
+					NOT = { has_variable = ttb_boden_fortress_fired }
+					any_scope_state = {
+						state_region = s:STATE_NORRLAND
+					}
+				}
+				set_variable = ttb_boden_fortress_fired
+				trigger_event = { id = sweden_flavor.45 popup = yes }
+			}
 		}
 	}
 
@@ -1611,6 +1791,7 @@ je_ttb_united_kingdoms = {
 					c:NOR ?= { is_subject_of = root }
 					OR = {
 						game_date >= 1874.1.1
+						has_variable = ttb_tullstriden_protectionism_won
 						AND = {
 							game_date >= 1855.1.1
 							OR = {

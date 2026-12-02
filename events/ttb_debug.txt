@@ -1236,3 +1236,69 @@ ttb_debug.35 = {
 	}
 }
 
+# Vertical 2 Debug Helper: The Steam-Kitchen Election (sweden_flavor.43)
+ttb_debug.36 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = swedish_the_trade_problems
+					has_inactive_journal_entry = swedish_the_trade_problems
+				}
+			}
+			add_journal_entry = { type = swedish_the_trade_problems }
+		}
+		if = {
+			limit = { has_variable = ttb_tullstriden_election_fired }
+			remove_variable = ttb_tullstriden_election_fired
+		}
+		trigger_event = { id = sweden_flavor.43 popup = yes }
+	}
+}
+
+# Vertical 2 Debug Helper: The Bofors Ordnance Trials (sweden_flavor.44)
+ttb_debug.37 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_bofors_trials_fired }
+			remove_variable = ttb_bofors_trials_fired
+		}
+		trigger_event = { id = sweden_flavor.44 popup = yes }
+	}
+}
+
+# Vertical 2 Debug Helper: The Fortress of Boden (sweden_flavor.45)
+ttb_debug.38 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ttb_boden_fortress_fired }
+			remove_variable = ttb_boden_fortress_fired
+		}
+		trigger_event = { id = sweden_flavor.45 popup = yes }
+	}
+}
+
+# Vertical 2 Debug Helper: Lantmannapartiet Founding (sweden_flavor.2)
+ttb_debug.39 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		trigger_event = { id = sweden_flavor.2 popup = yes }
+	}
+}
+
+

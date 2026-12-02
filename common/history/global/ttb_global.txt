@@ -31,7 +31,7 @@ GLOBAL = {
 		}
 		ig:ig_rural_folk = {
 			remove_ideology = ideology_particularist
-			add_ideology = ideology_nordic_particularist
+			add_ideology = ideology_ttb_swedish_freeholder
 			add_modifier = {
 				name = sweden_strong_independent_farmer_culture
 				years = 20

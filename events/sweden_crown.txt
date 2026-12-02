@@ -2844,16 +2844,6 @@ sweden_crown.32 = {
 
 	duration = 3
 
-	trigger = {
-		ttb_is_sweden_or_swedish_sca = yes
-		country_has_monarchy_law = yes
-		country_has_voting_franchise = yes
-		has_gov_regency = no
-		is_at_war = no
-		game_date >= 1913.1.1
-		NOT = { has_variable = ttb_borggard_crisis_fired }
-	}
-
 	immediate = {
 		ruler ?= {
 			save_scope_as = swedish_king
@@ -2871,9 +2861,27 @@ sweden_crown.32 = {
 				}
 				add = 20
 			}
+			modifier = {
+				trigger = {
+					has_modifier = sweden_outdated_military
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_army_modernized_royal_doctrine
+				}
+				add = 15
+			}
 		}
 		ttb_crown_gain_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = 18 }
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 25
+			}
+		}
 		ruler ?= {
 			add_modifier = {
 				name = ttb_borggard_king_voice
@@ -2909,6 +2917,12 @@ sweden_crown.32 = {
 				}
 				add = 20
 			}
+			modifier = {
+				trigger = {
+					has_variable = ttb_army_modernized_parliamentary_doctrine
+				}
+				add = 15
+			}
 		}
 		ttb_crown_lose_control = { AMOUNT = 100 }
 		ttb_crown_change_tension = { AMOUNT = -12 }
@@ -2936,9 +2950,21 @@ sweden_crown.32 = {
 		default_option = yes
 		ai_chance = {
 			base = 50
+			modifier = {
+				trigger = {
+					has_modifier = sweden_outdated_military
+				}
+				add = 20
+			}
 		}
 		ttb_crown_gain_control = { AMOUNT = 35 }
 		ttb_crown_change_tension = { AMOUNT = 8 }
+		je:swedish_restoration_of_the_military ?= {
+			add_progress = {
+				name = ttb_reforming_swedish_army_progress_bar
+				value = 25
+			}
+		}
 		add_modifier = {
 			name = ttb_borggard_caretaker_truce
 			years = 5
