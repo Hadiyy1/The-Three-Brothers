@@ -1,0 +1,151 @@
+﻿last_date = "1920.1.1"
+
+tests = {
+	SWE_estates_reformed_by_1895 = {
+		acceptable_fail_rate = 0.15
+		success = {
+			OR = {
+				c:SWE ?= {
+					ttb_has_estates_riksdag = no
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						ttb_has_estates_riksdag = no
+					}
+				}
+			}
+		}
+		fail = {
+			game_date > "1895.1.1"
+		}
+	}
+
+	SWE_monarchy_survives_to_1890 = {
+		acceptable_fail_rate = 0.10
+		success = {
+			game_date >= "1890.1.1"
+			OR = {
+				c:SWE ?= {
+					country_has_monarchy_law = yes
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						country_has_monarchy_law = yes
+					}
+				}
+			}
+		}
+		fail = {
+			game_date < "1890.1.1"
+			OR = {
+				c:SWE ?= {
+					country_has_monarchy_law = no
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						country_has_monarchy_law = no
+					}
+				}
+			}
+		}
+	}
+
+	SWE_union_je_resolved_by_1915 = {
+		acceptable_fail_rate = 0.15
+		success = {
+			game_date >= "1840.1.1"
+			OR = {
+				c:SWE ?= {
+					NOT = { has_journal_entry = je_ttb_united_kingdoms }
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						NOT = { has_journal_entry = je_ttb_united_kingdoms }
+					}
+				}
+			}
+		}
+		fail = {
+			game_date > "1915.1.1"
+		}
+	}
+
+	SWE_snilleindustri_progress_by_1910 = {
+		acceptable_fail_rate = 0.25
+		success = {
+			OR = {
+				c:SWE ?= {
+					calc_true_if = {
+						amount >= 2
+						has_variable = ttb_snilleindustri_mortala
+						has_variable = ttb_snilleindustri_glasriket
+						has_variable = ttb_snilleindustri_timber
+						has_variable = ttb_snilleindustri_iron
+					}
+				}
+				AND = {
+					NOT = { exists = c:SWE }
+					c:SCA ?= {
+						was_formed_from = SWE
+						calc_true_if = {
+							amount >= 2
+							has_variable = ttb_snilleindustri_mortala
+							has_variable = ttb_snilleindustri_glasriket
+							has_variable = ttb_snilleindustri_timber
+							has_variable = ttb_snilleindustri_iron
+						}
+					}
+				}
+			}
+		}
+		fail = {
+			game_date > "1910.1.1"
+		}
+	}
+
+	DEN_schleswig_je_resolved_by_1900 = {
+		acceptable_fail_rate = 0.15
+		success = {
+			game_date >= "1840.1.1"
+			OR = {
+				c:DEN ?= {
+					NOT = { has_journal_entry = denmark_return_of_danish_dominance }
+				}
+				AND = {
+					NOT = { exists = c:DEN }
+					c:SCA ?= {
+						NOT = { has_journal_entry = denmark_return_of_danish_dominance }
+					}
+				}
+			}
+		}
+		fail = {
+			game_date > "1900.1.1"
+		}
+	}
+
+	FIN_fennoman_je_resolved_by_1910 = {
+		acceptable_fail_rate = 0.20
+		success = {
+			game_date >= "1845.1.1"
+			OR = {
+				NOT = { exists = c:FIN }
+				c:FIN ?= {
+					NOT = { has_journal_entry = finland_fennoman_movement }
+					NOT = { has_inactive_journal_entry = finland_fennoman_movement }
+				}
+			}
+		}
+		fail = {
+			game_date > "1910.1.1"
+		}
+	}
+}

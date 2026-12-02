@@ -272,7 +272,13 @@ ttb_riksdag_first_chamber_bill_button = {
 		NOT = { has_variable = ttb_defense_bill_forced }
 		has_technology_researched = central_archives
 		has_technology_researched = general_staff
-		authority >= 100
+		OR = {
+			authority >= 100
+			AND = {
+				ttb_has_forsta_kammaren = yes
+				authority >= 50
+			}
+		}
 		NOT = { has_law = law_type:law_peasant_levies }
 		NOT = { has_law = law_type:law_autocracy }
 		custom_tooltip = {
@@ -302,10 +308,20 @@ ttb_riksdag_first_chamber_bill_button = {
 			text = ttb_defense_bill_forced_tt
 			set_variable = ttb_defense_bill_forced
 		}
-		ttb_crown_change_tension = { AMOUNT = 10 }
-		add_modifier = {
-			name = ttb_first_chamber_forced_bill_authority
-			years = 3
+		if = {
+			limit = { ttb_has_forsta_kammaren = yes }
+			ttb_crown_change_tension = { AMOUNT = 5 }
+			add_modifier = {
+				name = ttb_first_chamber_forced_bill_authority
+				months = 18
+			}
+		}
+		else = {
+			ttb_crown_change_tension = { AMOUNT = 10 }
+			add_modifier = {
+				name = ttb_first_chamber_forced_bill_authority
+				years = 3
+			}
 		}
 		add_radicals = {
 			pop_type = farmers
@@ -519,7 +535,10 @@ ttb_nor_union_consular_button = {
 	possible = {
 		is_subject = yes
 		overlord ?= {
-			ttb_is_sweden_or_swedish_sca = yes
+			custom_tooltip = {
+				text = ttb_is_sweden_or_swedish_sca_tt
+				ttb_is_sweden_or_swedish_sca = yes
+			}
 			NOT = { has_variable = ttb_union_consular_crisis_fired }
 		}
 		custom_tooltip = {
@@ -560,7 +579,10 @@ ttb_nor_union_flag_button = {
 	possible = {
 		is_subject = yes
 		overlord ?= {
-			ttb_is_sweden_or_swedish_sca = yes
+			custom_tooltip = {
+				text = ttb_is_sweden_or_swedish_sca_tt
+				ttb_is_sweden_or_swedish_sca = yes
+			}
 			NOT = { has_variable = ttb_union_flag_crisis_fired }
 		}
 		custom_tooltip = {
@@ -605,7 +627,10 @@ ttb_nor_union_storting_call_button = {
 		is_at_war = no
 		is_diplomatic_play_committed_participant = no
 		overlord ?= {
-			ttb_is_sweden_or_swedish_sca = yes
+			custom_tooltip = {
+				text = ttb_is_sweden_or_swedish_sca_tt
+				ttb_is_sweden_or_swedish_sca = yes
+			}
 			is_at_war = no
 			is_diplomatic_play_committed_participant = no
 			NOT = { has_variable = ttb_union_showdown_cooldown }

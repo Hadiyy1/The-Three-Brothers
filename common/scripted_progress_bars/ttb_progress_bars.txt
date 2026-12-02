@@ -334,6 +334,16 @@ crowns_control_progress_bar = {
 
 		progress_condition = {
 			limit = {
+				ttb_has_forsta_kammaren = yes
+			}
+			add = {
+				desc = "ttb_crown_forsta_kammaren_drift"
+				value = 0.25
+			}
+		}
+
+		progress_condition = {
+			limit = {
 				ruler ?= {
 					popularity >= 50
 				}

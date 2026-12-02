@@ -2266,8 +2266,24 @@ sweden_crown.24 = {
 		ai_chance = {
 			base = 35
 		}
-		ttb_crown_lose_control = { AMOUNT = 30 }
+		ttb_crown_lose_control = { AMOUNT = 45 }
 		ttb_crown_change_tension = { AMOUNT = 5 }
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_oligarchy
+					has_law = law_type:law_landed_voting
+					has_law = law_type:law_wealth_voting
+					has_law = law_type:law_census_voting
+				}
+				ttb_has_estates_riksdag = no
+				ttb_has_forsta_kammaren = no
+			}
+			hidden_effect = {
+				set_variable = ttb_forsta_kammaren_enacted
+			}
+			ttb_apply_forsta_kammaren_amendment = yes
+		}
 		add_modifier = {
 			name = ttb_first_chamber_coalition
 			years = 3
@@ -2873,6 +2889,10 @@ sweden_crown.29 = {
 			limit = { has_modifier = ttb_officers_coup }
 			remove_modifier = ttb_officers_coup
 		}
+		add_modifier = {
+			name = ttb_officers_returned_to_barracks
+			years = 5
+		}
 		if = {
 			limit = { ttb_has_kungsed = yes }
 			custom_tooltip = ttb_kungsed_released_tt
@@ -2882,10 +2902,6 @@ sweden_crown.29 = {
 					remove_amendment = yes
 				}
 			}
-		}
-		add_modifier = {
-			name = ttb_officers_returned_to_barracks
-			years = 5
 		}
 		add_radicals = {
 			value = 0.25

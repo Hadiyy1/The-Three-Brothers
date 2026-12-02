@@ -49,6 +49,10 @@ ttb_crown_can_settle_parliament = {
 		"scripted_bar_progress(crowns_control_progress_bar)" <= 250
 		"scripted_bar_progress(ttb_constitutional_tension_bar)" < 50
 	}
+	custom_tooltip = {
+		text = ttb_forsta_kammaren_abolished_tt
+		ttb_has_forsta_kammaren = no
+	}
 }
 
 ttb_crown_can_convene_settlement = {
@@ -104,5 +108,11 @@ ttb_has_estates_riksdag = {
 ttb_has_kungsed = {
 	active_law:lawgroup_governance_principles ?= {
 		has_amendment = amendment_type:ttb_amendment_kungsed
+	}
+}
+
+ttb_has_forsta_kammaren = {
+	active_law:lawgroup_distribution_of_power ?= {
+		has_amendment = amendment_type:ttb_amendment_forsta_kammaren
 	}
 }

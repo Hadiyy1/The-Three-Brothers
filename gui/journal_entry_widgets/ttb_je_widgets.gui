@@ -1,0 +1,545 @@
+﻿@ttb_widget_width = 504
+
+### TYPES
+types ttb_je_widget_types
+{
+	type ttb_pillar_row = widget {
+		size = { @ttb_widget_width 28 }
+
+		block "row_tooltip" {}
+
+		background = {
+			using = dark_area
+			alpha = 0.25
+		}
+
+		background = {
+			block "done_visible" {}
+			texture = "gfx/interface/backgrounds/white.dds"
+			color = { 0.85 0.72 0.35 1.0 }
+			alpha = 0.18
+		}
+
+		icon = {
+			block "done_visible" {}
+			size = { 20 20 }
+			position = { 8 0 }
+			parentanchor = vcenter
+			block "pillar_icon" {}
+		}
+
+		icon = {
+			block "pending_visible" {}
+			size = { 20 20 }
+			position = { 8 0 }
+			parentanchor = vcenter
+			alpha = 0.45
+			block "pillar_icon" {}
+		}
+
+		textbox = {
+			autoresize = yes
+			align = nobaseline
+			margin_left = 36
+			parentanchor = vcenter
+			fontsize = 16
+			block "pillar_name" {}
+		}
+
+		flowcontainer = {
+			block "done_visible" {}
+			parentanchor = right|vcenter
+			margin_right = 10
+			spacing = 4
+
+			icon = {
+				size = { 16 16 }
+				parentanchor = vcenter
+				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
+			}
+
+			textbox = {
+				autoresize = yes
+				align = right|nobaseline
+				parentanchor = vcenter
+				fontsize = 15
+				text = "ttb_widget_snille_done"
+			}
+		}
+
+		textbox = {
+			block "pending_visible" {}
+			autoresize = yes
+			align = right|nobaseline
+			margin_right = 10
+			parentanchor = right|vcenter
+			fontsize = 15
+			text = "ttb_widget_snille_pending"
+		}
+	}
+}
+
+### WIDGET: House of Bernadotte Court Header (Monarch, Leading Minister, Heir)
+flowcontainer = {
+	name = "widget_ttb_bernadotte_court"
+	ignoreinvisible = yes
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin_bottom = 2
+
+	widget = {
+		size = { 510 265 }
+
+		state = {
+			name = update
+			trigger_on_create = yes
+			on_finish = "[GetScriptedGui('ttb_bernadotte_update_court_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+
+		background = {
+			margin = { 25 0 }
+			alpha = 0.35
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
+		}
+
+		icon = {
+			size = { 38 38 }
+			position = { 8 6 }
+			texture = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+		}
+
+		# Left flank: Leading Government / Opposition Minister
+		widget = {
+			visible = "[GetScriptedGui('ttb_je_has_crown_minister_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			position = { 6 34 }
+			size = { 150 220 }
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ttb_crown_minister_var')]"
+
+			widget = {
+				size = { 100% 100% }
+				datacontext = "[Scope.AccessCharacter]"
+				visible = "[Character.IsValid]"
+
+				character_portrait_medium_torso = {
+					visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				character_portrait_medium_torso_historical_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				character_portrait_medium_torso_historical_no_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				widget = {
+					parentanchor = bottom|hcenter
+					size = { 148 40 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					textbox = {
+						visible = "[GetScriptedGui('ttb_je_minister_in_govt_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						size = { 142 36 }
+						parentanchor = center
+						align = center|nobaseline
+						multiline = yes
+						fontsize = 13
+						elide = right
+						text = "ttb_widget_bernadotte_minister_govt_label"
+					}
+
+					textbox = {
+						visible = "[Not(GetScriptedGui('ttb_je_minister_in_govt_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+						size = { 142 36 }
+						parentanchor = center
+						align = center|nobaseline
+						multiline = yes
+						fontsize = 13
+						elide = right
+						text = "ttb_widget_bernadotte_minister_opp_label"
+					}
+				}
+			}
+		}
+
+		# Right flank: Crown Heir (Monarchies only)
+		widget = {
+			visible = "[GetScriptedGui('ttb_je_has_crown_heir_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			position = { 354 34 }
+			size = { 150 220 }
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ttb_crown_heir_var')]"
+
+			widget = {
+				size = { 100% 100% }
+				datacontext = "[Scope.AccessCharacter]"
+				visible = "[Character.IsValid]"
+
+				character_portrait_medium_torso = {
+					visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				character_portrait_medium_torso_historical_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				character_portrait_medium_torso_historical_no_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+					parentanchor = hcenter|top
+					scale = 0.85
+				}
+
+				widget = {
+					parentanchor = bottom|hcenter
+					size = { 148 40 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					textbox = {
+						size = { 142 36 }
+						parentanchor = center
+						align = center|nobaseline
+						multiline = yes
+						fontsize = 13
+						elide = right
+						text = "ttb_widget_bernadotte_heir_label"
+					}
+				}
+			}
+		}
+
+		# Center foreground: Monarch / Ruler
+		widget = {
+			visible = "[GetScriptedGui('ttb_je_has_crown_ruler_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			position = { 150 2 }
+			size = { 210 258 }
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ttb_crown_ruler_var')]"
+
+			widget = {
+				size = { 100% 100% }
+				datacontext = "[Scope.AccessCharacter]"
+				visible = "[Character.IsValid]"
+
+				character_portrait_large_torso = {
+					visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+					parentanchor = hcenter|top
+					scale = 0.84
+				}
+
+				character_portrait_large_torso_historical_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+					parentanchor = hcenter|top
+					scale = 0.84
+				}
+
+				character_portrait_large_torso_historical_no_info_link = {
+					visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+					parentanchor = hcenter|top
+					scale = 0.84
+				}
+
+				widget = {
+					parentanchor = bottom|hcenter
+					size = { 200 42 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					textbox = {
+						size = { 194 38 }
+						parentanchor = center
+						align = center|nobaseline
+						multiline = yes
+						fontsize = 14
+						elide = right
+						text = "ttb_widget_bernadotte_monarch_label"
+					}
+				}
+			}
+		}
+	}
+}
+
+### WIDGET: United Kingdoms Dual-Realm Header (Sweden/SCA + Coat of Arms + Norway Liberty Desire)
+flowcontainer = {
+	name = "widget_ttb_united_kingdoms_header"
+	ignoreinvisible = yes
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin_bottom = 2
+
+	widget = {
+		size = { 510 148 }
+
+		state = {
+			name = update
+			trigger_on_create = yes
+			on_finish = "[GetScriptedGui('ttb_union_update_widget_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+
+		background = {
+			margin = { 25 0 }
+			alpha = 0.35
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+		}
+
+		# Left column: Senior Kingdom (Sweden / SCA)
+		widget = {
+			parentanchor = left|vcenter
+			position = { 16 0 }
+			size = { 172 124 }
+			datacontext = "[JournalEntry.GetCountry.MakeScope]"
+
+			vbox = {
+				datacontext = "[Scope.AccessCountry]"
+				visible = "[Country.IsValid]"
+				spacing = 4
+				margin = { 4 6 }
+
+				widget = {
+					size = { 66 44 }
+
+					tooltipwidget = {
+						FancyTooltip_Country = {}
+					}
+
+					small_flag_no_interact = {
+						parentanchor = center
+						scale = 1.35
+					}
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 16
+					elide = right
+					raw_text = "#v [Country.GetNameNoFormatting]#!"
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					elide = right
+					text = "ttb_widget_union_senior_crown"
+				}
+			}
+		}
+
+		# Centerpiece: Royal Coat of Arms & Union Caption
+		widget = {
+			parentanchor = center
+			size = { 130 130 }
+
+			icon = {
+				parentanchor = hcenter|top
+				size = { 96 96 }
+				texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+
+				icon = {
+					parentanchor = center
+					size = { 74 74 }
+					texture = "gfx/interface/icons/event_icons/ttb_great_coat_of_arms_of_sweden.dds"
+				}
+			}
+
+			textbox = {
+				parentanchor = bottom|hcenter
+				size = { 128 32 }
+				align = center|nobaseline
+				multiline = yes
+				fontsize = 13
+				text = "ttb_widget_union_emblem_caption"
+			}
+		}
+
+		# Right column: Norway Flag & Live Liberty Desire
+		widget = {
+			parentanchor = right|vcenter
+			position = { -16 0 }
+			size = { 172 124 }
+			visible = "[GetScriptedGui('ttb_je_has_union_norway_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ttb_union_norway_country_var')]"
+
+			vbox = {
+				datacontext = "[Scope.AccessCountry]"
+				visible = "[Country.IsValid]"
+				spacing = 4
+				margin = { 4 6 }
+
+				widget = {
+					size = { 66 44 }
+
+					tooltipwidget = {
+						FancyTooltip_Country = {}
+					}
+
+					small_flag_no_interact = {
+						parentanchor = center
+						scale = 1.35
+					}
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 16
+					elide = right
+					raw_text = "#v [Country.GetNameNoFormatting]#!"
+				}
+
+				textbox = {
+					visible = "[Country.IsSubject]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					elide = right
+					text = "ttb_widget_union_norway_ld"
+				}
+
+				textbox = {
+					visible = "[Not(Country.IsSubject)]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					elide = right
+					text = "ttb_widget_union_norway_war"
+				}
+			}
+		}
+	}
+}
+
+### WIDGET: Snilleindustri 5-Pillar Live Checklist
+flowcontainer = {
+	name = "widget_ttb_snilleindustri_pillars"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	spacing = 3
+	margin = { 0 6 }
+
+	divider_clean = {}
+
+	widget = {
+		size = { @ttb_widget_width 24 }
+
+		textbox = {
+			size = { 100% 100% }
+			align = nobaseline
+			fontsize = 16
+			text = "ttb_widget_snille_pillars_header"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_snille_motala_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_snille_pillar_motala_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_snille_pillar_motala_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/goods_icons/locomotives.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_snille_motala"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_snille_glasriket_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_snille_pillar_glasriket_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_snille_pillar_glasriket_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/goods_icons/glass.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_snille_glasriket"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_snille_timber_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_snille_pillar_timber_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_snille_pillar_timber_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/goods_icons/hardwood.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_snille_timber"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_snille_iron_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_snille_pillar_iron_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_snille_pillar_iron_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/goods_icons/steel.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_snille_iron"
+		}
+	}
+
+	ttb_pillar_row = {
+		blockoverride "row_tooltip" {
+			tooltip = "ttb_widget_snille_elec_tt"
+		}
+		blockoverride "done_visible" {
+			visible = "[GetScriptedGui('ttb_snille_pillar_elec_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		}
+		blockoverride "pending_visible" {
+			visible = "[Not(GetScriptedGui('ttb_snille_pillar_elec_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		}
+		blockoverride "pillar_icon" {
+			texture = "gfx/interface/icons/goods_icons/electricity.dds"
+		}
+		blockoverride "pillar_name" {
+			text = "ttb_widget_snille_elec"
+		}
+	}
+}

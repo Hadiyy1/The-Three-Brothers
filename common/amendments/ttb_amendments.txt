@@ -17,8 +17,16 @@ ttb_amendment_riksdag_of_the_estates = {
 		country_authority_add = -25
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.15
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
-		ttb_is_sweden_or_swedish_sca = yes
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
 	}
 
 	would_sponsor = {
@@ -37,6 +45,8 @@ ttb_amendment_riksdag_of_the_estates = {
 
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
+		ttb_has_kungsed = no
+		NOT = { has_modifier = ttb_officers_coup }
 	}
 
 	amendment_activism_multiplier = 0.5
@@ -58,13 +68,20 @@ ttb_amendment_kungsed = {
 		country_officers_pol_str_mult = 0.20
 		country_legitimacy_headofstate_add = 5
 		country_authority_add = 50
-		interest_group_ig_armed_forces_approval_add = 2
 		interest_group_ig_intelligentsia_approval_add = -2
 		state_radicals_from_political_movements_mult = 0.05
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.25
+		interest_group_in_government_approval_add = 2
+	}
+
 	possible = {
-		ttb_is_sweden_or_swedish_sca = yes
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
 	}
 
 	would_sponsor = {
@@ -77,6 +94,28 @@ ttb_amendment_kungsed = {
 
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
+		NOT = { has_modifier = ttb_coup_riksdag_suspended }
+		NOT = { has_modifier = ttb_officers_coup }
+	}
+
+	on_deactivate = {
+		if = {
+			limit = {
+				country_has_monarchy_law = yes
+				NOT = { has_modifier = ttb_officers_returned_to_barracks }
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = {
+					name = ttb_kungsed_revoked_officer_backlash
+					years = 5
+					is_decaying = yes
+				}
+			}
+			add_radicals = {
+				value = 0.08
+				pop_type = officers
+			}
+		}
 	}
 
 	amendment_activism_multiplier = 1.0
@@ -101,8 +140,16 @@ ttb_amendment_municipal_ordinances = {
 		country_shopkeepers_pol_str_mult = 0.10
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
-		ttb_is_sweden_or_swedish_sca = yes
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
 		has_technology_researched = central_archives
 	}
 
@@ -111,6 +158,13 @@ ttb_amendment_municipal_ordinances = {
 			is_interest_group_type = ig_rural_folk
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	on_activate = {
+		add_loyalists = {
+			value = 0.03
+			pop_type = farmers
 		}
 	}
 
@@ -149,6 +203,11 @@ ttb_amendment_kalmar_unitary = {
 		interest_group_ig_rural_folk_approval_add = -1
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
 		c:SCA ?= this
 	}
@@ -163,6 +222,7 @@ ttb_amendment_kalmar_unitary = {
 
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
 	}
 
 	amendment_activism_multiplier = 0.5
@@ -188,6 +248,11 @@ ttb_amendment_kalmar_federal = {
 		country_authority_mult = -0.05
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
 		c:SCA ?= this
 	}
@@ -202,6 +267,7 @@ ttb_amendment_kalmar_federal = {
 
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
 	}
 
 	amendment_activism_multiplier = 0.25
@@ -232,6 +298,11 @@ ttb_amendment_kalmar_confederal = {
 		interest_group_ig_rural_folk_approval_add = 2
 	}
 
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
 		c:SCA ?= this
 	}
@@ -246,6 +317,7 @@ ttb_amendment_kalmar_confederal = {
 
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
 	}
 
 	amendment_activism_multiplier = 0.25
@@ -267,8 +339,15 @@ ttb_amendment_lika_arvsratt = {
 		country_loyalists_from_legitimacy_mult = 0.05
 	}
 
+	sponsor_modifier = {
+		interest_group_in_government_approval_add = 1
+	}
+
 	possible = {
-		ttb_is_sweden_or_swedish_sca = yes
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
 	}
 
 	would_sponsor = {
@@ -284,5 +363,73 @@ ttb_amendment_lika_arvsratt = {
 	}
 
 	amendment_activism_multiplier = 0.25
+}
+
+# The Plutocratic First Chamber (Första kammaren): indirectly elected upper chamber created by
+# De Geer's 1866 representation reform, entrenching noble estate owners and industrial magnates.
+ttb_amendment_forsta_kammaren = {
+
+	parent = law_wealth_voting
+
+	allowed_laws = {
+		law_oligarchy
+		law_landed_voting
+		law_wealth_voting
+		law_census_voting
+	}
+
+	modifier = {
+		country_aristocrats_pol_str_mult = 0.20
+		country_capitalists_pol_str_mult = 0.15
+		country_legitimacy_headofstate_add = 5
+		country_authority_add = 25
+		state_radicals_from_political_movements_mult = 0.05
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.15
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+		ttb_has_estates_riksdag = no
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_industrialists
+		}
+	}
+
+	ai_will_revoke = {
+		game_date >= 1907.1.1
+		has_technology_researched = political_agitation
+		OR = {
+			has_law = law_type:law_census_voting
+			ig:ig_trade_unions ?= { is_in_government = yes }
+			ig:ig_intelligentsia ?= { is_in_government = yes }
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+		NOT = { has_modifier = ttb_first_chamber_coalition }
+		ttb_has_kungsed = no
+	}
+
+	on_activate = {
+		if = {
+			limit = { NOT = { has_variable = ttb_forsta_kammaren_enacted } }
+			set_variable = ttb_forsta_kammaren_enacted
+			ttb_crown_gain_control = { AMOUNT = 20 }
+		}
+	}
+
+	amendment_activism_multiplier = 0.75
 }
 

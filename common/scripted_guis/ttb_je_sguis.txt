@@ -1,0 +1,98 @@
+﻿# Scripted GUIs for custom embedded Journal Entry widgets (1.15 native).
+
+ttb_bernadotte_update_court_sgui = {
+	scope = country
+
+	effect = {
+		ttb_bernadotte_update_court_characters = yes
+	}
+}
+
+ttb_je_has_crown_ruler_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_crown_ruler_var
+	}
+}
+
+ttb_je_has_crown_heir_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_crown_heir_var
+	}
+}
+
+ttb_je_has_crown_minister_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_crown_minister_var
+	}
+}
+
+ttb_je_minister_in_govt_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_crown_minister_in_govt
+	}
+}
+
+ttb_union_update_widget_sgui = {
+	scope = country
+
+	effect = {
+		ttb_union_update_widget_scopes = yes
+	}
+}
+
+ttb_je_has_union_norway_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_union_norway_country_var
+		exists = c:NOR
+	}
+}
+
+ttb_snille_pillar_motala_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_snilleindustri_mortala
+	}
+}
+
+ttb_snille_pillar_glasriket_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_snilleindustri_glasriket
+	}
+}
+
+ttb_snille_pillar_timber_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_snilleindustri_timber
+	}
+}
+
+ttb_snille_pillar_iron_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = ttb_snilleindustri_iron
+	}
+}
+
+ttb_snille_pillar_elec_sgui = {
+	scope = country
+
+	is_valid = {
+		has_technology_researched = electrical_generation
+	}
+}

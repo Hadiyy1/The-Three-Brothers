@@ -130,6 +130,10 @@ ttb_crown_cleanup = {
 	if = { limit = { has_variable = ttb_oscar_reform_spacing } remove_variable = ttb_oscar_reform_spacing }
 	if = { limit = { has_variable = ttb_oscar_karl_xv_wait_started } remove_variable = ttb_oscar_karl_xv_wait_started }
 	if = { limit = { has_variable = ttb_oscar_karl_xv_wait } remove_variable = ttb_oscar_karl_xv_wait }
+	if = { limit = { has_variable = ttb_crown_heir_var } remove_variable = ttb_crown_heir_var }
+	if = { limit = { has_variable = ttb_crown_minister_var } remove_variable = ttb_crown_minister_var }
+	if = { limit = { has_variable = ttb_crown_minister_in_govt } remove_variable = ttb_crown_minister_in_govt }
+	if = { limit = { has_variable = ttb_crown_ruler_var } remove_variable = ttb_crown_ruler_var }
 	if = { limit = { has_modifier = ttb_crown_powder_keg } remove_modifier = ttb_crown_powder_keg }
 }
 
@@ -383,6 +387,10 @@ ttb_ensure_bernadotte_line = {
 				heir = yes
 			}
 		}
+		if = {
+			limit = { has_journal_entry = swedish_nordic_monarchy }
+			ttb_bernadotte_update_court_characters = yes
+		}
 	}
 }
 
@@ -487,6 +495,155 @@ ttb_apply_lika_arvsratt_amendment = {
 					cooldown = 120
 				}
 			}
+		}
+	}
+}
+
+ttb_apply_forsta_kammaren_amendment = {
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_oligarchy
+				has_law = law_type:law_landed_voting
+				has_law = law_type:law_wealth_voting
+				has_law = law_type:law_census_voting
+			}
+			ttb_has_estates_riksdag = no
+			ttb_has_forsta_kammaren = no
+		}
+		if = {
+			limit = { exists = ig:ig_landowners }
+			ig:ig_landowners = { save_scope_as = ttb_forsta_kammaren_sponsor }
+		}
+		else_if = {
+			limit = { exists = ig:ig_industrialists }
+			ig:ig_industrialists = { save_scope_as = ttb_forsta_kammaren_sponsor }
+		}
+		else = {
+			ordered_interest_group = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = ttb_forsta_kammaren_sponsor
+			}
+		}
+		if = {
+			limit = { exists = scope:ttb_forsta_kammaren_sponsor }
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = ttb_amendment_forsta_kammaren
+					sponsor = scope:ttb_forsta_kammaren_sponsor
+					cooldown = 120
+				}
+			}
+		}
+	}
+}
+
+ttb_bernadotte_update_court_characters = {
+	if = {
+		limit = { has_variable = ttb_crown_ruler_var }
+		remove_variable = ttb_crown_ruler_var
+	}
+	if = {
+		limit = {
+			exists = ruler
+		}
+		ruler = {
+			save_temporary_scope_as = ttb_crown_ruler_scope
+		}
+		set_variable = {
+			name = ttb_crown_ruler_var
+			value = scope:ttb_crown_ruler_scope
+		}
+	}
+	if = {
+		limit = { has_variable = ttb_crown_heir_var }
+		remove_variable = ttb_crown_heir_var
+	}
+	if = {
+		limit = {
+			country_has_monarchy_law = yes
+			exists = heir
+		}
+		heir = {
+			save_temporary_scope_as = ttb_crown_heir_scope
+		}
+		set_variable = {
+			name = ttb_crown_heir_var
+			value = scope:ttb_crown_heir_scope
+		}
+	}
+	if = {
+		limit = { has_variable = ttb_crown_minister_var }
+		remove_variable = ttb_crown_minister_var
+	}
+	if = {
+		limit = { has_variable = ttb_crown_minister_in_govt }
+		remove_variable = ttb_crown_minister_in_govt
+	}
+	if = {
+		limit = {
+			any_interest_group = {
+				is_in_government = yes
+				exists = leader
+				leader ?= {
+					is_ruler_of_own_country = no
+					is_heir_of_own_country = no
+				}
+			}
+		}
+		ordered_interest_group = {
+			limit = {
+				is_in_government = yes
+				exists = leader
+				leader ?= {
+					is_ruler_of_own_country = no
+					is_heir_of_own_country = no
+				}
+			}
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			leader = {
+				save_temporary_scope_as = ttb_crown_minister_scope
+			}
+		}
+		set_variable = ttb_crown_minister_in_govt
+	}
+	else_if = {
+		limit = {
+			any_interest_group = {
+				is_in_government = no
+				exists = leader
+				leader ?= {
+					is_ruler_of_own_country = no
+					is_heir_of_own_country = no
+				}
+			}
+		}
+		ordered_interest_group = {
+			limit = {
+				is_in_government = no
+				exists = leader
+				leader ?= {
+					is_ruler_of_own_country = no
+					is_heir_of_own_country = no
+				}
+			}
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			leader = {
+				save_temporary_scope_as = ttb_crown_minister_scope
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:ttb_crown_minister_scope }
+		set_variable = {
+			name = ttb_crown_minister_var
+			value = scope:ttb_crown_minister_scope
 		}
 	}
 }

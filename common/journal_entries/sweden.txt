@@ -218,7 +218,10 @@ swedish_the_trade_problems = {
 	}
 
 	possible = {
-		ttb_is_sweden_or_swedish_sca = yes
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
 		ttb_has_estates_riksdag = no
 		NOT = { has_law = law_type:law_autocracy }
 		OR = {
@@ -1275,6 +1278,12 @@ swedish_snilleindustri = {
 	group = je_group_internal_affairs
 	activation_description = { custom_tooltip = ttb_je_activation_swedish_snilleindustri }
 
+	widget = {
+		gui = "gui/journal_entry_widgets/ttb_je_widgets.gui"
+		name = "widget_ttb_snilleindustri_pillars"
+		container = "custom_widget_container_3"
+	}
+
 	is_shown_when_inactive = {
 		ttb_is_sweden_or_swedish_sca = yes
 		owns_entire_state_region = STATE_SVEALAND
@@ -1423,7 +1432,25 @@ swedish_nordic_monarchy = {
 	scripted_button = ttb_bernadotte_defer_council_button
 	scripted_button = ttb_bernadotte_constitutional_settlement_button
 
+	widget = {
+		gui = "gui/journal_entry_widgets/ttb_je_widgets.gui"
+		name = "widget_ttb_bernadotte_court"
+		container = "custom_widget_container_je_icon"
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = ttb_crown_tension_scaling
+		value = {
+			value = "scope:journal_entry.scripted_bar_progress(ttb_constitutional_tension_bar)"
+			subtract = 25
+			divide = 75
+			min = 0
+			max = 1
+		}
+	}
+
 	immediate = {
+		ttb_bernadotte_update_court_characters = yes
 		if = {
 			limit = { ttb_has_estates_riksdag = yes }
 			set_variable = ttb_had_estates_riksdag
@@ -1494,6 +1521,7 @@ swedish_nordic_monarchy = {
 
 	on_monthly_pulse = {
 		effect = {
+			ttb_bernadotte_update_court_characters = yes
 			if = {
 				limit = {
 					ttb_has_estates_riksdag = yes
@@ -1689,18 +1717,6 @@ swedish_nordic_monarchy = {
 			}
 			if = {
 				limit = {
-					scope:journal_entry = {
-						"scripted_bar_progress(ttb_constitutional_tension_bar)" >= 75
-					}
-					NOT = { has_modifier = ttb_crown_powder_keg }
-				}
-				add_modifier = { name = ttb_crown_powder_keg }
-			}
-			else_if = {
-				limit = {
-					scope:journal_entry = {
-						"scripted_bar_progress(ttb_constitutional_tension_bar)" < 70
-					}
 					has_modifier = ttb_crown_powder_keg
 				}
 				remove_modifier = ttb_crown_powder_keg
@@ -1906,6 +1922,38 @@ je_ttb_united_kingdoms = {
 	scripted_button = ttb_union_riksakt_button
 	scripted_button = ttb_union_settlement_button
 
+	widget = {
+		gui = "gui/journal_entry_widgets/ttb_je_widgets.gui"
+		name = "widget_ttb_united_kingdoms_header"
+		container = "custom_widget_container_je_icon"
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = ttb_union_cohesion_scaling
+		value = {
+			value = "scope:journal_entry.scripted_bar_progress(ttb_union_cohesion_bar)"
+			subtract = 50
+			divide = 50
+			min = 0
+			max = 1
+		}
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = ttb_union_strain_scaling
+		value = {
+			value = "scope:journal_entry.scripted_bar_progress(ttb_union_strain_bar)"
+			subtract = 40
+			divide = 60
+			min = 0
+			max = 1
+		}
+	}
+
+	immediate = {
+		ttb_union_update_widget_scopes = yes
+	}
+
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
@@ -1948,6 +1996,7 @@ je_ttb_united_kingdoms = {
 
 	on_monthly_pulse = {
 		effect = {
+			ttb_union_update_widget_scopes = yes
 			if = {
 				limit = {
 					has_variable = ttb_union_war_active

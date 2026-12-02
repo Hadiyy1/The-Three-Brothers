@@ -1411,4 +1411,57 @@ ttb_debug.44 = {
 	}
 }
 
+# Phase 2 Debug Helper: JE Widgets, Scaling Modifiers & First Chamber Amendment Showcase
+ttb_debug.45 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		ttb_bernadotte_update_court_characters = yes
+		ttb_union_update_widget_scopes = yes
+		je:swedish_nordic_monarchy ?= {
+			add_progress = {
+				name = ttb_constitutional_tension_bar
+				value = 65
+			}
+		}
+		je:je_ttb_united_kingdoms ?= {
+			add_progress = {
+				name = ttb_union_cohesion_bar
+				value = 30
+			}
+			add_progress = {
+				name = ttb_union_strain_bar
+				value = 50
+			}
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = rotary_valve_engine } }
+			add_technology_researched = rotary_valve_engine
+		}
+		set_variable = ttb_snilleindustri_mortala
+		set_variable = ttb_snilleindustri_iron
+		if = {
+			limit = {
+				NOR = {
+					has_journal_entry = swedish_snilleindustri
+					has_variable = ttb_snilleindustri_completed
+				}
+			}
+			add_journal_entry = { type = swedish_snilleindustri }
+		}
+		if = {
+			limit = { has_law = law_type:law_oligarchy }
+			if = {
+				limit = { has_variable = ttb_had_estates_riksdag }
+				remove_variable = ttb_had_estates_riksdag
+			}
+			set_variable = ttb_estates_transition_handled
+			activate_law = law_type:law_wealth_voting
+		}
+		trigger_event = { id = sweden_crown.24 popup = yes }
+	}
+}
+
 

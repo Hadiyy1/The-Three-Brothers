@@ -185,6 +185,25 @@ on_law_activated = {
 	on_actions = {
 		ttb_on_law_activated_kalmar
 		ttb_on_law_activated_lika_arvsratt
+		ttb_on_law_activated_lika_arvsratt_reverted
+		ttb_on_law_activated_forsta_kammaren
+	}
+}
+
+on_new_ruler = {
+	on_actions = {
+		ttb_on_new_ruler
+	}
+}
+
+ttb_on_new_ruler = {
+	effect = {
+		owner ?= {
+			if = {
+				limit = { has_journal_entry = swedish_nordic_monarchy }
+				ttb_bernadotte_update_court_characters = yes
+			}
+		}
 	}
 }
 
@@ -230,10 +249,94 @@ ttb_on_law_activated_lika_arvsratt = {
 	}
 }
 
+ttb_on_law_activated_lika_arvsratt_reverted = {
+	trigger = {
+		type = law_type:law_no_womens_rights
+		owner ?= {
+			has_variable = ttb_lika_arvsratt_enacted
+		}
+	}
+	effect = {
+		owner = {
+			remove_variable = ttb_lika_arvsratt_enacted
+			add_radicals = {
+				value = 0.04
+				strata = middle
+			}
+			ig:ig_intelligentsia ?= {
+				add_modifier = {
+					name = ttb_lika_arvsratt_repealed_backlash
+					years = 5
+					is_decaying = yes
+				}
+			}
+		}
+	}
+}
+
+ttb_on_law_activated_forsta_kammaren = {
+	trigger = {
+		OR = {
+			type = law_type:law_oligarchy
+			type = law_type:law_landed_voting
+			type = law_type:law_wealth_voting
+			type = law_type:law_census_voting
+			type = law_type:law_universal_suffrage
+			type = law_type:law_anarchy
+			type = law_type:law_autocracy
+			type = law_type:law_technocracy
+			type = law_type:law_single_party_state
+		}
+		owner ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			has_variable = ttb_forsta_kammaren_enacted
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					type = law_type:law_oligarchy
+					type = law_type:law_landed_voting
+					type = law_type:law_wealth_voting
+					type = law_type:law_census_voting
+				}
+				owner ?= { ttb_has_estates_riksdag = no }
+			}
+			owner = {
+				ttb_apply_forsta_kammaren_amendment = yes
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					type = law_type:law_universal_suffrage
+					type = law_type:law_anarchy
+				}
+			}
+			owner = {
+				remove_variable = ttb_forsta_kammaren_enacted
+				ttb_crown_lose_control = { AMOUNT = 30 }
+				ttb_crown_change_tension = { AMOUNT = -10 }
+				add_radicals = {
+					value = 0.08
+					pop_type = aristocrats
+				}
+			}
+		}
+		else = {
+			owner = {
+				remove_variable = ttb_forsta_kammaren_enacted
+			}
+		}
+	}
+}
+
 on_amendment_repealed = {
 	on_actions = {
 		ttb_on_amendment_repealed_kalmar
 		ttb_on_amendment_repealed_lika_arvsratt
+		ttb_on_amendment_repealed_forsta_kammaren
 	}
 }
 
@@ -263,6 +366,37 @@ ttb_on_amendment_repealed_lika_arvsratt = {
 	}
 	effect = {
 		remove_variable = ttb_lika_arvsratt_enacted
+		add_radicals = {
+			value = 0.04
+			strata = middle
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_lika_arvsratt_repealed_backlash
+				years = 5
+				is_decaying = yes
+			}
+		}
+	}
+}
+
+ttb_on_amendment_repealed_forsta_kammaren = {
+	trigger = {
+		scope:amendment ?= {
+			amendment_type:ttb_amendment_forsta_kammaren ?= this.type
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_variable = ttb_forsta_kammaren_enacted }
+			remove_variable = ttb_forsta_kammaren_enacted
+		}
+		ttb_crown_lose_control = { AMOUNT = 30 }
+		ttb_crown_change_tension = { AMOUNT = -10 }
+		add_radicals = {
+			value = 0.08
+			pop_type = aristocrats
+		}
 	}
 }
 
