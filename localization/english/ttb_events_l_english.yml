@@ -528,7 +528,7 @@
  sweden_crown.29.f: "\"We did not stake our commissions and our honor to watch civilians creep back into the cabinet,\" [SCOPE.sCharacter('af_leader').GetFullName] reminded [SCOPE.sCharacter('swedish_king').GetFullName] across the map table. \"A throne saved by the sword must keep the sword well sharpened.\""
  sweden_crown.29.a: "Pay the garrison its due—crown and army shall rule as one."
  sweden_crown.29.b: "Thank the regiments for their service and order them back to the barracks."
- ttb_kungsed_released_tt: "The officer corps is released from the #bold Kungsed#!; the army swears again to the constitution."
+ ttb_kungsed_released_tt: "The officer corps is released from [GetAmendmentType('ttb_amendment_kungsed').GetName] ([concept_amendment] removed); the army swears again to the constitution."
 
  sweden_crown.30.t: "The Court-Martial at Vaxholm"
  sweden_crown.30.d: "Beneath the grey granite casemates of Vaxholm Fortress, the officers arrested after the nocturnal palace intrigue stand before a military tribunal. Outside the archipelago, liberal editors in #bold Aftonbladet#! demand exemplary treason verdicts, while half the noble officer corps petitions [SCOPE.sCharacter('swedish_king').GetFullName] to spare misguided patriots whose only crime was zeal for the dynasty."

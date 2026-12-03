@@ -492,7 +492,10 @@ sweden_crown.6 = {
 			}
 		}
 		set_variable = ttb_lika_arvsratt_enacted
-		ttb_apply_lika_arvsratt_amendment = yes
+		custom_tooltip = {
+			text = ttb_add_amendment_lika_arvsratt_tt
+			ttb_apply_lika_arvsratt_amendment = yes
+		}
 		every_political_movement = {
 			limit = {
 				OR = {
@@ -2282,7 +2285,10 @@ sweden_crown.24 = {
 			hidden_effect = {
 				set_variable = ttb_forsta_kammaren_enacted
 			}
-			ttb_apply_forsta_kammaren_amendment = yes
+			custom_tooltip = {
+				text = ttb_add_amendment_forsta_kammaren_tt
+				ttb_apply_forsta_kammaren_amendment = yes
+			}
 		}
 		add_modifier = {
 			name = ttb_first_chamber_coalition
@@ -2689,11 +2695,14 @@ sweden_crown.28 = {
 				ttb_has_kungsed = no
 				exists = ig:ig_armed_forces
 			}
-			active_law:lawgroup_governance_principles ?= { # Monarchy
-				add_amendment = {
-					type = ttb_amendment_kungsed
-					sponsor = ROOT.ig:ig_armed_forces
-					cooldown = 60
+			custom_tooltip = {
+				text = ttb_add_amendment_kungsed_tt
+				active_law:lawgroup_governance_principles ?= { # Monarchy
+					add_amendment = {
+						type = ttb_amendment_kungsed
+						sponsor = ROOT.ig:ig_armed_forces
+						cooldown = 60
+					}
 				}
 			}
 		}

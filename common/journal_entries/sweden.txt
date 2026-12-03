@@ -1602,12 +1602,30 @@ swedish_retake_finland = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			country_or_subject_owns_entire_state_region = STATE_ALAND
-			country_or_subject_owns_entire_state_region = STATE_UUSIMAA
-			country_or_subject_owns_entire_state_region = STATE_OSTROBOTHNIA
-			country_or_subject_owns_entire_state_region = STATE_OULU
-			country_or_subject_owns_entire_state_region = STATE_KUOPIO
-			country_or_subject_owns_entire_state_region = STATE_WEST_KARELIA
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_aland_tt
+				country_or_subject_owns_entire_state_region = STATE_ALAND
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_uusimaa_tt
+				country_or_subject_owns_entire_state_region = STATE_UUSIMAA
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_ostrobothnia_tt
+				country_or_subject_owns_entire_state_region = STATE_OSTROBOTHNIA
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_oulu_tt
+				country_or_subject_owns_entire_state_region = STATE_OULU
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_kuopio_tt
+				country_or_subject_owns_entire_state_region = STATE_KUOPIO
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_west_karelia_tt
+				country_or_subject_owns_entire_state_region = STATE_WEST_KARELIA
+			}
 		}
 		effect = {
 			trigger_event = { id = sweden_flavor.10 popup = yes }
@@ -1642,10 +1660,22 @@ swedish_reklam_the_eastern_land = {
 		color = "gold_positive"
 		conclusion_desc = ttb_port_je_completion_conclusion
 		trigger = {
-			country_or_subject_owns_entire_state_region = STATE_INGRIA
-			country_or_subject_owns_entire_state_region = STATE_TALINN
-			country_or_subject_owns_entire_state_region = STATE_RIGA
-			country_or_subject_owns_entire_state_region = STATE_TARTU
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_ingria_tt
+				country_or_subject_owns_entire_state_region = STATE_INGRIA
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_talinn_tt
+				country_or_subject_owns_entire_state_region = STATE_TALINN
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_riga_tt
+				country_or_subject_owns_entire_state_region = STATE_RIGA
+			}
+			custom_tooltip = {
+				text = ttb_owns_or_subject_owns_tartu_tt
+				country_or_subject_owns_entire_state_region = STATE_TARTU
+			}
 		}
 		effect = {
 			trigger_event = { id = sweden_flavor.37 popup = yes }

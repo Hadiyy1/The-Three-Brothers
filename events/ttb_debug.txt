@@ -1437,20 +1437,21 @@ ttb_debug.45 = {
 			}
 		}
 		if = {
-			limit = { NOT = { has_technology_researched = rotary_valve_engine } }
-			add_technology_researched = rotary_valve_engine
-		}
-		set_variable = ttb_snilleindustri_mortala
-		set_variable = ttb_snilleindustri_iron
-		if = {
 			limit = {
 				NOR = {
 					has_journal_entry = swedish_snilleindustri
+					has_inactive_journal_entry = swedish_snilleindustri
 					has_variable = ttb_snilleindustri_completed
 				}
 			}
 			add_journal_entry = { type = swedish_snilleindustri }
 		}
+		if = {
+			limit = { NOT = { has_technology_researched = rotary_valve_engine } }
+			add_technology_researched = rotary_valve_engine
+		}
+		set_variable = ttb_snilleindustri_mortala
+		set_variable = ttb_snilleindustri_iron
 		if = {
 			limit = { has_law = law_type:law_oligarchy }
 			if = {

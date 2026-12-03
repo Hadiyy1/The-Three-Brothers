@@ -2748,11 +2748,14 @@ sweden_flavor.30 = {
 					}
 				}
 			}
-			active_law:lawgroup_bureaucracy ?= {
-				add_amendment = {
-					type = ttb_amendment_municipal_ordinances
-					sponsor = ROOT.ig:ig_rural_folk
-					cooldown = 60
+			custom_tooltip = {
+				text = ttb_add_amendment_municipal_ordinances_tt
+				active_law:lawgroup_bureaucracy ?= {
+					add_amendment = {
+						type = ttb_amendment_municipal_ordinances
+						sponsor = ROOT.ig:ig_rural_folk
+						cooldown = 60
+					}
 				}
 			}
 		}

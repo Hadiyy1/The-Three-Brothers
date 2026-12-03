@@ -1046,7 +1046,26 @@ scandinavia_flavor.11 = {
 				set_variable = { name = ttb_kalmar_constitution_choice value = 2 }
 			}
 		}
-		ttb_apply_kalmar_constitution_amendment = yes
+		if = {
+			limit = { var:ttb_kalmar_structure ?= 1 }
+			custom_tooltip = {
+				text = ttb_add_amendment_kalmar_unitary_tt
+				ttb_apply_kalmar_constitution_amendment = yes
+			}
+		}
+		else_if = {
+			limit = { var:ttb_kalmar_structure ?= 3 }
+			custom_tooltip = {
+				text = ttb_add_amendment_kalmar_confederal_tt
+				ttb_apply_kalmar_constitution_amendment = yes
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = ttb_add_amendment_kalmar_federal_tt
+				ttb_apply_kalmar_constitution_amendment = yes
+			}
+		}
 		add_modifier = {
 			name = ttb_kalmar_constitution_ratified
 			years = 5

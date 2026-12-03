@@ -1921,7 +1921,10 @@ ttb_folkhemmet_saltsjobaden_button = {
 	}
 
 	effect = {
-		ttb_apply_saltsjobadsavtalet_amendment = yes
+		custom_tooltip = {
+			text = ttb_add_amendment_saltsjobadsavtalet_tt
+			ttb_apply_saltsjobadsavtalet_amendment = yes
+		}
 		add_modifier = {
 			name = ttb_saltsjobaden_talks_expenses
 			years = 3
