@@ -1644,4 +1644,66 @@ ttb_debug.50 = {
 	}
 }
 
+# Sweden Companies: Unlock company slots & Swedish industrial techs for roster preview
+ttb_debug.51 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_technology_researched = corporate_charters } }
+			add_technology_researched = corporate_charters
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = joint_stock_companies } }
+			add_technology_researched = joint_stock_companies
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = investment_banks } }
+			add_technology_researched = investment_banks
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = corporate_management } }
+			add_technology_researched = corporate_management
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = macroeconomics } }
+			add_technology_researched = macroeconomics
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = mechanical_tools } }
+			add_technology_researched = mechanical_tools
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = crystal_glass } }
+			add_technology_researched = crystal_glass
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = intensive_agriculture } }
+			add_technology_researched = intensive_agriculture
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = bessemer_process } }
+			add_technology_researched = bessemer_process
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = chemical_bleaching } }
+			add_technology_researched = chemical_bleaching
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = breech_loading_artillery } }
+			add_technology_researched = breech_loading_artillery
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = electrical_generation } }
+			add_technology_researched = electrical_generation
+		}
+		if = {
+			limit = { NOT = { has_technology_researched = combustion_engine } }
+			add_technology_researched = combustion_engine
+		}
+	}
+}
+
 

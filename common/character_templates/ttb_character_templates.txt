@@ -149,7 +149,52 @@ swe_goran_goransson_template = { # Göran Fredrik Göransson, Sandvikens Jernver
             is_company_type = company_type:ttb_company_sandvikens
         }
         earliest_usage_date = 1858.1.1
-        latest_usage_date = 1901.1.1
+        latest_usage_date = 1900.1.1
+        chance = 100
+    }
+}
+swe_anders_henrik_goransson_template = { # Anders Henrik Göransson, Sandvikens Jernverks AB
+    first_name = Anders_Henrik
+    last_name = Goransson
+    historical = yes
+    birth_date = 1843.6.28
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_market_liberal
+    traits = {
+        meticulous
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_sandvikens
+        }
+        earliest_usage_date = 1900.1.1
+        latest_usage_date = 1910.1.1
+        chance = 100
+    }
+}
+swe_karl_fredrik_goransson_template = { # Karl Fredrik Göransson, Sandvikens Jernverks AB
+    first_name = Karl_Fredrik
+    last_name = Goransson
+    historical = yes
+    birth_date = 1879.6.12
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        innovative
+        experienced_entrepreneur
+        tactful
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_sandvikens
+        }
+        earliest_usage_date = 1910.1.1
+        latest_usage_date = 1940.1.1
         chance = 100
     }
 }
@@ -240,6 +285,29 @@ swe_otto_edvard_carlsund_template = { # Otto Edvard Carlsund, Motala Verkstad
         chance = 100
     }
 }
+swe_sven_almqvist_template = { # Sven Almqvist, Motala Verkstad
+    first_name = Sven
+    last_name = Almqvist
+    historical = yes
+    birth_date = 1840.2.2
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        engineer
+        innovative
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_motala_verkstad
+        }
+        earliest_usage_date = 1870.1.1
+        latest_usage_date = 1895.1.1
+        chance = 100
+    }
+}
 swe_johan_carl_kempe_template = { # Johan Carl Kempe, Mo och Domsjö AB
     first_name = Johan_Carl
     last_name = Kempe
@@ -257,7 +325,30 @@ swe_johan_carl_kempe_template = { # Johan Carl Kempe, Mo och Domsjö AB
             is_company_type = company_type:ttb_company_mo_och_domsjo_ab
         }
         earliest_usage_date = 1836.1.1
-        latest_usage_date = 1865.1.1
+        latest_usage_date = 1872.1.1
+        chance = 100
+    }
+}
+swe_wilhelm_kempe_template = { # Wilhelm Kempe, Mo och Domsjö AB
+    first_name = Wilhelm
+    last_name = Kempe
+    historical = yes
+    birth_date = 1827.12.22
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_market_liberal
+    traits = {
+        meticulous
+        basic_entrepreneur
+        honorable
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_mo_och_domsjo_ab
+        }
+        earliest_usage_date = 1872.1.1
+        latest_usage_date = 1884.1.1
         chance = 100
     }
 }
@@ -282,6 +373,28 @@ swe_frans_kristopher_kempe_template = { # frans kristopher Kempe, Mo och Domsjö
         chance = 100
     }
 }
+swe_carl_kempe_template = { # Carl Kempe, Mo och Domsjö AB
+    first_name = Carl
+    last_name = Kempe
+    historical = yes
+    birth_date = 1884.12.8
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        ambitious
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_mo_och_domsjo_ab
+        }
+        earliest_usage_date = 1917.1.1
+        latest_usage_date = 1940.1.1
+        chance = 100
+    }
+}
 swe_pehr_lagerhjelm_template = { # Pehr Lagerhjelm, Bofors AB
     first_name = Pehr
     last_name = Lagerhjelm
@@ -299,7 +412,7 @@ swe_pehr_lagerhjelm_template = { # Pehr Lagerhjelm, Bofors AB
             is_company_type = company_type:ttb_company_bofors
         }
         earliest_usage_date = 1836.1.1
-        latest_usage_date = 1852.1.1
+        latest_usage_date = 1853.1.1
         chance = 100
     }
 }
@@ -320,6 +433,367 @@ swe_pehr_erland_lagerhjelm_template = { # Pehr Erland Lagerhjelm, Bofors AB
         }
         earliest_usage_date = 1853.1.1
         latest_usage_date = 1879.1.1
+        chance = 100
+    }
+}
+swe_carl_danielsson_template = { # Carl Danielsson, Bofors AB
+    first_name = Carl
+    last_name = Danielsson
+    historical = yes
+    birth_date = 1845.10.22
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        engineer
+        innovative
+        meticulous
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_bofors
+        }
+        earliest_usage_date = 1879.1.1
+        latest_usage_date = 1894.1.1
+        chance = 100
+    }
+}
+swe_alfred_nobel_template = { # Alfred Nobel, Bofors AB
+    first_name = Alfred
+    last_name = Nobel
+    historical = yes
+    birth_date = 1833.10.21
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        innovative
+        erudite
+        expert_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_bofors
+        }
+        earliest_usage_date = 1894.1.1
+        latest_usage_date = 1897.1.1
+        chance = 100
+    }
+}
+swe_berndt_wijkander_template = { # Berndt Wijkander, Bofors AB
+    first_name = Berndt
+    last_name = Wijkander
+    historical = yes
+    birth_date = 1859.3.13
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_moderate
+    traits = {
+        experienced_entrepreneur
+        persistent
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_bofors
+        }
+        earliest_usage_date = 1897.1.1
+        latest_usage_date = 1919.1.1
+        chance = 100
+    }
+}
+swe_clas_herlin_template = { # Clas Herlin, Bofors AB
+    first_name = Clas
+    last_name = Herlin
+    historical = yes
+    birth_date = 1879.10.9
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_moderate
+    traits = {
+        engineer
+        basic_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_bofors
+        }
+        earliest_usage_date = 1919.1.1
+        latest_usage_date = 1936.1.1
+        chance = 100
+    }
+}
+swe_axel_hummel_template = { # Axel Hummel, Kosta Glasbruk
+    first_name = Axel
+    last_name = Hummel
+    historical = yes
+    birth_date = 1839.2.15
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_petty_bourgeoisie
+    ideology = ideology_moderate
+    traits = {
+        meticulous
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_kosta_glasbruk
+        }
+        earliest_usage_date = 1865.1.1
+        latest_usage_date = 1895.1.1
+        chance = 100
+    }
+}
+swe_carl_gottfrid_fogelberg_template = { # Carl Gottfrid Fogelberg, Kosta Glasbruk
+    first_name = Carl_Gottfrid
+    last_name = Fogelberg
+    historical = yes
+    birth_date = 1860.4.29
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_petty_bourgeoisie
+    ideology = ideology_modernizer_leader
+    traits = {
+        innovative
+        tactful
+        basic_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_kosta_glasbruk
+        }
+        earliest_usage_date = 1895.1.1
+        latest_usage_date = 1925.1.1
+        chance = 100
+    }
+}
+swe_carl_gustaf_tornerhjelm_template = { # Carl Gustaf Tornérhjelm, Höganäsbolaget
+    first_name = Carl_Gustaf
+    last_name = Tornerhjelm
+    historical = yes
+    birth_date = 1811.7.27
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_landowners
+    ideology = ideology_moderate
+    traits = {
+        cautious
+        persistent
+        basic_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_hoganasbolaget
+        }
+        earliest_usage_date = 1840.1.1
+        latest_usage_date = 1880.1.1
+        chance = 100
+    }
+}
+swe_ake_nordenfelt_template = { # Åke Nordenfelt, Höganäsbolaget
+    first_name = Ake
+    last_name = Nordenfelt
+    historical = yes
+    birth_date = 1847.9.2
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        ambitious
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_hoganasbolaget
+        }
+        earliest_usage_date = 1880.1.1
+        latest_usage_date = 1911.1.1
+        chance = 100
+    }
+}
+swe_sven_emil_sieurin_template = { # Sven Emil Sieurin, Höganäsbolaget
+    first_name = Sven_Emil
+    last_name = Sieurin
+    historical = yes
+    birth_date = 1877.7.15
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        engineer
+        innovative
+        meticulous
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_hoganasbolaget
+        }
+        earliest_usage_date = 1911.1.1
+        latest_usage_date = 1932.1.1
+        chance = 100
+    }
+}
+swe_jonas_wenstrom_template = { # Jonas Wenström, ASEA
+    first_name = Jonas
+    last_name = Wenstrom
+    historical = yes
+    birth_date = 1855.10.4
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        engineer
+        innovative
+        erudite
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_asea
+        }
+        earliest_usage_date = 1883.1.1
+        latest_usage_date = 1893.1.1
+        chance = 100
+    }
+}
+swe_goran_wenstrom_template = { # Göran Wenström, ASEA
+    first_name = Goran
+    last_name = Wenstrom
+    historical = yes
+    birth_date = 1857.6.13
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        experienced_entrepreneur
+        persistent
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_asea
+        }
+        earliest_usage_date = 1893.1.1
+        latest_usage_date = 1903.1.1
+        chance = 100
+    }
+}
+swe_sigfrid_edstrom_template = { # Sigfrid Edström, ASEA
+    first_name = Sigfrid
+    last_name = Edstrom
+    historical = yes
+    birth_date = 1870.11.21
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_modernizer_leader
+    traits = {
+        charismatic
+        ambitious
+        expert_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_asea
+        }
+        earliest_usage_date = 1903.1.1
+        latest_usage_date = 1936.1.1
+        chance = 100
+    }
+}
+swe_johan_edvard_lundstrom_template = { # Johan Edvard Lundström, Svenska Tändsticks AB
+    first_name = Johan_Edvard
+    last_name = Lundstrom
+    historical = yes
+    birth_date = 1815.4.28
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_market_liberal
+    traits = {
+        innovative
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_swedish_match
+        }
+        earliest_usage_date = 1845.1.1
+        latest_usage_date = 1875.1.1
+        chance = 100
+    }
+}
+swe_bernhard_hay_template = { # Bernhard Hay, Svenska Tändsticks AB
+    first_name = Bernhard
+    last_name = Hay
+    historical = yes
+    birth_date = 1835.7.25
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_moderate
+    traits = {
+        meticulous
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_swedish_match
+        }
+        earliest_usage_date = 1875.1.1
+        latest_usage_date = 1903.1.1
+        chance = 100
+    }
+}
+swe_berndt_hay_template = { # Berndt Hay, Svenska Tändsticks AB
+    first_name = Berndt
+    last_name = Hay
+    historical = yes
+    birth_date = 1864.4.4
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_moderate
+    traits = {
+        persistent
+        experienced_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_swedish_match
+        }
+        earliest_usage_date = 1903.1.1
+        latest_usage_date = 1917.1.1
+        chance = 100
+    }
+}
+swe_ivar_kreuger_template = { # Ivar Kreuger, Svenska Tändsticks AB
+    first_name = Ivar
+    last_name = Kreuger
+    historical = yes
+    birth_date = 1880.3.2
+    culture = cu:swedish
+    religion = rel:protestant
+    interest_group = ig_industrialists
+    ideology = ideology_market_liberal
+    traits = {
+        ambitious
+        charismatic
+        reckless
+        expert_entrepreneur
+    }
+    executive_usage = {
+        company_trigger = {
+            is_company_type = company_type:ttb_company_swedish_match
+        }
+        earliest_usage_date = 1917.1.1
+        latest_usage_date = 1932.1.1
         chance = 100
     }
 }

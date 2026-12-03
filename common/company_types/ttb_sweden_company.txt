@@ -133,6 +133,7 @@ ttb_company_volvo_auto = {
 	
 
 	ai_will_do = {
+		has_technology_researched = combustion_engine
 		any_scope_state = {
 			state_region = s:STATE_GOTALAND
 			is_incorporated = yes
@@ -162,11 +163,12 @@ ttb_company_motala_verkstad = {
 
 	building_types = {
 		building_tooling_workshop
-		building_shipyard
+		building_motor_industry
 	}
 
 	extension_building_types = {
-		building_motor_industry
+		building_shipyard
+		building_railway
 	}
 
 	possible_prestige_goods = {
@@ -187,6 +189,7 @@ ttb_company_motala_verkstad = {
 	}
 
 	possible = {
+		has_technology_researched = mechanical_tools
 		any_scope_state = {
 			state_region = s:STATE_SVEALAND
 			is_incorporated = yes
@@ -200,10 +203,11 @@ ttb_company_motala_verkstad = {
 	prosperity_modifier = {
 		country_prestige_mult = 0.05
 		country_production_tech_spread_mult = 0.1
-		building_shipyard_throughput_add = 0.10
+		building_railway_throughput_add = 0.10
 	}
 
 	ai_will_do = {
+		has_technology_researched = mechanical_tools
 		any_scope_state = {
 			state_region = s:STATE_SVEALAND
 			is_incorporated = yes
@@ -226,7 +230,7 @@ ttb_company_motala_verkstad = {
 
 ttb_company_mo_och_domsjo_ab = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/mo_och_domsjo_ab.png"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_farm_corn.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
 
 	flavored_company = yes
 	preferred_headquarters = { STATE_NORRLAND }
@@ -373,6 +377,8 @@ ttb_company_kosta_glasbruk = {
 	icon = "gfx/interface/icons/company_icons/basic_home_goods.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
 
+	category = shopkeeper_owned
+
 	flavored_company = yes
 
 	preferred_headquarters = { STATE_GOTALAND }
@@ -384,6 +390,7 @@ ttb_company_kosta_glasbruk = {
 
 	extension_building_types = {
 		building_art_academy
+		building_logging_camp
 	}
 
 	possible_prestige_goods = {
@@ -404,6 +411,7 @@ ttb_company_kosta_glasbruk = {
 	}
 
 	possible = {
+		has_technology_researched = crystal_glass
 		any_scope_state = {
 			state_region = s:STATE_GOTALAND
 			is_incorporated = yes
@@ -417,10 +425,11 @@ ttb_company_kosta_glasbruk = {
 	prosperity_modifier = {
 		country_prestige_mult = 0.1
 		building_art_academy_throughput_add = 0.05
-		building_clerks_standard_of_living_add  = 0.1
+		building_clerks_standard_of_living_add = 0.1
 	}
 
 	ai_will_do = {
+		has_technology_researched = crystal_glass
 		any_scope_state = {
 			state_region = s:STATE_GOTALAND
 			is_incorporated = yes
@@ -456,6 +465,7 @@ ttb_company_hoganasbolaget = {
 
 	extension_building_types = {
 		building_iron_mine
+		building_steel_mill
 	}
 
 	potential = {
@@ -484,7 +494,8 @@ ttb_company_hoganasbolaget = {
 
 	prosperity_modifier = {
 		building_coal_mine_throughput_add = 0.1
-		state_infrastructure_from_population_add = 5
+		building_glassworks_throughput_add = 0.05
+		state_infrastructure_from_population_add = 0.5
 	}
 
 	ai_will_do = {
@@ -499,6 +510,147 @@ ttb_company_hoganasbolaget = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_SCANIA
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3 # Higher base value for flavored companies
+	}
+}
+
+# ASEA (Allmänna Svenska Elektriska AB)
+ttb_company_asea = {
+	icon = "gfx/interface/icons/company_icons/basic_electrics.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+
+	flavored_company = yes
+	preferred_headquarters = { STATE_SVEALAND }
+
+	building_types = {
+		building_power_plant
+		building_motor_industry
+	}
+
+	extension_building_types = {
+		building_electrics_industry
+		building_copper_mine
+		building_railway
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
+		has_game_rule = ttb_companies_enabled
+	}
+
+	attainable = {
+		hidden_trigger = { # Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_SVEALAND
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_SVEALAND
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_power_plant
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		building_power_plant_throughput_add = 0.1
+		state_infrastructure_mult = 0.05
+	}
+
+	ai_will_do = {
+		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_SVEALAND
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_power_plant = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_SVEALAND
+			}
+		}
+	}
+
+	ai_weight = {
+		value = 3 # Higher base value for flavored companies
+	}
+}
+
+# Svenska Tändsticks AB (Jönköpings Tändsticksfabrik)
+ttb_company_swedish_match = {
+	icon = "gfx/interface/icons/company_icons/basic_chemicals.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+
+	flavored_company = yes
+	preferred_headquarters = { STATE_GOTALAND }
+
+	building_types = {
+		building_chemical_plant
+		building_logging_camp
+	}
+
+	extension_building_types = {
+		building_paper_mill
+		building_furniture_manufactory
+	}
+
+	potential = {
+		has_interest_marker_in_region = sr:region_northern_europe
+		has_game_rule = ttb_companies_enabled
+	}
+
+	attainable = {
+		hidden_trigger = { # Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_GOTALAND
+			}
+		}
+	}
+
+	possible = {
+		has_technology_researched = intensive_agriculture
+		any_scope_state = {
+			state_region = s:STATE_GOTALAND
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_chemical_plant
+				level >= 3
+			}
+		}
+	}
+
+	prosperity_modifier = {
+		state_export_advantage_mult = 0.1
+		building_chemical_plant_throughput_add = 0.1
+	}
+
+	ai_will_do = {
+		has_technology_researched = intensive_agriculture
+		any_scope_state = {
+			state_region = s:STATE_GOTALAND
+			is_incorporated = yes
+		}
+	}
+
+	ai_construction_targets = {
+		building_chemical_plant = {
+			level = 3
+			state_trigger = {
+				state_region = s:STATE_GOTALAND
 			}
 		}
 	}
