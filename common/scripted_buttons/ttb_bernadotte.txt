@@ -52,6 +52,8 @@ ttb_bernadotte_dictamen_button = {
 
 	possible = {
 		country_has_monarchy_law = yes
+		has_gov_regency = no
+		authority >= 100
 		NOR = {
 			has_modifier = ttb_royal_prerogative_invoked
 			has_modifier = ttb_crown_deferred_to_riksdag
@@ -62,6 +64,7 @@ ttb_bernadotte_dictamen_button = {
 		value = 0
 		if = {
 			limit = {
+				authority >= 120
 				je:swedish_nordic_monarchy ?= {
 					"scripted_bar_progress(ttb_constitutional_tension_bar)" < 65
 					"scripted_bar_progress(crowns_control_progress_bar)" < 850
@@ -88,6 +91,34 @@ ttb_bernadotte_dictamen_button = {
 		add_modifier = {
 			name = ttb_royal_prerogative_invoked
 			years = 3
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = {
+				name = ttb_dictamen_liberal_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = ttb_dictamen_liberal_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		every_political_movement = {
+			limit = {
+				OR = {
+					is_political_movement_type = movement_radical
+					is_political_movement_type = movement_liberal
+					is_political_movement_type = movement_socialist
+					is_political_movement_type = movement_labor
+				}
+			}
+			add_modifier = {
+				name = ttb_dictamen_movement_suppression
+				years = 3
+			}
 		}
 		add_radicals = {
 			value = small_radicals
@@ -142,6 +173,20 @@ ttb_bernadotte_defer_council_button = {
 		add_modifier = {
 			name = ttb_crown_deferred_to_riksdag
 			years = 3
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = ttb_defer_royalist_backlash
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = ttb_defer_royalist_backlash
+				years = 3
+				is_decaying = yes
+			}
 		}
 		add_radicals = {
 			value = small_radicals

@@ -1706,4 +1706,38 @@ ttb_debug.51 = {
 	}
 }
 
+# Bernadotte Polish: Prime Constitutional Settlement (sweden_crown.17) & permanent amendment preview
+ttb_debug.52 = {
+	type = country_event
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		set_variable = ttb_borggard_crisis_fired
+		if = {
+			limit = { has_variable = ttb_settlement_pending }
+			remove_variable = ttb_settlement_pending
+		}
+		je:swedish_nordic_monarchy ?= {
+			if = {
+				limit = { "scripted_bar_progress(ttb_constitutional_tension_bar)" >= 30 }
+				add_progress = {
+					name = ttb_constitutional_tension_bar
+					value = -50
+				}
+			}
+		}
+		if = {
+			limit = {
+				ttb_crown_can_settle_sovereign = no
+				ttb_crown_can_settle_parliament = no
+				ttb_has_competitive_franchise = no
+			}
+			activate_law = law_type:law_wealth_voting
+		}
+		ttb_bernadotte_update_court_characters = yes
+		trigger_event = { id = sweden_crown.17 popup = yes }
+	}
+}
+
 

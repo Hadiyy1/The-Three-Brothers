@@ -73,6 +73,7 @@ ttb_crown_is_royal_folkhemmet = {
 	OR = {
 		has_modifier = ttb_bernadotte_sovereign_crown
 		has_modifier = ttb_bernadotte_martial_crown
+		ttb_has_royal_settlement_amendment = yes
 		has_law = law_type:law_social_monarchy
 	}
 }

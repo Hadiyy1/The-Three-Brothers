@@ -134,7 +134,6 @@ ttb_crown_cleanup = {
 	if = { limit = { has_variable = ttb_crown_minister_var } remove_variable = ttb_crown_minister_var }
 	if = { limit = { has_variable = ttb_crown_minister_in_govt } remove_variable = ttb_crown_minister_in_govt }
 	if = { limit = { has_variable = ttb_crown_ruler_var } remove_variable = ttb_crown_ruler_var }
-	if = { limit = { has_modifier = ttb_crown_powder_keg } remove_modifier = ttb_crown_powder_keg }
 }
 
 # Finale rewards belong to the Crown: strip them the moment the monarchy is gone.
@@ -158,6 +157,7 @@ ttb_crown_strip_monarchy_modifiers = {
 		if = { limit = { has_modifier = ttb_crown_social_relief } remove_modifier = ttb_crown_social_relief }
 		if = { limit = { has_modifier = ttb_crown_monument_expenses } remove_modifier = ttb_crown_monument_expenses }
 		if = { limit = { has_modifier = ttb_crown_monument_prestige } remove_modifier = ttb_crown_monument_prestige }
+		if = { limit = { has_variable = ttb_crown_settlement_choice } remove_variable = ttb_crown_settlement_choice }
 		if = { limit = { has_modifier = ttb_union_nordic_crown_legacy } remove_modifier = ttb_union_nordic_crown_legacy }
 		if = { limit = { has_modifier = ttb_karl_xv_ulriksdal_pledge } remove_modifier = ttb_karl_xv_ulriksdal_pledge }
 		if = { limit = { has_modifier = ttb_karl_xv_cabinet_bypassed } remove_modifier = ttb_karl_xv_cabinet_bypassed }
@@ -535,6 +535,83 @@ ttb_apply_forsta_kammaren_amendment = {
 					sponsor = scope:ttb_forsta_kammaren_sponsor
 					cooldown = 120
 				}
+			}
+		}
+	}
+}
+
+ttb_crown_apply_settlement_type = {
+	if = {
+		limit = {
+			active_law:lawgroup_governance_principles ?= {
+				NOT = { has_amendment = amendment_type:$AMENDMENT$ }
+			}
+		}
+		if = {
+			limit = { exists = ig:$SPONSOR_1$ }
+			ig:$SPONSOR_1$ = { save_temporary_scope_as = ttb_settlement_sponsor }
+		}
+		else_if = {
+			limit = { exists = ig:$SPONSOR_2$ }
+			ig:$SPONSOR_2$ = { save_temporary_scope_as = ttb_settlement_sponsor }
+		}
+		else = {
+			ordered_interest_group = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_temporary_scope_as = ttb_settlement_sponsor
+			}
+		}
+		if = {
+			limit = { exists = scope:ttb_settlement_sponsor }
+			active_law:lawgroup_governance_principles ?= {
+				add_amendment = {
+					type = $AMENDMENT$
+					sponsor = scope:ttb_settlement_sponsor
+					cooldown = 120
+				}
+			}
+		}
+	}
+}
+
+ttb_apply_crown_settlement_amendment = {
+	if = {
+		limit = {
+			country_has_monarchy_law = yes
+			has_variable = ttb_crown_settlement_choice
+		}
+		if = {
+			limit = { var:ttb_crown_settlement_choice = 1 }
+			ttb_crown_apply_settlement_type = {
+				AMENDMENT = ttb_amendment_royal_prerogative
+				SPONSOR_1 = ig_landowners
+				SPONSOR_2 = ig_armed_forces
+			}
+		}
+		else_if = {
+			limit = { var:ttb_crown_settlement_choice = 2 }
+			ttb_crown_apply_settlement_type = {
+				AMENDMENT = ttb_amendment_royal_command
+				SPONSOR_1 = ig_armed_forces
+				SPONSOR_2 = ig_landowners
+			}
+		}
+		else_if = {
+			limit = { var:ttb_crown_settlement_choice = 3 }
+			ttb_crown_apply_settlement_type = {
+				AMENDMENT = ttb_amendment_parliamentary_crown
+				SPONSOR_1 = ig_intelligentsia
+				SPONSOR_2 = ig_rural_folk
+			}
+		}
+		else_if = {
+			limit = { var:ttb_crown_settlement_choice = 4 }
+			ttb_crown_apply_settlement_type = {
+				AMENDMENT = ttb_amendment_ceremonial_crown
+				SPONSOR_1 = ig_intelligentsia
+				SPONSOR_2 = ig_trade_unions
 			}
 		}
 	}

@@ -488,3 +488,188 @@ ttb_amendment_saltsjobadsavtalet = {
 	amendment_activism_multiplier = 0.25
 }
 
+# Sovereign Crown Settlement: codifies the King's personal prerogatives over cabinet and decree.
+ttb_amendment_royal_prerogative = {
+
+	parent = law_monarchy
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+
+	modifier = {
+		country_authority_mult = 0.10
+		country_legitimacy_headofstate_add = 10
+		country_prestige_mult = 0.05
+		country_aristocrats_pol_str_mult = 0.15
+		interest_group_ig_intelligentsia_approval_add = -2
+		state_radicals_from_political_movements_mult = 0.05
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.15
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
+	}
+
+	amendment_activism_multiplier = 0.75
+}
+
+# Martial Crown Settlement: anchors the throne in royal command of the armed forces.
+ttb_amendment_royal_command = {
+
+	parent = law_monarchy
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+
+	modifier = {
+		country_authority_mult = 0.10
+		country_officers_pol_str_mult = 0.20
+		unit_morale_loss_mult = -0.05
+		country_influence_mult = 0.10
+		country_prestige_mult = 0.05
+		state_radicals_from_political_movements_mult = 0.05
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.15
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
+	}
+
+	amendment_activism_multiplier = 0.75
+}
+
+# People's King Settlement: codifies a respected constitutional monarchy above party strife.
+ttb_amendment_parliamentary_crown = {
+
+	parent = law_monarchy
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+
+	modifier = {
+		country_legitimacy_base_add = 8
+		country_legitimacy_ideological_incoherence_mult = -0.10
+		country_loyalists_from_legitimacy_mult = 0.10
+		state_radicals_from_political_movements_mult = -0.08
+		country_prestige_mult = 0.05
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
+	}
+
+	amendment_activism_multiplier = 0.25
+}
+
+# Shadow Crown Settlement: reduces the monarch to ceremonial dignity under parliamentary supremacy.
+ttb_amendment_ceremonial_crown = {
+
+	parent = law_monarchy
+
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+
+	modifier = {
+		country_bureaucracy_mult = 0.05
+		country_legitimacy_ideological_incoherence_mult = -0.15
+		country_aristocrats_pol_str_mult = -0.15
+		interest_group_ig_intelligentsia_pol_str_mult = 0.10
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.10
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ttb_is_sweden_or_swedish_sca_tt
+			ttb_is_sweden_or_swedish_sca = yes
+		}
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+		is_at_war = no
+	}
+
+	amendment_activism_multiplier = 0.25
+}
+

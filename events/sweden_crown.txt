@@ -134,9 +134,18 @@ sweden_crown.2 = {
 			value = 0.05
 			pop_type = clergymen
 		}
-		add_modifier = {
-			name = ttb_bernadotte_sovereign_crown
-			years = 15
+		hidden_effect = {
+			if = {
+				limit = { country_has_monarchy_law = yes }
+				set_variable = {
+					name = ttb_crown_settlement_choice
+					value = 1
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ttb_add_amendment_royal_prerogative_tt
+			ttb_apply_crown_settlement_amendment = yes
 		}
 		scope:swedish_king ?= {
 			add_modifier = {
@@ -169,9 +178,18 @@ sweden_crown.2 = {
 			value = 0.05
 			pop_type = soldiers
 		}
-		add_modifier = {
-			name = ttb_bernadotte_martial_crown
-			years = 15
+		hidden_effect = {
+			if = {
+				limit = { country_has_monarchy_law = yes }
+				set_variable = {
+					name = ttb_crown_settlement_choice
+					value = 2
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ttb_add_amendment_royal_command_tt
+			ttb_apply_crown_settlement_amendment = yes
 		}
 		scope:swedish_king ?= {
 			add_modifier = {
@@ -191,7 +209,7 @@ sweden_crown.3 = {
 	flavor = sweden_crown.3.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		video = "ep1_printing_press"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -266,7 +284,7 @@ sweden_crown.4 = {
 	flavor = sweden_crown.4.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		video = "europenorthamerica_rich_and_poor"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -365,7 +383,7 @@ sweden_crown.5 = {
 	flavor = sweden_crown.5.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		video = "ip4_university_lecture"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -645,7 +663,7 @@ sweden_crown.8 = {
 	flavor = sweden_crown.8.f
 
 	event_image = {
-		video = "votp_monarch_holding_court"
+		video = "ip3_official_reading_dictate"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -661,9 +679,18 @@ sweden_crown.8 = {
 			base = 85
 		}
 		ttb_crown_suppress_royalists = { YEARS = 5 }
-		add_modifier = {
-			name = ttb_bernadotte_shadow_crown
-			years = 15
+		hidden_effect = {
+			if = {
+				limit = { country_has_monarchy_law = yes }
+				set_variable = {
+					name = ttb_crown_settlement_choice
+					value = 4
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ttb_add_amendment_ceremonial_crown_tt
+			ttb_apply_crown_settlement_amendment = yes
 		}
 		if = {
 			limit = {
@@ -1585,7 +1612,7 @@ sweden_crown.17 = {
 	flavor = sweden_crown.17.f
 
 	event_image = {
-		video = "votp_monarch_holding_court"
+		video = "unspecific_signed_contract"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2073,7 +2100,7 @@ sweden_crown.22 = {
 	flavor = sweden_crown.22.f
 
 	event_image = {
-		video = "votp_monarch_holding_court"
+		video = "unspecific_ruler_speaking_to_people"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2092,9 +2119,18 @@ sweden_crown.22 = {
 	option = {
 		name = sweden_crown.22.a
 		default_option = yes
-		add_modifier = {
-			name = ttb_bernadotte_peoples_king
-			years = 15
+		hidden_effect = {
+			if = {
+				limit = { country_has_monarchy_law = yes }
+				set_variable = {
+					name = ttb_crown_settlement_choice
+					value = 3
+				}
+			}
+		}
+		custom_tooltip = {
+			text = ttb_add_amendment_parliamentary_crown_tt
+			ttb_apply_crown_settlement_amendment = yes
 		}
 		scope:swedish_king ?= {
 			add_modifier = {
@@ -2118,7 +2154,7 @@ sweden_crown.23 = {
 	flavor = sweden_crown.23.f
 
 	event_image = {
-		video = "votp_hostile_court"
+		video = "ip4_abdication"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2319,7 +2355,7 @@ sweden_crown.25 = {
 	flavor = sweden_crown.25.f
 
 	event_image = {
-		video = "votp_monarch_holding_court"
+		video = "ip3_official_reading_dictate"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

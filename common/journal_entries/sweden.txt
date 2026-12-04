@@ -1878,6 +1878,73 @@ swedish_nordic_monarchy = {
 		}
 	}
 
+	reason = {
+		first_valid = {
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_karl_johan
+				trigger = {
+					ruler ?= { has_template = swe_karl_johan_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_oscar_i
+				trigger = {
+					ruler ?= { has_template = swe_oscar_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_karl_xv
+				trigger = {
+					ruler ?= { has_template = swe_charles_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_oscar_ii
+				trigger = {
+					ruler ?= { has_template = swe_oscar_ii_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_gustaf_v
+				trigger = {
+					ruler ?= { has_template = swe_gustaf_v_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_gustaf_vi_adolf
+				trigger = {
+					ruler ?= { has_template = ttb_swe_gustaf_vi_adolf_bernadotte_template }
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_autocrat
+				trigger = {
+					ruler ?= {
+						OR = {
+							has_ideology = ideology:ideology_royalist
+							has_ideology = ideology:ideology_authoritarian
+							has_ideology = ideology:ideology_integralist
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = swedish_nordic_monarchy_reason_reformer
+				trigger = {
+					ruler ?= {
+						OR = {
+							has_ideology = ideology:ideology_reformer
+							has_ideology = ideology:ideology_liberal_leader
+							has_ideology = ideology:ideology_market_liberal
+							has_ideology = ideology:ideology_modernizer_leader
+						}
+					}
+				}
+			}
+			desc = swedish_nordic_monarchy_reason
+		}
+	}
+
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
@@ -1898,42 +1965,6 @@ swedish_nordic_monarchy = {
 				desc = swedish_nordic_monarchy_status_parliament
 				trigger = {
 					ttb_crown_zone_parliament = yes
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_karl_johan
-				trigger = {
-					ruler ?= { has_template = swe_karl_johan_bernadotte_template }
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_oscar_i
-				trigger = {
-					ruler ?= { has_template = swe_oscar_bernadotte_template }
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_karl_xv
-				trigger = {
-					ruler ?= { has_template = swe_charles_bernadotte_template }
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_oscar_ii
-				trigger = {
-					ruler ?= { has_template = swe_oscar_ii_bernadotte_template }
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_gustaf_v
-				trigger = {
-					ruler ?= { has_template = swe_gustaf_v_bernadotte_template }
-				}
-			}
-			triggered_desc = {
-				desc = swedish_nordic_monarchy_status_gustaf_vi_adolf
-				trigger = {
-					ruler ?= { has_template = ttb_swe_gustaf_vi_adolf_bernadotte_template }
 				}
 			}
 			desc = swedish_nordic_monarchy_status_balanced
@@ -2136,12 +2167,6 @@ swedish_nordic_monarchy = {
 				set_variable = ttb_coup_plot_source_abolition
 				trigger_event = { id = sweden_crown.26 popup = yes }
 			}
-			if = {
-				limit = {
-					has_modifier = ttb_crown_powder_keg
-				}
-				remove_modifier = ttb_crown_powder_keg
-			}
 		}
 	}
 
@@ -2186,6 +2211,48 @@ swedish_nordic_monarchy = {
 			trigger_event = { id = sweden_crown.2 popup = yes }
 			ttb_crown_cleanup = yes
 		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.2.a
+			effect = { # Keep in sync with sweden_crown.2.a
+				custom_tooltip = ttb_add_amendment_royal_prerogative_tt
+				ttb_crown_boost_royalists = { YEARS = 5 }
+				add_loyalists = {
+					value = 0.1
+					pop_type = aristocrats
+				}
+				add_loyalists = {
+					value = 0.05
+					pop_type = clergymen
+				}
+				ruler ?= {
+					add_modifier = {
+						name = sweden_strong_king
+						years = 15
+					}
+				}
+			}
+		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.2.b
+			effect = { # Keep in sync with sweden_crown.2.b
+				custom_tooltip = ttb_add_amendment_royal_command_tt
+				ttb_crown_boost_royalists = { YEARS = 5 }
+				add_loyalists = {
+					value = 0.15
+					pop_type = officers
+				}
+				add_loyalists = {
+					value = 0.05
+					pop_type = soldiers
+				}
+				ruler ?= {
+					add_modifier = {
+						name = sweden_strong_king
+						years = 15
+					}
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -2220,6 +2287,21 @@ swedish_nordic_monarchy = {
 			trigger_event = { id = sweden_crown.22 popup = yes }
 			ttb_crown_cleanup = yes
 		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.22.a
+			effect = { # Keep in sync with sweden_crown.22.a
+				custom_tooltip = ttb_add_amendment_parliamentary_crown_tt
+				ruler ?= {
+					add_modifier = {
+						name = sweden_strong_king
+						years = 15
+					}
+				}
+				add_loyalists = {
+					value = 0.15
+				}
+			}
+		}
 	}
 
 	outcome = {
@@ -2250,6 +2332,68 @@ swedish_nordic_monarchy = {
 		effect = {
 			trigger_event = { id = sweden_crown.8 popup = yes }
 			ttb_crown_cleanup = yes
+		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.8.a
+			effect = { # Keep in sync with sweden_crown.8.a
+				ttb_crown_suppress_royalists = { YEARS = 5 }
+				custom_tooltip = ttb_add_amendment_ceremonial_crown_tt
+				if = {
+					limit = {
+						ig:ig_intelligentsia ?= {
+							has_ideology = ideology:ideology_constitutionalist
+						}
+					}
+					ig:ig_intelligentsia = {
+						remove_ideology = ideology_constitutionalist
+						add_ideology = ideology_republican
+					}
+				}
+			}
+		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.8.b
+			effect = { # Keep in sync with sweden_crown.8.b
+				activate_law = law_type:law_parliamentary_republic
+				if = {
+					limit = {
+						ig:ig_intelligentsia ?= {
+							has_ideology = ideology:ideology_constitutionalist
+						}
+					}
+					ig:ig_intelligentsia = {
+						remove_ideology = ideology_constitutionalist
+						add_ideology = ideology_republican
+					}
+				}
+				add_loyalists = {
+					value = 0.10
+					pop_type = academics
+				}
+				add_radicals = {
+					value = 0.40
+					pop_type = aristocrats
+				}
+				add_radicals = {
+					value = 0.35
+					pop_type = officers
+				}
+				add_radicals = {
+					value = 0.25
+					pop_type = clergymen
+				}
+				add_radicals = {
+					value = 0.15
+					pop_type = soldiers
+				}
+				ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_betrayed_ig YEARS = 10 }
+				ttb_crown_enrage_royalist_movements = { YEARS = 10 }
+				add_modifier = {
+					name = ttb_republic_born_in_fury
+					years = 5
+					is_decaying = yes
+				}
+			}
 		}
 	}
 
@@ -2302,6 +2446,12 @@ swedish_nordic_monarchy = {
 			}
 			ttb_crown_cleanup = yes
 		}
+		event_outcome_effect_desc = {
+			header = ttb_bernadotte_settled_by_time_header
+			effect = { # Keep in sync with fallback outcome logic
+				custom_tooltip = ttb_bernadotte_settled_by_time_preview_tt
+			}
+		}
 	}
 
 	outcome = {
@@ -2318,6 +2468,57 @@ swedish_nordic_monarchy = {
 		effect = {
 			trigger_event = { id = sweden_crown.23 popup = yes }
 			ttb_crown_cleanup = yes
+		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.23.a
+			effect = { # Keep in sync with sweden_crown.23.a
+				add_loyalists = {
+					value = 0.10
+					strata = middle
+				}
+				add_radicals = {
+					value = 0.15
+					pop_type = aristocrats
+				}
+				add_radicals = {
+					value = 0.10
+					pop_type = officers
+				}
+				add_modifier = {
+					name = ttb_crown_press_liberty
+					years = 5
+				}
+				ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_mourned_ig YEARS = 5 }
+			}
+		}
+		event_outcome_effect_desc = {
+			header = sweden_crown.23.b
+			effect = { # Keep in sync with sweden_crown.23.b
+				add_modifier = {
+					name = ttb_crown_estates_liquidation_income
+					years = 3
+					multiplier = {
+						value = gdp
+						divide = 15000
+						min = 200
+						max = 2000
+					}
+				}
+				add_modifier = {
+					name = ttb_bernadotte_exiled_estates
+					years = 5
+				}
+				add_radicals = {
+					value = 0.35
+					pop_type = aristocrats
+				}
+				add_radicals = {
+					value = 0.25
+					pop_type = officers
+				}
+				ttb_crown_anger_monarchists = { MODIFIER = ttb_crown_betrayed_ig YEARS = 8 }
+				ttb_crown_enrage_royalist_movements = { YEARS = 8 }
+			}
 		}
 	}
 }

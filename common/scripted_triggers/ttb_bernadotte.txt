@@ -116,3 +116,12 @@ ttb_has_forsta_kammaren = {
 		has_amendment = amendment_type:ttb_amendment_forsta_kammaren
 	}
 }
+
+ttb_has_royal_settlement_amendment = {
+	active_law:lawgroup_governance_principles ?= {
+		OR = {
+			has_amendment = amendment_type:ttb_amendment_royal_prerogative
+			has_amendment = amendment_type:ttb_amendment_royal_command
+		}
+	}
+}

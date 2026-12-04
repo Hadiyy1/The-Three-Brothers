@@ -192,6 +192,7 @@ on_law_activated = {
 		ttb_on_law_activated_lika_arvsratt_reverted
 		ttb_on_law_activated_forsta_kammaren
 		ttb_on_law_activated_saltsjobadsavtalet
+		ttb_on_law_activated_crown_settlement
 	}
 }
 
@@ -343,6 +344,7 @@ on_amendment_repealed = {
 		ttb_on_amendment_repealed_lika_arvsratt
 		ttb_on_amendment_repealed_forsta_kammaren
 		ttb_on_amendment_repealed_saltsjobadsavtalet
+		ttb_on_amendment_repealed_crown_settlement
 	}
 }
 
@@ -481,6 +483,61 @@ ttb_on_amendment_repealed_saltsjobadsavtalet = {
 			value = 0.06
 			pop_type = laborers
 		}
+	}
+}
+
+ttb_on_law_activated_crown_settlement = {
+	trigger = {
+		OR = {
+			type = law_type:law_chiefdom
+			type = law_type:law_monarchy
+			type = law_type:law_social_monarchy
+			type = law_type:law_colonial_administration
+			type = law_type:law_presidential_republic
+			type = law_type:law_parliamentary_republic
+			type = law_type:law_theocracy
+			type = law_type:law_council_republic
+			type = law_type:law_corporate_state
+		}
+		owner ?= {
+			ttb_is_sweden_or_swedish_sca = yes
+			has_variable = ttb_crown_settlement_choice
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					type = law_type:law_monarchy
+					type = law_type:law_social_monarchy
+				}
+			}
+			owner = {
+				ttb_apply_crown_settlement_amendment = yes
+			}
+		}
+		else = {
+			owner = {
+				remove_variable = ttb_crown_settlement_choice
+			}
+		}
+	}
+}
+
+ttb_on_amendment_repealed_crown_settlement = {
+	trigger = {
+		has_variable = ttb_crown_settlement_choice
+		scope:amendment ?= {
+			OR = {
+				amendment_type:ttb_amendment_royal_prerogative ?= this.type
+				amendment_type:ttb_amendment_royal_command ?= this.type
+				amendment_type:ttb_amendment_parliamentary_crown ?= this.type
+				amendment_type:ttb_amendment_ceremonial_crown ?= this.type
+			}
+		}
+	}
+	effect = {
+		remove_variable = ttb_crown_settlement_choice
 	}
 }
 
